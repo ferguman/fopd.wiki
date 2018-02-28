@@ -1,3 +1,23 @@
-January 2018 Roadmap
+# MVP Roadmap
+
+## MVP consists of the following Stages:
+
+* Stage 1: Sensors and Actuators
+* Stage 2: Data Acquisition and Transmission
+* Stage 3: Edge Devices
+* Stage 4: Data Center/ Cloud
+
+## Standards - we will have to tap people to write these standards.
+
+* MVP Brain - need to document the required functionality of the brain that was conceived by Ian and Peter.  This will be a standard that is vendor and technology agnostic.  Defines the minimal brain environment.
+* Stage 2 database standard - what is required from local database
+* Stage 3 database standard - what is required from the cloud database
+
+## Projects
+
+* SLSC - Use this as a test base for the development of the standards. 
+* MVP in Schools - Need to develop a cloud db for MVP where people can register their MVP and then control/analyze/collaborate their non-profit MVP installation.
+* Cloud experiment - USF will create a reference stack for stage 1, 2, 3, and 4.
+
 
 
