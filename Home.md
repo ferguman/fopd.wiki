@@ -15,7 +15,7 @@
 
 ## Projects
 
-* [mqtt] - Add MQTT functionality
+*  - Add MQTT functionality
 * SLSC - Use this as a test base for the development of the standards. 
 * MVP in Schools - Need to develop a cloud db for MVP where people can register their MVP and then control/analyze/collaborate their non-profit MVP installation.
 * Cloud experiment - USF will create a reference stack for stage 1, 2, 3, and 4.
