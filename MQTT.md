@@ -1,7 +1,9 @@
 Each MVP installation can be configured to publish sensor readings.  The configuration is contained in mvp_configuration.py. See the snippet below:
 
 mqtt_client_id = "123e4567-e89b-12d3-a456-426655440000"
+
 mqtt_sys_id = "123e4567-e89b-12d3-a456-426655440000"
+
 mqtt_publish_sensor_readings = True
 
 Sensor readings are published via the topic data/mqtt_sys_id/
