@@ -1,14 +1,18 @@
-Assumptions:
+# Assumptions:
 
 - The target hardware is a [MVP II](https://github.com/webbhm/OpenAg-MVP-II) compatible system.
-- The blossom version of the code is being installed 
+- The blossom version of the code is being installed
+- You will use an OS X system to prepare and SD card for the Raspberry PI that is attached to your MVP
+- You will configure the SD card 
 
-What you need:
+# What you need:
 
 - An SD card
-- This install was done using OS X to create the SD card for the mvp system.
+- A Macbook Pro or equivalent OS X system
+- An MVP system
+- A LAN with Wifi that both your Macbook Pro and the MVP can connect to.
 
-Get Raspbian
+# Get Raspbian
 
 - Download [raspbian](https://www.raspberrypi.org/downloads/raspbian/).  For these instructions I downloaded the zip version named: ```2018-04-18-raspbian-stretch.zip```
 - Double click the file zip file downloaded above at which point your OS X system will unzip the contents. After your system is done unzipping it will create an image file. The image file created on my system was named: ```2018-04-18-raspbian-stretch```.  
