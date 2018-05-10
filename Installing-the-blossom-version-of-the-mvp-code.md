@@ -27,8 +27,11 @@ if you are comfortable with the commands involved.
 
 - run ```diskutil unmountDisk [your_drive_name]```.  For example on my system my SD card was named /dev/disk3 so I ran the following command: ```diskutil unmountDisk /dev/disk3```. 
 
-- run ```sudo diskutil eraseDisk FAT32 mvp MBRFormat [your_drive_name]```. Note that this command will erase all the data on the drive name that you supply for [your_drive_name]. Make damn sure you specify the correct drive name. On my system the command was: ```sudo diskutil eraseDisk FAT32 MC MBRFormat /dev/disk3``. 
+- run ```sudo diskutil eraseDisk FAT32 mvp MBRFormat [your_drive_name]```. Note that this command will erase all the data on the drive name that you supply for [your_drive_name]. Make damn sure you specify the correct drive name. On my system the command was: ```sudo diskutil eraseDisk FAT32 MC MBRFormat /dev/disk3```. 
 
-- If you run into issues with the above command then use the [Official SD Disk Format](https://www.sdcard.org/downloads/formatter_4/) card to format your SD card and then got back to the first command in this list (i.e ```diskutil list``` and start over.
+- If you run into issues with the above command then:
+-- Use the [Official SD Memory Card Formatter](https://www.sdcard.org/downloads/formatter_4/) application to format your SD.
+-- Remove your SD card from your OS X computer
+-- Go back to the first command in this list (i.e ```diskutil list```) and start over.
 
 
