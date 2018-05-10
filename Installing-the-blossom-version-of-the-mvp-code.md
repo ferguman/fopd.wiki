@@ -10,7 +10,9 @@ What you need:
 
 Get Raspbian
 
-- Download [raspbian](https://www.raspberrypi.org/downloads/raspbian/)
+- Download [raspbian](https://www.raspberrypi.org/downloads/raspbian/).  For these instructions I downloaded the zip version named: ```2018-04-18-raspbian-stretch.zip```
+- Double click the file zip file downloaded above at which point your OS X system will unzip the contents. After your system is done unzipping it will create an image file. The image file created on my system was named: ```2018-04-18-raspbian-stretch```.  
+- Note as time moves on and new versions of Raspbian are released the file names given above will become obsolete.  Just go with the flow and use the newest released version of Raspbian. It will probably work but no guarantees. Sorry I didn't create the Internet.
 
 Burn Raspbian to your SD Card<br>
 DANGER - if you perform some of these commands incorrectly you could wipe your OS X installation. Only proceed
@@ -19,5 +21,9 @@ if you are comfortable with the commands involved.
 - Open a command shell in OS X.
 - run: ```diskutil list```. You will see a list of the connected drives. See the sample image below.  Take note of the "names" in the list such as /dev/disk0.
 - insert your SD card into your computer's SD card reader.
-- run: ```diskutil list``` again. Check the resulting listing.  There should be a new drive name (something like "/dev/disk3") that was not present the first time that you ran diskutil. This new drive is your SD cards drive name. Make sure that you use it in place of the text [your_drive_name] in the instructions that folow.
+- run: ```diskutil list``` again. Check the resulting listing.  There should be a new drive name (something like "/dev/disk3") that was not present the first time that you ran diskutil. This new drive is your SD cards drive name. Make sure that you use it in place of the text [your_drive_name] in the instructions that follow.
+-run ```diskutil unmountDisk [your_drive_name]```.  For example on my system my SD card was named /dev/disk3 so I ran the following command: ```diskutil unmountDisk /dev/disk3```. 
+- run ```sudo diskutil eraseDisk FAT32 mvp MBRFormat [your_drive_name]```. Note that this command will erase all the data on the drive name that you supply for [your_drive_name]. Make damn sure you specify the correct drive name. On my system the command was: ```sudo diskutil eraseDisk FAT32 MC MBRFormat /dev/disk3``. 
+- If you run into issues with the above command then use the [Official SD Disk Format](https://www.sdcard.org/downloads/formatter_4/) card to format your SD card and then got back to the first command in this list (i.e ```diskutil list``` and start over.
+
 
