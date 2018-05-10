@@ -30,8 +30,8 @@ if you are comfortable with the commands involved.
 - run ```sudo diskutil eraseDisk FAT32 mvp MBRFormat [your_drive_name]```. Note that this command will erase all the data on the drive name that you supply for [your_drive_name]. Make damn sure you specify the correct drive name. On my system the command was: ```sudo diskutil eraseDisk FAT32 MC MBRFormat /dev/disk3```. 
 
 - If you run into issues with the above command then:
--- Use the [Official SD Memory Card Formatter](https://www.sdcard.org/downloads/formatter_4/) application to format your SD.
--- Remove your SD card from your OS X computer
--- Go back to the first command in this list (i.e ```diskutil list```) and start over.
++ Use the [Official SD Memory Card Formatter](https://www.sdcard.org/downloads/formatter_4/) application to format your SD.
++ Remove your SD card from your OS X computer
++ Go back to the first command in this list (i.e ```diskutil list```) and start over.
 
 
