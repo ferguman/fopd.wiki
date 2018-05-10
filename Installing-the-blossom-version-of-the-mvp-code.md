@@ -3,7 +3,9 @@
 - The target hardware is a [MVP II](https://github.com/webbhm/OpenAg-MVP-II) compatible system.
 - The blossom version of the code is being installed
 - You will use an OS X system to prepare and SD card for the Raspberry PI that is attached to your MVP
-- You will configure the SD card 
+- You will configure the SD card
+- You will use SSH to connect to your MVP to configure it and install the mvp software
+- You will use SSH to configure and control your MVP
 
 # What you need:
 
@@ -15,7 +17,7 @@
 # Get Raspbian
 
 - Download [raspbian](https://www.raspberrypi.org/downloads/raspbian/).  For these instructions I downloaded the zip version named: ```2018-04-18-raspbian-stretch.zip```
-- Double click the file zip file downloaded above at which point your OS X system will unzip the contents. After your system is done unzipping it will create an image file. The image file created on my system was named: ```2018-04-18-raspbian-stretch```.  
+- Double click the file zip file downloaded above at which point your OS X system will unzip the contents. After your system is done unzipping it will create an image file. The image file created on my system was named: ```2018-04-18-raspbian-stretch.img```.  Make note of the image file name. You will need it later when you see "[name_of_your_raspbian_img_file]" in the instructions.
 - Note as time moves on and new versions of Raspbian are released the file names given above will become obsolete.  Just go with the flow and use the newest released version of Raspbian. It will probably work but no guarantees. Sorry I didn't create the Internet.
 
 Burn Raspbian to your SD Card<br>
@@ -27,15 +29,37 @@ if you are comfortable with the commands involved.
 
 - insert your SD card into your computer's SD card reader.
 
-- run: ```diskutil list``` again. Check the resulting listing.  There should be a new drive name (something like "/dev/disk3") that was not present the first time that you ran diskutil. This new drive is your SD cards drive name. Make sure that you use it in place of the text [your_drive_name] in the instructions that follow.
+- run: ```diskutil list``` again. Check the resulting listing.  There should be a new drive name (something like "/dev/disk3") that was not present the first time that you ran diskutil. This new drive is your SD cards drive name. Make sure that you use it in place of the text [name_of_your_sd_card_disk] in the instructions that follow.
 
 - run ```diskutil unmountDisk [your_drive_name]```.  For example on my system my SD card was named /dev/disk3 so I ran the following command: ```diskutil unmountDisk /dev/disk3```. 
 
-- run ```sudo diskutil eraseDisk FAT32 mvp MBRFormat [your_drive_name]```. Note that this command will erase all the data on the drive name that you supply for [your_drive_name]. Make damn sure you specify the correct drive name. On my system the command was: ```sudo diskutil eraseDisk FAT32 MC MBRFormat /dev/disk3```. 
+- run ```sudo diskutil eraseDisk FAT32 mvp MBRFormat [name_of_your_sd_card_disk]```. Note that this command will erase all the data on the drive name that you supply for [name_of_your_sd_card_disk]. Make damn sure you specify the correct drive name. On my system the command was: ```sudo diskutil eraseDisk FAT32 MC MBRFormat /dev/disk3```. 
 
 - If you run into issues with the above command then:
    - Use the [Official SD Memory Card Formatter](https://www.sdcard.org/downloads/formatter_4/) application to format your SD.
    - Remove your SD card from your OS X computer
    - Go back to the first command in this list (i.e ```diskutil list```) and start over.
 
+- run ```sudo dd bs=1m if=Downloads/[name_of_your_raspbian_img_file]  of=[name_of_your_sd_card_disk]```. For example on my system I ran: ```sudo dd bs=1m if=Downloads/2018-04-18-raspbian-stretch.img  of=/dev/rdisk3```
+
+# Preload your Wifi information onto the SD Card<br>
+
+As per [this page](https://www.raspberrypi.org/blog/another-update-raspbian/) you can set things up so that Raspbian will join the wifi network the first time you boot the SD card:
+
+<i>If a wpa_supplicant.conf file is placed into the /boot/ directory, this will be moved to the /etc/wpa_supplicant/ directory the next time the system is booted, overwriting the network settings; this allows a Wifi configuration to be preloaded onto a card from a Windows or other machine that can only see the boot partition.</i>
+
+Note: That this necessitates  puting your wifi password into a file on your SD card.
+
+- prepare your wpa_supplicant.conf file.
+```
+ctrl_interface=DIR=/var/run/wpa_supplicant GROUP=netdev
+update_config=1
+country=US
+
+network={
+    ssid="the Munster Household"
+    psk="ILoveFluffy"
+    key_mgmt=WPA-PSK
+}
+```
 
