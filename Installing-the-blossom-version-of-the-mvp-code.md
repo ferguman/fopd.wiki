@@ -33,14 +33,16 @@ if you are comfortable with the commands involved.
 
 - run ```diskutil unmountDisk [your_drive_name]```.  For example on my system my SD card was named /dev/disk3 so I ran the following command: ```diskutil unmountDisk /dev/disk3```. 
 
-- run ```sudo diskutil eraseDisk FAT32 mvp MBRFormat [name_of_your_sd_card_disk]```. Note that this command will erase all the data on the drive name that you supply for [name_of_your_sd_card_disk]. Make damn sure you specify the correct drive name. On my system the command was: ```sudo diskutil eraseDisk FAT32 MC MBRFormat /dev/disk3```. 
+- run ```sudo diskutil eraseDisk FAT32 MVP MBRFormat [name_of_your_sd_card_disk]```. Note that this command will erase all the data on the drive name that you supply for [name_of_your_sd_card_disk]. Make damn sure you specify the correct disk name. On my system the command was: ```sudo diskutil eraseDisk FAT32 MBR MBRFormat /dev/disk3```.  Note that the second parameter to the ``eraseDisk`` command is the name that you want the drive to have and thus you are free to choose whatever you want for this value. I used "MBR".
 
 - If you run into issues with the above command then:
    - Use the [Official SD Memory Card Formatter](https://www.sdcard.org/downloads/formatter_4/) application to format your SD.
    - Remove your SD card from your OS X computer
    - Go back to the first command in this list (i.e ```diskutil list```) and start over.
 
-- run ```sudo dd bs=1m if=Downloads/[name_of_your_raspbian_img_file]  of=[name_of_your_sd_card_disk]```. For example on my system I ran: ```sudo dd bs=1m if=Downloads/2018-04-18-raspbian-stretch.img  of=/dev/rdisk3```
+- run ```diskutil unmountDisk [your_drive_name]```.
+
+- run ```sudo dd bs=1m if=Downloads/[name_of_your_raspbian_img_file]  of=[rdisk_access_to_your_sd_card]```. For example on my system I ran: ```sudo dd bs=1m if=Downloads/2018-04-18-raspbian-stretch.img  of=/dev/rdisk3```. Note that [rdisk_access_to_your_sd_card] is a faster access method to your card.  This command will take awhile to complete and will not show any status.  Be patient and wait for the command to complete.
 
 # Preload your Wifi information onto the SD Card<br>
 
