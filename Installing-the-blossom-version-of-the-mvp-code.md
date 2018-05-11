@@ -20,7 +20,7 @@
 - Double click the file zip file downloaded above at which point your OS X system will unzip the contents. After your system is done unzipping it will create an image file. The image file created on my system was named: ```2018-04-18-raspbian-stretch.img```.  Make note of the image file name. You will need it later when you see "[name_of_your_raspbian_img_file]" in the instructions.
 - Note as time moves on and new versions of Raspbian are released the file names given above will become obsolete.  Just go with the flow and use the newest released version of Raspbian. It will probably work but no guarantees. Sorry I didn't create the Internet.
 
-Burn Raspbian to your SD Card<br>
+# Burn Raspbian to your SD Card<br>
 DANGER - if you perform some of these commands incorrectly you could wipe your OS X installation. Only proceed
 if you are comfortable with the commands involved.
 
@@ -46,11 +46,13 @@ if you are comfortable with the commands involved.
 
 # Preload your Wifi information onto the SD Card<br>
 
+If you want your new MVP to boot up and automatically join your wireless network then please follow the instructions here. Otherwise skip to the next section.
+
 As per [this page](https://www.raspberrypi.org/blog/another-update-raspbian/) you can set things up so that Raspbian will join the wifi network the first time you boot the SD card:
 
 <i>If a wpa_supplicant.conf file is placed into the /boot/ directory, this will be moved to the /etc/wpa_supplicant/ directory the next time the system is booted, overwriting the network settings; this allows a Wifi configuration to be preloaded onto a card from a Windows or other machine that can only see the boot partition.</i>
 
-Note: That this necessitates  puting your wifi password into a file on your SD card.
+Note: That this necessitates  putting your wifi password into a file on your SD card.
 
 - prepare your wpa_supplicant.conf file.
 ```
