@@ -1,6 +1,8 @@
 # Introduction
 
-The installation of mvp blossom assumes that you have a Raspberry PI running Raspbian.  The following two pages cover installing Raspbian and making security related changes:
+The installation of mvp blossom assumes that you have an SSH accessible Raspberry PI running Raspbian on an MVP II compatible hardware system with all fans, lights, etc in working order and connected to the PI as per the MVP II build instructions.
+
+The following two pages cover installing Raspbian and making security related changes:
 
 [[Install Raspbian]]<br>
 [[Harden your Raspberry]]<br>
@@ -13,14 +15,27 @@ Use the raspi-config command line configuration editor tool to enable I2C and 1-
 
 - Connect to your pi via ssh
 - ```sudo raspi-config``` - this command will open the configuration editor. See screen shot below (TBD - need screen shot). Use your arrow keys and the tab button to navigate in this editor.
--- select ```5 Interfacing Options``` and then press your Return (aka Enter) key.
--- select ```P5 I2C`` and then press Return.
--- select ```yes``` and then press Return. At this point you should see a screen that says something like ```The ARM I2C interface is enabled```.
--- select ```ok``` and hit return at the above referenced dialog box. You should be taken back to the top level menu.
--- select ```5 Interfacing Options``` and then press your Return (aka Enter) key.
--- select ```P7 1-Wire``` and then press Return.
--- select ```yes``` and then press Return. At this point you should see a screen that says something like ```The one-wire interface is enabled```. Press return to close this dialog.
--- select ```<Finish>``` and press Return to exit the configuration editor.
+   - select ```5 Interfacing Options``` and then press your Return (aka Enter) key.
+   - select ```P5 I2C`` and then press Return.
+   - select ```yes``` and then press Return. At this point you should see a screen that says something like ```The ARM I2C interface is enabled```.
+   - select ```ok``` and hit return at the above referenced dialog box. You should be taken back to the top level menu.
+   - select ```5 Interfacing Options``` and then press your Return (aka Enter) key.
+   - select ```P7 1-Wire``` and then press Return.
+   - select ```yes``` and then press Return. At this point you should see a screen that says something like ```The one-wire interface is enabled```. Press return to close this dialog.
+   - select ```<Finish>``` and press Return to exit the configuration editor.
+
+## Install Requisite Software
+
+### git
+- ```sudo apt-get uppgrade git``` - this command will check that you have the newest version of the git software along with all dependencies. Follow the prompts to get your system upgraded.
+
+### python 3
+- 
+
+## Download Blossom Software
+TBD: need to create the blossom tag in Git
+- ```cd ~```
+- git clone "https://github.com/ferguman/openag-mvp"
 
 
 
