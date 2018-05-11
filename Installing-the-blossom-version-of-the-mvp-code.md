@@ -52,8 +52,6 @@ As per [this page](https://www.raspberrypi.org/blog/another-update-raspbian/) yo
 
 <i>If a wpa_supplicant.conf file is placed into the /boot/ directory, this will be moved to the /etc/wpa_supplicant/ directory the next time the system is booted, overwriting the network settings; this allows a Wifi configuration to be preloaded onto a card from a Windows or other machine that can only see the boot partition.</i>
 
-Note: That this necessitates  putting your wifi password into a file on your SD card.
-
 - Create a file named wpa_supplicant.conf in the top directory of the newly created SD card image.  Use your favorite text editor to open a file and then save the empty file to the top level of the SD card image. Make sure it is saved as wpa_supplicant.conf. Some editors will try to be helpful and name the file wpa_supplicant.conf.txt. Don't let this happen.
 
 - Prepare your wpa_supplicant.conf file. Edit the file created above to contain the correct wifi information for your new PI.  A sample file is copied below.  Note that you will have to set your country, ssid, and psk to values that match your network.  The sample file contains a hashed psk.  Google wap_supplicant to learn more about how to create this file and hashed psk values.  You could put your wifi password directly in this file but it is not recommended as this practice causes your password to be made vulnerable at multiple spots (e.g. on the SD card, in your editor's backup logs, etc).
