@@ -30,7 +30,10 @@ Use the raspi-config command line configuration editor tool to enable I2C and 1-
 - ```sudo apt-get uppgrade git``` - this command will check that you have the newest version of the git software along with all dependencies. Follow the prompts to get your system upgraded.
 
 ### python 3
-- 
+
+
+### Install couch db
+Unfortunately this is currently a lengthy process. See [here](https://www.hackster.io/mehealth-ch/installing-couchdb-on-raspbian-stretch-ccb2a7)
 
 ## Download Blossom Software
 TBD: need to create the blossom tag in Git
