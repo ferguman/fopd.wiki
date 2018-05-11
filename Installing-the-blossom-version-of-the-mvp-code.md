@@ -54,9 +54,9 @@ As per [this page](https://www.raspberrypi.org/blog/another-update-raspbian/) yo
 
 Note: That this necessitates  putting your wifi password into a file on your SD card.
 
-- Prepare your wpa_supplicant.conf file. Create a file named wpa_supplicant_conf.  The file that I created it listed below.  Note that you will have to set your country, ssid, and psk to values that match your network.  I'm using hashed psk values here.  Google wap_supplicant to learn more about how to create this file.  You could put. your wifi password direclty in this file but it is not recommended as causes your password to be made vulnerable at multiple spots (e.g. on the SD card, in your editor's backup logs, etc).w
+- Create a file named wpa_supplicant.conf in the top directory of the newly created SD card image.  Use your favorite text editor to open a file and then save the empty file to the top level of the SD card image.
 
-- Copy the wpa_su
+- Prepare your wpa_supplicant.conf file. Edit the file created above contain the correct wifi information for your new PI.  A sample file is copied below.  Note that you will have to set your country, ssid, and psk to values that match your network.  The sample file contains a hashed psk.  Google wap_supplicant to learn more about how to create this file.  You could put your wifi password directly in this file but it is not recommended as this pratice causes your password to be made vulnerable at multiple spots (e.g. on the SD card, in your editor's backup logs, etc).
 
 ```
 ctrl_interface=DIR=/var/run/wpa_supplicant GROUP=netdev
@@ -65,8 +65,15 @@ country=US
 
 network={
     ssid="the Munster Household"
-    psk=58639.....34956234
+    psk=1233214123412341241241231241241234123423423423423423423423423423
     key_mgmt=WPA-PSK
 }
 ```
+
+# Enable SSH at First Boot
+
+By default Raspbian boots up with SSH disabled. To tell Raspbian to boot up with SSH enabled create a file named ssh in the root directory. Here is how I did that:
+- ```df -l``` Use this command to find the name of your mounted SD volumne.
+- ```cd /Volumnes/boot``` /Volumnes/boot was taken from the output of the above command.
+- ```touch ssh``` This command creates an empty file named ssh.
 
