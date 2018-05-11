@@ -1,2 +1,2 @@
-[Install Raspbian]
-[Harden your Raspberry Pi]
+[Install Raspbian](Install Raspbian)<br>
+[Harden your Raspberry](Harden your Raspberry)<br>
