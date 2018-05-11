@@ -33,5 +33,7 @@ This change will disable password based ssh access to your pi and restrict acces
 - ```ssh pi@[ip address of your pi]``` - Confirm that you can logon to your pi without having to specify your raspberry pi account (in this case pi) password.  If the pi does ask for your password then something is wrong and don't perform the next step.
 - ```sudo vim /etc/ssh/sshd_config``` - change the line that reads "# PasswordAuthentication yes" to "PasswordAuthentication no". Remember to remove the "#" which changes the line from a comment to a command that the system will honor.
 - ```sudo /etc/init.d/ssh restart``` -> restarts the ssh server
+- ```exit``` - get back out of you pi and into your local machine's shell.
+- ```ssh pi@[ip address of your pi]``` - Confirm that you can log back onto your pi via ssh.
 
 
