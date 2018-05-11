@@ -25,7 +25,7 @@ DANGER - if you perform some of these commands incorrectly you could wipe your O
 if you are comfortable with the commands involved.
 
 - Open a command shell in OS X.
-- run: ```diskutil list```. You will see a list of the connected drives. See the sample image below.  Take note of the "names" in the list such as /dev/disk0.
+- run: ```diskutil list```. You will see a list of the connected drives. See the sample image below.  Take note of the "names" in the list such as /dev/disk3.
 
 - insert your SD card into your computer's SD card reader.
 
@@ -54,9 +54,9 @@ As per [this page](https://www.raspberrypi.org/blog/another-update-raspbian/) yo
 
 Note: That this necessitates  putting your wifi password into a file on your SD card.
 
-- Create a file named wpa_supplicant.conf in the top directory of the newly created SD card image.  Use your favorite text editor to open a file and then save the empty file to the top level of the SD card image.
+- Create a file named wpa_supplicant.conf in the top directory of the newly created SD card image.  Use your favorite text editor to open a file and then save the empty file to the top level of the SD card image. Make sure it is saved as wpa_supplicant.conf. Some editors will try to be helpful and name the file wpa_supplicant.conf.txt. Don't let this happen.
 
-- Prepare your wpa_supplicant.conf file. Edit the file created above contain the correct wifi information for your new PI.  A sample file is copied below.  Note that you will have to set your country, ssid, and psk to values that match your network.  The sample file contains a hashed psk.  Google wap_supplicant to learn more about how to create this file.  You could put your wifi password directly in this file but it is not recommended as this pratice causes your password to be made vulnerable at multiple spots (e.g. on the SD card, in your editor's backup logs, etc).
+- Prepare your wpa_supplicant.conf file. Edit the file created above to contain the correct wifi information for your new PI.  A sample file is copied below.  Note that you will have to set your country, ssid, and psk to values that match your network.  The sample file contains a hashed psk.  Google wap_supplicant to learn more about how to create this file and hashed psk values.  You could put your wifi password directly in this file but it is not recommended as this practice causes your password to be made vulnerable at multiple spots (e.g. on the SD card, in your editor's backup logs, etc).
 
 ```
 ctrl_interface=DIR=/var/run/wpa_supplicant GROUP=netdev
@@ -76,4 +76,21 @@ By default Raspbian boots up with SSH disabled. To tell Raspbian to boot up with
 - ```df -l``` Use this command to find the name of your mounted SD volumne.
 - ```cd /Volumnes/boot``` /Volumnes/boot was taken from the output of the above command.
 - ```touch ssh``` This command creates an empty file named ssh.
+
+# Boot your Raspberry Pi and connect with ssh
+
+- run ```diskutil eject [name_of_your_sd_card_disk]`` to eject your SD card. On my system I ran ```diskUtil eject /dev/disk3```.
+
+- remove the SD card. Put it in your Raspberry pi (need picture showing proper orientation) and power up your pi.
+- Locate your PI on the network and identify it's IP address. I do this by logging into my router and looking at the list of DHCP leases.  The PI will identify itself in this list as ```raspberrypi```.
+- run ```ssh pi@[ip address of your pi]``` on my setup ran ```ssh 192.168.4.147```
+- You will be prompted for a password. Enter "raspberry". This is the default password. You should change this immediately.
+- run ```passwd pi``` and follow the prompts to change your password.
+
+# Next steps
+
+- Harden your install of Raspbian
+- Install prerequisite software mvp blossom
+- Install mvp blossom
+
 
