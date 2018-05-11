@@ -1,5 +1,9 @@
 # DISCLAIMER
-This page contains information that the mvp team has compiled from various sources to document Raspberry PI security tips that they have picked up over the years.  We are not security professionals.  Please consult an expert before making any decision regadring the security of your Raspberry PI or any connected system or LAN.
+We are not security professionals.  Please consult an expert before making any decision regarding the security of your Raspberry PI or any connected system or LAN.
+
+Please see [Securing your Raspberry Pi](https://www.raspberrypi.org/documentation/configuration/security.md) for information.
+
+Here are some security related configurations that our team has tried in the past:
 
 # Make sure your pi is up to date.
 - sudo apt-get update
