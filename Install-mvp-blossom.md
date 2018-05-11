@@ -1,4 +1,6 @@
-# The installation of mvp blossom assumes that you have a Raspberry PI running Raspbian.  The following two pages cover installing Raspbian and making security related changes:
+# Introduction
+
+The installation of mvp blossom assumes that you have a Raspberry PI running Raspbian.  The following two pages cover installing Raspbian and making security related changes:
 
 [[Install Raspbian]]<br>
 [[Harden your Raspberry]]<br>
