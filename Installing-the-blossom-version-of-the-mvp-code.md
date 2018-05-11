@@ -54,7 +54,10 @@ As per [this page](https://www.raspberrypi.org/blog/another-update-raspbian/) yo
 
 Note: That this necessitates  putting your wifi password into a file on your SD card.
 
-- prepare your wpa_supplicant.conf file.
+- Prepare your wpa_supplicant.conf file. Create a file named wpa_supplicant_conf.  The file that I created it listed below.  Note that you will have to set your country, ssid, and psk to values that match your network.  I'm using hashed psk values here.  Google wap_supplicant to learn more about how to create this file.  You could put. your wifi password direclty in this file but it is not recommended as causes your password to be made vulnerable at multiple spots (e.g. on the SD card, in your editor's backup logs, etc).w
+
+- Copy the wpa_su
+
 ```
 ctrl_interface=DIR=/var/run/wpa_supplicant GROUP=netdev
 update_config=1
@@ -62,7 +65,7 @@ country=US
 
 network={
     ssid="the Munster Household"
-    psk="ILoveFluffy"
+    psk=58639.....34956234
     key_mgmt=WPA-PSK
 }
 ```
