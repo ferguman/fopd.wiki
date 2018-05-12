@@ -37,6 +37,8 @@ Unfortunately this is currently a lengthy process. See [here](https://www.hackst
 
 After you install couchdb then follow the [couchdb setup instructions](http://docs.couchdb.org/en/latest/install/setup.html)
 
+The installation that I performed left the configuration files at /home/couchdb/etc.
+
 ## Download Blossom Software
 TBD: need to create the blossom tag in Git
 - ```cd ~```
