@@ -35,6 +35,8 @@ Use the raspi-config command line configuration editor tool to enable I2C and 1-
 ### Install couch db
 Unfortunately this is currently a lengthy process. See [here](https://www.hackster.io/mehealth-ch/installing-couchdb-on-raspbian-stretch-ccb2a7) or [here](https://andyfelong.com/2017/09/couchdb-2-1-on-raspberry-pi-raspbian-stretch/)
 
+After you install couchdb then follow the [couchdb setup instructions](http://docs.couchdb.org/en/latest/install/setup.html)
+
 ## Download Blossom Software
 TBD: need to create the blossom tag in Git
 - ```cd ~```
