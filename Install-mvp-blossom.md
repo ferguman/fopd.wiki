@@ -39,6 +39,8 @@ After you install couchdb then follow the [couchdb setup instructions](http://do
 
 The installation that I performed left the configuration files at /home/couchdb/etc.
 
+TBD: Need to add a couchdb user that the mvp python code will use to post to the server. Also setup the server so that it only allows local posts. Also add a replication server to the python code configuration file and enable couchdb to be replicated.
+
 ## Download Blossom Software
 TBD: need to create the blossom tag in Git
 - ```cd ~```
