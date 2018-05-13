@@ -31,6 +31,8 @@ Use the raspi-config command line configuration editor tool to enable I2C and 1-
 
 ### python 3
 
+### MQTT Paho Client
+```pip3 install paho-mqtt``` -> Remember Blossom runs on Python 3.
 
 ### Install couch db
 Unfortunately this is currently a lengthy process. See [here](https://www.hackster.io/mehealth-ch/installing-couchdb-on-raspbian-stretch-ccb2a7) or [here](https://andyfelong.com/2017/09/couchdb-2-1-on-raspberry-pi-raspbian-stretch/)
@@ -44,7 +46,7 @@ TBD: Need to add a couchdb user that the mvp python code will use to post to the
 ## Download Blossom Software
 TBD: need to create the blossom tag in Git
 - ```cd ~```
-- git clone "https://github.com/ferguman/openag-mvp"
+- ```git clone "https://github.com/ferguman/openag-mvp```
 
 
 
