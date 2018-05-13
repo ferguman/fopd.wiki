@@ -3,7 +3,7 @@
 - The target hardware is a [MVP II](https://github.com/webbhm/OpenAg-MVP-II) compatible system.
 - The blossom version of the code is being installed
 - You will use an OS X system to prepare and SD card for the Raspberry PI that is attached to your MVP
-- You will configure the SD card to autoconnect to your wireless network on boot. This will allow you to set things up with out neededing to connect a keyboard and mouse to your Raspberry Pi.
+- You will configure the SD card to autoconnect to your wireless network on boot. This will allow you to set things up with out needing to connect a keyboard and mouse to your Raspberry Pi.
 - You will use SSH to connect to your MVP to configure it and install the mvp software
 - You will use SSH to configure and control your MVP
 
