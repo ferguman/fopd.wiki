@@ -75,7 +75,7 @@ By default Raspbian boots up with SSH disabled. To tell Raspbian to boot up with
 
 # Boot your Raspberry Pi and connect with ssh
 
-- run ```diskutil eject [name_of_your_sd_card_disk]`` to eject your SD card. On my system I ran ```diskUtil eject /dev/disk3```.
+- run ```diskutil eject [name_of_your_sd_card_disk]``` to eject your SD card. On my system I ran ```diskUtil eject /dev/disk3```.
 
 - remove the SD card. Put it in your Raspberry pi (need picture showing proper orientation) and power up your pi.
 - Locate your PI on the network and identify it's IP address. I do this by logging into my router and looking at the list of DHCP leases.  The PI will identify itself in this list as ```raspberrypi```.
