@@ -37,8 +37,6 @@ if you are comfortable with the commands involved.
 
 - If you run into issues with the above command then:
    - Use the [Official SD Memory Card Formatter](https://www.sdcard.org/downloads/formatter_4/) application to format your SD.
-   - Remove your SD card from your OS X computer
-   - Go back to the first command in this list (i.e ```diskutil list```) and start over.
 
 - run ```diskutil unmountDisk [your_drive_name]```.
 
