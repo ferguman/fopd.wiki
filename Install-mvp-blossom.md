@@ -2,7 +2,7 @@
 
 The installation of mvp blossom assumes that you have an SSH accessible Raspberry PI running Raspbian on an MVP II compatible hardware system with all fans, lights, etc in working order and connected to the PI as per the MVP II build instructions.
 
-The following two pages cover installing Raspbian and making security related changes:
+The following two pages cover installing Raspbian and making security related changes. If you build your system starting with a blank SD card then goto follow the instructions contained in these two pages and then come back to this page to install the blossom version of the mvp code.
 
 [[Install Raspbian]]<br>
 [[Harden your Raspberry]]<br>
@@ -42,6 +42,8 @@ After you install couchdb then follow the [couchdb setup instructions](http://do
 The installation that I performed left the configuration files at /home/couchdb/etc.
 
 TBD: Need to add a couchdb user that the mvp python code will use to post to the server. Also setup the server so that it only allows local posts. Also add a replication server to the python code configuration file and enable couchdb to be replicated.
+
+TBD: Need to install the mvp couchdb.
 
 ## Download Blossom Software
 TBD: need to create the blossom tag in Git
