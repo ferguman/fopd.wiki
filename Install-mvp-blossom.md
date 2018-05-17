@@ -58,6 +58,12 @@ TBD: need to create the blossom tag in Git
 - ```cd ~```
 - ```git clone "https://github.com/ferguman/openag-mvp```
 
+## Run the mvp compenent programs
+- ```sudo -i -u couchdb /home/couchdb/bin/couchdb```
+- ```cd ~/openag-mvp/```
+- ```python3 web_server.py```
+- ```python3 mvp.py```
+
 
 
 
