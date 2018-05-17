@@ -20,6 +20,10 @@
 * MVP in Schools - Need to develop a cloud db for MVP where people can register their MVP and then control/analyze/collaborate their non-profit MVP installation.
 * Cloud experiment - USF will create a reference stack for stage 1, 2, 3, and 4.
 * Next gen MVP - Does MarsFarm want group support for the next generation MVP?
+* GUI interface for setting persistent variables (could be local)
+* Add a pump for when have to be away for a while and need to refill the reservoir.
+* Light control for controllable LEDs
+
 
 
 
