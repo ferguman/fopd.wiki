@@ -30,9 +30,17 @@ Use the raspi-config command line configuration editor tool to enable I2C and 1-
 - ```sudo apt-get uppgrade git``` - this command will check that you have the newest version of the git software along with all dependencies. Follow the prompts to get your system upgraded.
 
 ### python 3
+Make sure you are running python 3 and that it is up to date.
+TBD: Need instructions on how to verify that python 3 is installed an up to date.
 
 ### MQTT Paho Client
 ```pip3 install paho-mqtt``` -> Remember Blossom runs on Python 3.
+
+### pygal
+```pip3 install pygal```
+
+### smbus2
+```pip3 install smbus2```
 
 ### Install couch db
 Unfortunately this is currently a lengthy process. See [here](https://www.hackster.io/mehealth-ch/installing-couchdb-on-raspbian-stretch-ccb2a7) or [here](https://andyfelong.com/2017/09/couchdb-2-1-on-raspberry-pi-raspbian-stretch/)
