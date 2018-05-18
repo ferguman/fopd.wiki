@@ -30,7 +30,9 @@ Use the raspi-config command line configuration editor tool to enable I2C and 1-
 - ```sudo apt-get uppgrade git``` - this command will check that you have the newest version of the git software along with all dependencies. Follow the prompts to get your system upgraded.
 
 ### python 3
-Make sure you are running python 3 and that it is up to date.
+Make sure you are running python 3.5 and that it is up to date.
+```python3 version``` - will show your python version. If your version number is less than 3.5 then upgrade to
+the latest version of python.
 TBD: Need instructions on how to verify that python 3 is installed an up to date.
 
 ### MQTT Paho Client
