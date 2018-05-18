@@ -29,6 +29,9 @@ Use the raspi-config command line configuration editor tool to enable I2C and 1-
 ### fswebcam
 ```sudo apt-get install fswebcam```
 
+### i2ctools
+```sudo apt-get install -y i2c-tools``` - this is optional. Having the i2ctools installed is handy for debugging i2c related problems.  Look [here](https://learn.sparkfun.com/tutorials/raspberry-pi-spi-and-i2c-tutorial) for helpful command line i2c related utilities such as ```i2cdetect -y 1```
+
 ### git
 - ```sudo apt-get uppgrade git``` - this command will check that you have the newest version of the git software along with all dependencies. Follow the prompts to get your system upgraded.
 
