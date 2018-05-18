@@ -60,11 +60,13 @@ TBD: need to create the blossom tag in Git
 - ```cd ~```
 - ```git clone "https://github.com/ferguman/openag-mvp```
 
-## Run the mvp compenent programs
-- ```sudo -i -u couchdb /home/couchdb/bin/couchdb```
-- ```cd ~/openag-mvp/```
-- ```python3 web_server.py```
-- ```python3 mvp.py```
+## Run the mvp component programs
+
+- In order to get a feel for the mvp software components open three ssh shells on your RP and run the three mvp component software applications (couchdb, web server, and mvp):
+   - ```sudo -i -u couchdb /home/couchdb/bin/couchdb```
+   - ```cd ~/openag-mvp/```
+   - ```python3 web_server.py```
+   - ```python3 mvp.py```
 
 
 
