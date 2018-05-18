@@ -59,7 +59,10 @@ The installation that I performed left the configuration files at /home/couchdb/
 
 TBD: Need to add a couchdb user that the mvp python code will use to post to the server. Also setup the server so that it only allows local posts. Also add a replication server to the python code configuration file and enable couchdb to be replicated.
 
-TBD: Need to install the mvp couchdb.
+### Install the mvp couchdb
+-```cd ~/openag-mvp```
+- ```curl -X PUT http://localhost:5984/mvp_sensor_data```
+- ```curl -X PUT http://localhost:5984/mvp_sensor_data/_design/doc --upload-file ./setup/view.txt```
 
 ## Download Blossom Software
 TBD: need to create the blossom tag in Git
