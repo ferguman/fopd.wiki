@@ -36,7 +36,7 @@ the latest version of python.
 TBD: Need instructions on how to verify that python 3 is installed an up to date.
 
 ### MQTT Paho Client
-```pip3 install paho-mqtt``` -> Remember Blossom runs on Python 3.
+```pip3 install paho-mqtt```
 
 ### pygal
 ```pip3 install pygal```
