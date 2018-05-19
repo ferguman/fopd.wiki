@@ -11,17 +11,28 @@ The following two pages cover installing Raspbian and making security related ch
 
 ## Hardware Configuration
 
-Use the raspi-config command line configuration editor tool to enable I2C and 1-Wire on your PI. Detailed instructions are given below but you may find it easier just to run the ```sudo raspi-config``` command and then poke around on your own to get the job done. In other words it's self explanatory.
+Use the raspi-config command line configuration editor tool to set the following items on your Raspberry Pi:
+- Enable I2C
+- Enable 1-Wire
+- Set the time zone to your local time zone - This is optional.  The default time zone is UTC but if you want things to display times in your time zone then do this.
+
+Detailed instructions are given below for making the above changes but you may find it easier just to run the```sudo raspi-config``` command and then poke around on your own to get the job done. In other words it's self explanatory.
 
 - Connect to your pi via ssh
 - ```sudo raspi-config``` - this command will open the configuration editor. See screen shot below (TBD - need screen shot). Use your arrow keys and the tab button to navigate in this editor.
    - select ```5 Interfacing Options``` and then press your Return (aka Enter) key.
-   - select ```P5 I2C`` and then press Return.
-   - select ```yes``` and then press Return. At this point you should see a screen that says something like ```The ARM I2C interface is enabled```.
-   - select ```ok``` and hit return at the above referenced dialog box. You should be taken back to the top level menu.
+      - select ```P5 I2C`` and then press Return.
+      - select ```yes``` and then press Return. At this point you should see a screen that says something like ```The ARM I2C interface is enabled```.
+      - select ```ok``` and hit return at the above referenced dialog box. You should be taken back to the top level menu.
    - select ```5 Interfacing Options``` and then press your Return (aka Enter) key.
-   - select ```P7 1-Wire``` and then press Return.
-   - select ```yes``` and then press Return. At this point you should see a screen that says something like ```The one-wire interface is enabled```. Press return to close this dialog.
+      - select ```P7 1-Wire``` and then press Return.
+      - select ```yes``` and then press Return. At this point you should see a screen that says something like ```The one-wire interface is enabled```. Press return to close this dialog.
+      - select ```4 Localisation Options``` and then press Return.
+   - select ```I2 Change Timezone``` and then press Return.  Note your screen may change back to the shell for a few seconds. Don't panic. Wait for the system to refresh the screen back to the raspi-config interface.
+      - Select your country and press Return. (Note if you live in the USA then select US. Don't select America. If you select America then these detailed instructions go off track, however you can still get the job done).
+      - Select your time zone and then press Return
+      - select ```<Finish>``` and then hit return.
+
    - select ```<Finish>``` and press Return to exit the configuration editor.
 
 ## Install Requisite Software
