@@ -31,7 +31,6 @@ Detailed instructions are given below for making the above changes but you may f
       - select ```I2 Change Timezone``` and then press Return.  Note your screen may change back to the shell for a few seconds. Don't panic. Wait for the system to refresh the screen back to the raspi-config interface.
       - Select your country and press Return. (Note if you live in the USA then select US. Don't select America. If you select America then these detailed instructions go off track, however you can still get the job done).
       - Select your time zone and then press Return
-      - select ```<Finish>``` and then hit return.
 
    - select ```<Finish>``` and press Return to exit the configuration editor.
 
