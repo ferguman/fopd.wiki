@@ -27,8 +27,8 @@ Detailed instructions are given below for making the above changes but you may f
    - select ```5 Interfacing Options``` and then press your Return (aka Enter) key.
       - select ```P7 1-Wire``` and then press Return.
       - select ```yes``` and then press Return. At this point you should see a screen that says something like ```The one-wire interface is enabled```. Press return to close this dialog.
-      - select ```4 Localisation Options``` and then press Return.
-   - select ```I2 Change Timezone``` and then press Return.  Note your screen may change back to the shell for a few seconds. Don't panic. Wait for the system to refresh the screen back to the raspi-config interface.
+   - select ```4 Localisation Options``` and then press Return.
+      - select ```I2 Change Timezone``` and then press Return.  Note your screen may change back to the shell for a few seconds. Don't panic. Wait for the system to refresh the screen back to the raspi-config interface.
       - Select your country and press Return. (Note if you live in the USA then select US. Don't select America. If you select America then these detailed instructions go off track, however you can still get the job done).
       - Select your time zone and then press Return
       - select ```<Finish>``` and then hit return.
