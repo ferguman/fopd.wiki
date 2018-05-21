@@ -102,13 +102,13 @@ Wants=network-online.target<br>
 After=network-online.target<br>
 <br>
 [Service]<br>
-RuntimeDirectory=/home/couchdb
-User=couchdb
-ExecStart=/home/couchdb/bin/couchdb
-Restart=on-failure
-
-[Install]
-WantedBy=multi-user.target
+RuntimeDirectory=/home/couchdb<br>
+User=couchdb<br>
+ExecStart=/home/couchdb/bin/couchdb<br>
+Restart=on-failure<br>
+<br>
+[Install]<br>
+WantedBy=multi-user.target<br>
 
 ### Sample Web Server and MVP service files
 Refer to the comments in the files web_server.py and mvp.py for sample systemd service files.
