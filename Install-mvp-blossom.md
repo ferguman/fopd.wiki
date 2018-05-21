@@ -96,12 +96,12 @@ TBD: need to create the blossom tag in Git
 In order to have all three mvp software components (couchdb, web server, and mvp.py) automatically start one can set them ups systemd services.  See method 3 in [this guide](https://www.dexterindustries.com/howto/run-a-program-on-your-raspberry-pi-at-startup/).  Further information on systemd is available [here](https://www.digitalocean.com/community/tutorials/how-to-use-systemctl-to-manage-systemd-services-and-units).
 
 ### Sample couchdb systemd service file
-[Unit]
-Description=System-wide CouchDB instance
-Wants=network-online.target
-After=network-online.target
-
-[Service]
+[Unit]<br>
+Description=System-wide CouchDB instance<br>
+Wants=network-online.target<br>
+After=network-online.target<br>
+<br>
+[Service]<br>
 RuntimeDirectory=/home/couchdb
 User=couchdb
 ExecStart=/home/couchdb/bin/couchdb
