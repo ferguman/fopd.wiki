@@ -67,9 +67,13 @@ After you install couchdb then follow the [couchdb setup instructions](http://do
 
 The installation that I performed left the configuration files at /home/couchdb/etc.
 
-Note: See the systemd information further down in this post for instructions on creating a service that starts couchdb automatically every time your pi boots.
+### Limit Futon to localhost
+- ```sudo vim /home/couchdb/etc/local.ini```
+   - Change the contents of local.ini to include the following two settings: 
+      - ```port = 5984```
+      - ```bind_address = 127.0.0.1```
 
-TBD: Need to add a couchdb user that the mvp python code will use to post to the server. 
+Note: See the systemd information further down in this post for instructions on creating a service that starts couchdb automatically every time your pi boots. 
 
 ### Install the mvp couchdb
 - ```cd ~/openag-mvp```
