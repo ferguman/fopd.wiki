@@ -72,6 +72,10 @@ The installation that I performed left the configuration files at /home/couchdb/
    - Change the contents of local.ini to include the following two settings: 
       - ```port = 5984```
       - ```bind_address = 127.0.0.1```
+- Confirm that you can use an SSH tunnel to view the Futon interface running on your pi
+   - Open a shell on your local machine and enter this command: ```ssh -L5984:127.0.0.1:5984 pi@[your_pis_ip_address]``` - This command will open an SSH tunnel between your machine and your pi. On my setup the I used the command: ```ssh -L5984:127.0.0.1:5984 pi@mvp1.local```
+   - Now open a web browser on your local machine and surf to ```http://localhost:5984/_utils/``` - Due to the magic of ssh tunneling you should see the Futon web interface for your pi.
+
 
 Note: See the systemd information further down in this post for instructions on creating a service that starts couchdb automatically every time your pi boots. 
 
