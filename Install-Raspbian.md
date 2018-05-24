@@ -86,8 +86,7 @@ By default Raspbian boots up with SSH disabled. To tell Raspbian to boot up with
 
 # Next steps
 
-- Harden your install of Raspbian
-- Install prerequisite software mvp blossom
-- Install mvp blossom
+- [[Harden your Raspbian]]
+- [[Install mvp blossom]]
 
 
