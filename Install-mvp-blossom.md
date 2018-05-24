@@ -32,7 +32,7 @@ Detailed instructions are given below for making the above changes but you may f
       - Select your country and press Return. (Note if you live in the USA then select US. Don't select America. If you select America then these detailed instructions go off track, however you can still get the job done).
       - Select your time zone and then press Return
 
-   - select ```<Finish>``` and press Return to exit the configuration editor.
+   - select ```<Finish>``` and press Return to exit the configuration editor. The system may ask you if you want to reboot in which case reboot and then re-establish and ssh shell on your Pi after it reboots.
 
 ## Install Requisite Software
 
