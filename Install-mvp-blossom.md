@@ -79,18 +79,18 @@ The installation that I performed left the configuration files at /home/couchdb/
 
 Note: See the systemd information further down in this post for instructions on creating a service that starts couchdb automatically every time your pi boots. 
 
+## Download Blossom Software
+
+- ```cd ~```
+- ```git clone "https://github.com/ferguman/openag-mvp```
+- ```git checkout blossom```
+
 ### Install the mvp couchdb
 - ```sudo -i -u couchdb /home/couchdb/bin/couchdb``` - this commands runs the couchdb service. Skip this step if you already have it running.
 In a separate shell do the following
 - ```cd ~/openag-mvp```
 - ```curl -X PUT http://localhost:5984/mvp_sensor_data```
 - ```curl -X PUT http://localhost:5984/mvp_sensor_data/_design/doc --upload-file ./setup/view.txt```
-
-## Download Blossom Software
-
-- ```cd ~```
-- ```git clone "https://github.com/ferguman/openag-mvp```
-- ```git checkout blossom```
 
 ## Run the mvp component programs
 
