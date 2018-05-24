@@ -16,7 +16,7 @@
 
 # Get Raspbian
 
-- Download [raspbian](https://www.raspberrypi.org/downloads/raspbian/).  For these instructions I downloaded the zip version of "stretch desktop" named: ```2018-04-18-raspbian-stretch.zip```
+- Download [raspbian](https://www.raspberrypi.org/downloads/raspbian/).  For these instructions I downloaded the zip version of "stretch with desktop" file name: ```2018-04-18-raspbian-stretch.zip```
 - Double click the file zip file downloaded above at which point your OS X system will unzip the contents. After your system is done unzipping it will create an image file. The image file created on my system was named: ```2018-04-18-raspbian-stretch.img```.  Make note of the image file name. You will need it later when you see "[name_of_your_raspbian_img_file]" in the instructions.
 - Note as time moves on and new versions of Raspbian are released the file names given above will become obsolete.  Just go with the flow and use the newest released version of Raspbian. It will probably work but no guarantees. Sorry I didn't create the Internet.
 
