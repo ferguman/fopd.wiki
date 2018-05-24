@@ -8,6 +8,7 @@ Here are some security related configurations that our team has tried in the pas
 # Make sure your pi is up to date.
 - sudo apt-get update
 - sudo apt-get install
+- sudo apt-get upgrade
 
 # Install your favorite text editor.
 Skip this step if you don't want vim on your pi.
