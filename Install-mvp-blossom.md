@@ -90,8 +90,9 @@ Note: See the systemd information further down in this post for instructions on 
 - ```sudo -i -u couchdb /home/couchdb/bin/couchdb``` - this commands runs the couchdb service. Skip this step if you already have it running.
 In a separate shell do the following
 - ```cd ~/mvp```
-- ```curl -X PUT http://localhost:5984/mvp_sensor_data```
-- ```curl -X PUT http://localhost:5984/mvp_sensor_data/_design/doc --upload-file ./setup/view.txt```
+Note in the commands below you will need to fill in the couch db admin username and password that you created when you setup your couchddb.
+- ```curl -X PUT http://[admin_username]:[admin_password]@localhost:5984/mvp_sensor_data```
+- ```curl -X PUT http://[admin_username]:[admin_password]@localhost:5984/mvp_sensor_data/_design/doc --upload-file ./setup/view.txt```
 
 ## Run the mvp component programs
 
