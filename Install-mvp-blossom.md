@@ -43,7 +43,7 @@ Detailed instructions are given below for making the above changes but you may f
 ```sudo apt-get install -y i2c-tools``` - this is optional. Having the i2ctools installed is handy for debugging i2c related problems.  Look [here](https://learn.sparkfun.com/tutorials/raspberry-pi-spi-and-i2c-tutorial) for helpful command line i2c related utilities such as ```i2cdetect -y 1```
 
 ### git
-- ```sudo apt-get uppgrade git``` - this command will check that you have the newest version of the git software along with all dependencies. Follow the prompts to get your system upgraded.
+- ```sudo apt-get upgrade git``` - this command will check that you have the newest version of the git software along with all dependencies. Follow the prompts to get your system upgraded.
 
 ### python 3
 Make sure you are running python 3.5 and that it is up to date.
