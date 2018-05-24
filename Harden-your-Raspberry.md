@@ -20,7 +20,7 @@ then give it a unique hostname.
 - ```sudo vim /etc/hosts``` -> In this file change "raspberrypi" to what name you want your host to have such as "viper" or "hostnumber345322" or whatever.
 - ```sudo vim /etc/hostname``` -> Do the same in this file.
 - ```sudo reboot now``` -> this will reboot your pi causing you to lose your shell connection. Wait about 10 seconds and then test that you see the your new host name in your routers DHCP lease table.
-- ```ssh pi@mvp1.local``` -> log back on your pi. You may be able to use the new host name if your network supports (TBD lookiup the buzzward) as my network does.
+- ```ssh pi@mvp1.local``` -> log back on your pi. You may be able to use the new host name if your network supports [.local](https://en.wikipedia.org/wiki/.local) DNS resolution as my network does.
 
 # Restrict ssh access to key based
 This change will disable password based ssh access to your pi and restrict access to keys that you place on the pi. See [here](https://www.raspberrypi.org/documentation/remote-access/ssh/passwordless.md) or [here](http://raspi.tv/2012/how-to-set-up-keys-and-disable-password-login-for-ssh-on-your-raspberry-pi)for more details.  You might find the preceding references or others you can find by searching on the Internet more accessible to your needs in which case you can ignore the following steps in this section.
