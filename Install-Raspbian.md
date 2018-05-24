@@ -31,14 +31,14 @@ if you are comfortable with the commands involved.
 
 - run: ```diskutil list``` again. Check the resulting listing.  There should be a new drive name (something like "/dev/disk3") that was not present the first time that you ran diskutil. This new drive is your SD cards drive name. Make sure that you use it in place of the text [name_of_your_sd_card_disk] in the instructions that follow.
 
-- run ```diskutil unmountDisk [your_drive_name]```.  For example on my system my SD card was named /dev/disk3 so I ran the following command: ```diskutil unmountDisk /dev/disk3```. 
+- run ```diskutil unmountDisk [name_of_your_sd_card_disk]```.  For example on my system my SD card was named /dev/disk3 so I ran the following command: ```diskutil unmountDisk /dev/disk3```. 
 
 - run ```sudo diskutil eraseDisk FAT32 MVP MBRFormat [name_of_your_sd_card_disk]```. Note that this command will erase all the data on the drive name that you supply for [name_of_your_sd_card_disk]. Make damn sure you specify the correct disk name. On my system the command was: ```sudo diskutil eraseDisk FAT32 MBR MBRFormat /dev/disk3```.  Note that the second parameter to the ``eraseDisk`` command is the name that you want the drive to have and thus you are free to choose whatever you want for this value. I used "MBR".
 
 - If you run into issues with the above command then:
    - Use the [Official SD Memory Card Formatter](https://www.sdcard.org/downloads/formatter_4/) application to format your SD.
 
-- run ```diskutil unmountDisk [your_drive_name]```.
+- run ```diskutil unmountDisk [name_of_your_sd_card_disk]```.
 
 - run ```sudo dd bs=1m if=Downloads/[name_of_your_raspbian_img_file]  of=[rdisk_access_to_your_sd_card]```. For example on my system I ran: ```sudo dd bs=1m if=Downloads/2018-04-18-raspbian-stretch.img  of=/dev/rdisk3```. Note that [rdisk_access_to_your_sd_card] is a faster access method to your card.  This command will take awhile to complete and will not show any status.  Be patient and wait for the command to complete.
 
@@ -52,7 +52,7 @@ As per [this page](https://www.raspberrypi.org/blog/another-update-raspbian/) yo
 
 - Create a file named wpa_supplicant.conf in the top directory of the newly created SD card image.  Use your favorite text editor to open a file and then save the empty file to the top level of the SD card image. Make sure it is saved as wpa_supplicant.conf. Some editors will try to be helpful and name the file wpa_supplicant.conf.txt. Don't let this happen.
 
-- Prepare your wpa_supplicant.conf file. Edit the file created above to contain the correct wifi information for your new PI.  A sample file is copied below.  Note that you will have to set your country, ssid, and psk to values that match your network.  The sample file contains a hashed psk.  Google wap_supplicant to learn more about how to create this file and hashed psk values.  You could put your wifi password directly in this file but it is not recommended as this practice causes your password to be made vulnerable at multiple spots (e.g. on the SD card, in your editor's backup logs, etc).
+- Prepare your wpa_supplicant.conf file. Edit the file created above to contain the correct wifi information for your new PI.  A sample file is copied below.  Note that you will have to set your country, ssid, and psk to values that match your network.  The sample file contains a hashed psk.  Google wpa_supplicant to learn more about how to create this file and hashed psk values.  You could put your wifi password directly in this file but it is not recommended as this practice causes your password to be made vulnerable at multiple spots (e.g. on the SD card, in your editor's backup logs, etc).
 
 ```
 ctrl_interface=DIR=/var/run/wpa_supplicant GROUP=netdev
@@ -69,8 +69,9 @@ network={
 # Enable SSH at First Boot
 
 By default Raspbian boots up with SSH disabled. To tell Raspbian to boot up with SSH enabled create a file named ssh in the root directory. Here is how I did that:
-- ```df -l``` Use this command to find the name of your mounted SD volumne.
-- ```cd /Volumnes/boot``` /Volumnes/boot was taken from the output of the above command.
+
+- ```df -l``` Use this command to find the name of your mounted SD volume.
+- ```cd /Volumes/boot``` /Volumes/boot was taken from the output of the above command.
 - ```touch ssh``` This command creates an empty file named ssh.
 
 # Boot your Raspberry Pi and connect with ssh
