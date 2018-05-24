@@ -42,4 +42,6 @@ The following instructions assume you currently have an SSH public key and know 
 - ```exit``` - get back out of you pi and into your local machine's shell.
 - ```ssh pi@[ip address of your pi]``` - Confirm that you can log back onto your pi via ssh.
 
+# Next Step
+[[Install mvp blossom]]
 
