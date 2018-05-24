@@ -84,9 +84,7 @@ By default Raspbian boots up with SSH disabled. To tell Raspbian to boot up with
 - You will be prompted for a password. Enter "raspberry". This is the default password. You should change this immediately.
 - run ```passwd pi``` and follow the prompts to change your password.
 
-# Next steps
+# Next step: [[Harden your Raspberry]]
 
-- [[Harden your Raspbian]]
-- [[Install mvp blossom]]
 
 
