@@ -9,7 +9,7 @@
 
 # What you need:
 
-- An SD card
+- An SD card - Nothing huge 8G or 16G
 - A Macbook Pro or equivalent OS X system
 - An MVP system
 - A LAN with Wifi that both your Macbook Pro and the MVP can connect to.
