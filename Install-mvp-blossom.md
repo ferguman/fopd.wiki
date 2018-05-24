@@ -88,6 +88,10 @@ Note: See the systemd information further down in this post for instructions on 
 TBD: need to create the blossom tag in Git
 - ```cd ~```
 - ```git clone "https://github.com/ferguman/openag-mvp```
+- ```git checkout blossom```
+
+## Configure your installation
+-
 
 ## Run the mvp component programs
 
