@@ -136,9 +136,9 @@ Refer to the comments in the files web_server.py and mvp.py for sample systemd s
 ### Auto start the mvp components
 Tell sytemd to automatically start the mvp services every time linux boots.  Do this using the ```enable``` command:
 
-```sudo systemctl enable couchdb.service```
-```sudo systemctl enable mvp.service```
-```sudo systemctl enable mvp_webserver.service```
+```sudo systemctl enable couchdb.service```<br>
+```sudo systemctl enable mvp.service```<br>
+```sudo systemctl enable mvp_webserver.service```<br>
 
 
 
