@@ -113,7 +113,7 @@ Note in the commands below you will need to fill in the couch db admin username 
 The first time you run mvp.py and mvp_webserver.py they automatically create configuration files in the config directory.  These files should work "out of the box".  Edit these files to review and/or change the configuration settings. 
 
 ## Run the mvp components as systemd services
-In order to have all three mvp software components (couchdb, web server, and mvp.py) automatically start one can set them ups systemd services.  See method 3 in [this guide](https://www.dexterindustries.com/howto/run-a-program-on-your-raspberry-pi-at-startup/).  Further information on systemd is available [here](https://www.digitalocean.com/community/tutorials/how-to-use-systemctl-to-manage-systemd-services-and-units).
+In order to have all three mvp software components (couchdb, web server, and mvp.py) automatically start one can set them up as systemd services.  See method 3 in [this guide](https://www.dexterindustries.com/howto/run-a-program-on-your-raspberry-pi-at-startup/).  Further information on systemd is available [here](https://www.digitalocean.com/community/tutorials/how-to-use-systemctl-to-manage-systemd-services-and-units).
 
 ### Sample couchdb systemd service file
 [Unit]<br>
@@ -131,7 +131,7 @@ Restart=on-failure<br>
 WantedBy=multi-user.target<br>
 
 ### Sample Web Server and MVP service files
-Refer to the comments in the files web_server.py and mvp.py for sample systemd service files.
+Refer to the comments in the files web_server.py and mvp.py for sample systemd service file content.
  
 
 
