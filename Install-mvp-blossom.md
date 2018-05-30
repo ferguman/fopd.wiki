@@ -133,8 +133,12 @@ WantedBy=multi-user.target<br>
 ### Sample Web Server and MVP service files
 Refer to the comments in the files web_server.py and mvp.py for sample systemd service file content.
  
+### Auto start the mvp components
+Tell sytemd to automatically start the mvp services every time linux boots.  Do this using the ```enable``` command:
 
-
+```sudo systemctl enable couchdb.service```
+```sudo systemctl enable mvp.service```
+```sudo systemctl enable mvp_webserver.service```
 
 
 
