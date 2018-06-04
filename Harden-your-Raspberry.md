@@ -10,6 +10,9 @@ Here are some security related configurations that our team has tried in the pas
 - sudo apt-get install
 - sudo apt-get upgrade
 
+# Change the default password
+- ```passwd``` - The system will prompt you for your current password and then the new password.
+
 # Install your favorite text editor.
 Skip this step if you don't want vim on your pi.
 - sudo apt-get install vim
