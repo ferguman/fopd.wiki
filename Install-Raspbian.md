@@ -33,7 +33,7 @@ if you are comfortable with the commands involved.
 
 - run ```diskutil unmountDisk [name_of_your_sd_card_disk]```.  For example on my system my SD card was named /dev/disk3 so I ran the following command: ```diskutil unmountDisk /dev/disk3```. 
 
-- run ```sudo diskutil eraseDisk FAT32 MVP MBRFormat [name_of_your_sd_card_disk]```. Note that this command will erase all the data on the drive name that you supply for [name_of_your_sd_card_disk]. Make damn sure you specify the correct disk name. On my system the command was: ```sudo diskutil eraseDisk FAT32 MBR MBRFormat /dev/disk3```.  Note that the second parameter to the ``eraseDisk`` command is the name that you want the drive to have and thus you are free to choose whatever you want for this value. I used "MBR".
+- run ```sudo diskutil eraseDisk FAT32 MVP MBRFormat [name_of_your_sd_card_disk]```. Note that this command will erase all the data on the drive name that you supply for [name_of_your_sd_card_disk]. Make damn sure you specify the correct disk name. On my system the command was: ```sudo diskutil eraseDisk FAT32 MBR MBRFormat /dev/disk3```.  Note that the second parameter to the ``eraseDisk`` command is the name that you want the drive to have and thus you are free to choose whatever you want for this value. I used "MVP".
 
 - If you run into issues with the above command then:
    - Use the [Official SD Memory Card Formatter](https://www.sdcard.org/downloads/formatter_4/) application to format your SD.
