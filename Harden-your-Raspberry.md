@@ -31,12 +31,12 @@ This change will disable password based ssh access to your pi and restrict acces
 The following instructions assume you currently have an SSH public key and know how to use them. If not then check the references listed above for further information.
 
 ## Create the ssh directory on your pi
-- run ```cd ~```
-- run ```install -d -m 700 ~/.ssh```
-- run ```exit``` -> at this point verify that you are logged out of your pi and back "at" your local machines shell prompt.
+- ```cd ~```
+- ```install -d -m 700 ~/.ssh```
+- ```exit``` -> at this point verify that you are logged out of your pi and back "at" your local machines shell prompt.
 ## Upload your public ssh key to your pi.
-- run ```scp [name of your ssh public key file] pi@[ip address of your pi]:~/.ssh``` -> this will upload your public ssh key from your local machine (i.e your desktop or laptop) to the .ssh directory on the pi.
-- run ```ssh pi@[ip address of your pi] -> to log back onto the pi
+- ```scp [name of your ssh public key file] pi@[ip address of your pi]:~/.ssh``` -> this will upload your public ssh key from your local machine (i.e your desktop or laptop) to the .ssh directory on the pi.
+- ```ssh pi@[ip address of your pi]``` -> to log back onto the pi
 - ```cd .ssh```
 - ```mv [name of your publish ssh key file] authorized_keys``` -> this all assumes you have a fresh install of Raspbian with no pre-existing authorized_keys file. If you do have a pre-existing authorized_keys file then simply place a copy of your public key in it.
 - ```exit``` - get back out of you pi and into your local machine's shell.
