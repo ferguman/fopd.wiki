@@ -1,6 +1,6 @@
 # Firmware Install
 
-- see [[http://ferguman.blogspot.com/2018/02/change-sensors-or-actuators-used-by.html|Changing Firmware Devices] for instructions on how to add the FC V1 devices to the firmware.
+- see [[http://ferguman.blogspot.com/2018/02/change-sensors-or-actuators-used-by.html|Changing Firmware Devices]] for instructions on how to add the FC V1 devices to the firmware.
 
 
 
