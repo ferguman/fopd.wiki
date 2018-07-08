@@ -9,7 +9,7 @@
 
 - see [[changing devices|http://ferguman.blogspot.com/2018/02/change-sensors-or-actuators-used-by.html]] for instructions on how to add the FC V1 devices to the firmware.
 
--- Light Module
+   - Light Module
 
 
 # Raspberry PI
