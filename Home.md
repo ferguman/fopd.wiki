@@ -1,1 +1,5 @@
-Welcome to the openag-mvp wiki!
+TODOs:
+
+# Finish image upload implementation
+# Implement MQTT incoming command processor
+
