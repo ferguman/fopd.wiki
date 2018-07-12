@@ -1,5 +1,5 @@
-TODOs:
+# TODOs:
 
-# Finish image upload implementation
-# Implement MQTT incoming command processor
+- Finish image upload implementation
+- Implement MQTT incoming command processor
 
