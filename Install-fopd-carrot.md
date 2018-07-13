@@ -4,6 +4,4 @@
 
 TBD: Setup a python virtual environment to contain the carrot build.
 
-- '''pip install -r requirements.txt'''
-
-[Python JOSE](https://github.com/mpdavis/python-jose)
+- ```pip install -r requirements.txt```
