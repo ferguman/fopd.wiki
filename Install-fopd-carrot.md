@@ -2,7 +2,14 @@
 
 ## Python Packages
 
-- Setup a python virtual environment to contain the carrot build.
+- Make sure that you have Python 3 installed.
+
+- Setup a python virtual environment for your local instance of fopd.
+   - ```python3 -m venv venv```
+   - ```cd ./fopd```
    - ```python3 -m venv venv```
 
-- ```pip install -r requirements.txt```
+- Install the requisite Python packages
+   - ```cd ~/fopd```
+   - ```source ./venv/bin/activate```
+   - ```pip install -r requirements.txt```
