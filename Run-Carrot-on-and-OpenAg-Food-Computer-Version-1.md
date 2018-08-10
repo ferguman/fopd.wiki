@@ -3,6 +3,8 @@
 
 - We upgraded our Raspberry Pi to the Raspberry Pi 3 Model B.  Using and older model may work but this instruction set was developed using a Pi 3 Model B.
 
+- [[fc electrical assembly|https://github.com/OpenAgInitiative/gro-hardware/blob/master/ElectronicsSchematicLarge.pdf]]
+
 # Firmware Install
 
 - see [[firmware install|http://ferguman.blogspot.com/2018/01/openag-firmware-bare-mega-3560-install.html]] for instructions on how to install the firmware
