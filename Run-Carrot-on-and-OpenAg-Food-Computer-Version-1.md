@@ -1,9 +1,7 @@
 # Prerequisites
-- It is assumed that one has a Food Computer Version 1 that powers up and has working sensors and actuators installed.
+- It is assumed that one has a Food Computer Version 1 that powers up and has working sensors and actuators installed. See the [[Food Computer V1 electrical assembly|https://github.com/OpenAgInitiative/gro-hardware/blob/master/ElectronicsSchematicLarge.pdf]].
 
 - We upgraded our Raspberry Pi to the Raspberry Pi 3 Model B.  Using and older model may work but this instruction set was developed using a Pi 3 Model B.
-
-- [[fc electrical assembly|https://github.com/OpenAgInitiative/gro-hardware/blob/master/ElectronicsSchematicLarge.pdf]]
 
 # Firmware Install
 
