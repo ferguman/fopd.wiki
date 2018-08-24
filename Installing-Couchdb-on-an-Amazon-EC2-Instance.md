@@ -42,6 +42,7 @@ Follow the steps in the following sections at [[creating a couchdb database on a
 
 - Create an SSL Certificate with Let’s Encrypt/Certbot
 - Set up the Certificate in CouchDB
+- ```sudo chown -R couchdb:couchdb /opt/couchdb/letsencrypt/``` - Associates all the files with the user couchdb and the group couchdb.
 
 
 
