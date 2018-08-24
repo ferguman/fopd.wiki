@@ -34,24 +34,14 @@ You may have to use SSH tunneling in order to run browse the URLs given at the e
 
 You will need a public DNS record for your AWS instance that is not "banned" by the Lets Encrypt service.  Specifically the amazon AWS domain .amazonaws.com is currently banned by policy from letsencrypt.  NOTE: Amazon AWS may have a way of issuing SSL certs. I didn't research this but it makes sense that they would. Instead i used a public domain name that I have control of and my own DNS server to set things up.
 
-## Install the Lets Encrypt Software
-
-- ```sudo apt-get update```
-- ```sudo apt-get install software-properties-common```
-- ```sudo add-apt-repository ppa:certbot/certbot```
-- ```sudo apt-get update```
-- ```sudo apt-get install python-certbot-apache```
-
-## Open up port 80
+## Open Port 80 for Incoming Traffic
 Create a rule to allow the Lets Encrypt Server to hit your public IP address on port 80. Do this on AWS by editing the security group for your instance and adding the requisite rule.
 
-## Create your SSL certificate for the couchdb server
-- ```sudo mkdir /opt/couchdb/letsencrypt```
-- ```sudo certbot certonly --webroot -w /var/www/html --config-dir /opt/couchdb/letsencrypt --logs-dir /var/log/couchdb -d [YOUR SERVERS DOMAIN NAME]``` where you supply your own value for [YOUR SERVERS DOMAIN NAME] e.g. coolbeers.com.
+## Install Lets Encrypt
+Follow the steps in the following sections at [[creating a couchdb database on an Ubuntu Server |https://www.joshmorony.com/creating-a-couchdb-database-on-an-ubuntu-server-digital-ocean/]]:
 
+- Create an SSL Certificate with Let’s Encrypt/Certbot
+- Set up the Certificate in CouchDB
 
-# Set up your Instance network rules to allow public access to your couchdb
-
-   - 
 
 
