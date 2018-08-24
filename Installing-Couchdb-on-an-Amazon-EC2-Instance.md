@@ -34,8 +34,9 @@ You may have to use SSH tunneling in order to run browse the URLs given at the e
 
 You will need a public DNS record for your AWS instance that is not "banned" by the Lets Encrypt service.  Specifically the amazon AWS domain .amazonaws.com is currently banned by policy from letsencrypt.  NOTE: Amazon AWS may have a way of issuing SSL certs. I didn't research this but it makes sense that they would. Instead i used a public domain name that I have control of and my own DNS server to set things up.
 
-## Open Port 80 for Incoming Traffic
-Create a rule to allow the Lets Encrypt Server to hit your public IP address on port 80. Do this on AWS by editing the security group for your instance and adding the requisite rule.
+## Open Ports for Incoming Traffic
+- Open Port 80 for incoming traffic: Create a rule to allow the Lets Encrypt Server to hit your public IP address on port 80. Do this on AWS by editing the security group for your instance and adding the requisite rule.
+- Open Port 6984 for incoming traffic.
 
 ## Install Lets Encrypt
 Follow the steps in the following sections at [[creating a couchdb database on an Ubuntu Server |https://www.joshmorony.com/creating-a-couchdb-database-on-an-ubuntu-server-digital-ocean/]]:
