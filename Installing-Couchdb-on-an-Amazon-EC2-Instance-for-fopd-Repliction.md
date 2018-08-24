@@ -19,7 +19,7 @@
 You may have to use SSH tunneling in order to run browse the URLs given at the end of the named Installing CouchdB.
    - Setup an ssh tunnel to your Ubuntu server.  '''ssh -L5984:localhost:5984 -i [loction of your .pem file] [public ip address of your AWS instance]'''
 
-   - Browse following urls in your local machine's browser to verify your couchdb is setup ok.
+   - Browse following url in your local machine's browser to verify your couchdb is setup ok.
       - http://localhost:5984/ should return something like:\
 `couchdb	"Welcome"`\
 `version	"2.2.0"`\
@@ -30,7 +30,20 @@ You may have to use SSH tunneling in order to run browse the URLs given at the e
 `vendor`\
 `name	"The Apache Software Foundation"`\
 
+# Install the Lets Encrypt Software
 
+- ```sudo apt-get update```
+- ```sudo apt-get install software-properties-common```
+- ```sudo add-apt-repository ppa:certbot/certbot```
+- ```sudo apt-get update```
+- ```sudo apt-get install python-certbot-apache```
+
+# Create a rule to allow the Lets Encrypt Server to hit your public IP address:
+
+
+# Create your SSL certificate for the couchdb server
+- ```sudo mkdir /opt/couchdb/letsencrypt```
+- 
 # Set up your Instance network rules to allow public access to your couchdb
 
    - 
