@@ -21,14 +21,14 @@ You may have to use SSH tunneling in order to run browse the URLs given at the e
 
    - Browse following urls in your local machine's browser to verify your couchdb is setup ok.
       - http://localhost:5984/ should return something like:\
-`couchdb	"Welcome"\
-version	"2.2.0"\
-git_sha	"2a16ec4"\
-features	\
-0	"pluggable-storage-engines"\
-1	"scheduler"\
-vendor\
-name	"The Apache Software Foundation"`\
+`couchdb	"Welcome"`\
+`version	"2.2.0"`\
+`git_sha	"2a16ec4"`\
+`features	`\
+`0	"pluggable-storage-engines"`\
+`1	"scheduler"`\
+`vendor`\
+`name	"The Apache Software Foundation"`\
 
 
 # Set up your Instance network rules to allow public access to your couchdb
