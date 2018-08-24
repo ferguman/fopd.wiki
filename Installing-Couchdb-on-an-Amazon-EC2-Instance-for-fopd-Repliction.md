@@ -20,11 +20,11 @@ You may have to use SSH tunneling in order to run browse the URLs given at the e
    - Setup an ssh tunnel to your Ubuntu server.  '''ssh -L5984:localhost:5984 -i [loction of your .pem file] [public ip address of your AWS instance]'''
 
    - Browse following urls in your local machine's browser to verify your couchdb is setup ok.
-      - http://localhost:5984/ should return something like:
+      - http://localhost:5984/ should return something like:</br>
 `code nsi`
 
 
-`couchdb	"Welcome"
+`couchdb	"Welcome"</br>
 version	"2.2.0"
 git_sha	"2a16ec4"
 features	
