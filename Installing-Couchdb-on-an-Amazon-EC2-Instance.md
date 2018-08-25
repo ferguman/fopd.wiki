@@ -17,7 +17,7 @@
 
 # Verify your Couchdb Installation
 You can use SSH tunneling in order to browse the URLs given at the end of the above referenced instructions for installing CouchdB.
-   - Setup an ssh tunnel to your Ubuntu server.  '''ssh -L5984:localhost:5984 -i [loction of your .pem file] [public ip address of your AWS instance]'''
+   - Setup an ssh tunnel to your Ubuntu server.  '''ssh -L5984:localhost:5984 -i [loction of your .pem file] [Public Domain Name of your AWS instance]'''
 
    - Browse the following url in your local machine's browser to verify your couchdb is setup ok.
       - http://localhost:5984/ should return something like:\
@@ -45,6 +45,13 @@ Follow the steps in the following sections at [[creating a couchdb database on a
 - _Set up the Certificate in CouchDB_
 
 After you are done following the instructions at the above two sections then run ```sudo chown -R couchdb:couchdb /opt/couchdb/letsencrypt/```. This associates all the Lets Encrypt files with the user couchdb and the group couchdb.
+
+# Verify Public Access to Fauxton
+Verify that you can access Fauxton via it's public URL e.g. https://[Public Domain Name of your AWS Instance]:6984/_utils/
+
+# Next Steps
+- Lock down your Couchdb installation by checking that a database admin account has been created.
+- Use your database as a [[replication target|MVP Replication]] for your mvp systems
 
 
 
