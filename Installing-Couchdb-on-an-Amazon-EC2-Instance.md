@@ -1,16 +1,16 @@
-# Pre-Requisits
+# Prerequisites
    - You must have an Amazon AWS account in order to create the instance.
 
 # Create your Amazon Instance
-   - I created and Ubuntu Xenial 16.04 t2.micro instance for the purposes of this tutorial. The t2.micro is in the free tier. It comes with 1 CPU and 1 GiB of memory.  The selection of wich type of EC2 Instance is applicable to ones needs is outside the scope of this tutorial.
-   - As part of the setup Amazon will ask you to select or create a key file for use to secure SSH access to your new machine.  This tutorial assumes SSH access is setup and operable.
+   - Create your new instance using the AWS dashboard.  Note that I created an Ubuntu Xenial 16.04 t2.micro instance for the purposes of this tutorial. The t2.micro is in the free tier. It comes with 1 CPU and 1 GiB of memory.  The question of which type of EC2 Instance is applicable to one's needs will not be dealt with here.
+      - As part of the setup Amazon will ask you to select or create a key file for use to secure SSH access to your new machine.  This tutorial assumes you know how to setup and use SSH.
    - SSH into your new server and run the following commands:
       - ```sudo apt-get update```
       - ```sudo apt-get upgrade```
 
 # Install Couchdb
 
-   - Follow the instructions in the section named Installing CouchDB at [[creating a couchdb database on an Ubuntu Server |https://www.joshmorony.com/creating-a-couchdb-database-on-an-ubuntu-server-digital-ocean/]].
+   - Follow the instructions in the section named _Installing CouchDB_ at [[creating a couchdb database on an Ubuntu Server |https://www.joshmorony.com/creating-a-couchdb-database-on-an-ubuntu-server-digital-ocean/]].
       - Select "standalone" as your server installation type.
       - Select "0.0.0.0" as your interface binding. This special value tells couchdb to bind to all interfaces and thus causes the couchdb server to be open to the external world. In order to use this Couchdb server as a replication target it must be opened to the world.
       - Make sure you specify an admin user password and securely store it.
