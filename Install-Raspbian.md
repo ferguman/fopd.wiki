@@ -46,7 +46,7 @@ if you are comfortable with the commands involved.
 
 If you want your new MVP to boot up and automatically join your wireless network then please follow the instructions here. Otherwise skip to the next section.
 
-As per [this page](https://www.raspberrypi.org/blog/another-update-raspbian/) you can set things up so that Raspbian will join the wifi network the first time you boot the SD card:
+As per [this page](https://www.raspberrypi.org/documentation/configuration/wireless/headless.md) you can set things up so that Raspbian will join the wifi network the first time you boot the SD card:
 
 <i>If a wpa_supplicant.conf file is placed into the /boot/ directory, this will be moved to the /etc/wpa_supplicant/ directory the next time the system is booted, overwriting the network settings; this allows a Wifi configuration to be preloaded onto a card from a Windows or other machine that can only see the boot partition.</i>
 
