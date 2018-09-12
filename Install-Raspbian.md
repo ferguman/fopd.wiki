@@ -46,13 +46,15 @@ if you are comfortable with the commands involved.
 
 If you want your new MVP to boot up and automatically join your wireless network then please follow the instructions here. Otherwise skip to the next section.
 
-As per [this page](https://www.raspberrypi.org/documentation/configuration/wireless/headless.md) you can set things up so that Raspbian will join the wifi network the first time you boot the SD card:
+As per [this page](https://www.raspberrypi.org/documentation/configuration/wireless/headless.md) you can set things up so that Raspbian will join the wifi network and enable the SSH service the first time you boot the SD card.  Also see [here](https://core-electronics.com.au/tutorials/raspberry-pi-zerow-headless-wifi-setup.html). These instructions will work anytime. You don't necessarily have to follow them for the first boot.
 
 <i>If a wpa_supplicant.conf file is placed into the /boot/ directory, this will be moved to the /etc/wpa_supplicant/ directory the next time the system is booted, overwriting the network settings; this allows a Wifi configuration to be preloaded onto a card from a Windows or other machine that can only see the boot partition.</i>
 
 - Create a file named wpa_supplicant.conf in the top directory of the newly created SD card image.  Use your favorite text editor to open a file and then save the empty file to the top level of the SD card image. Make sure it is saved as wpa_supplicant.conf. Some editors will try to be helpful and name the file wpa_supplicant.conf.txt. Don't let this happen.
 
 - Prepare your wpa_supplicant.conf file. Edit the file created above to contain the correct wifi information for your new PI.  A sample file is copied below.  Note that you will have to set your country, ssid, and psk to values that match your network.  The sample file contains a hashed psk.  Google wpa_supplicant to learn more about how to create this file and hashed psk values.  You could put your wifi password directly in this file but it is not recommended as this practice causes your password to be made vulnerable at multiple spots (e.g. on the SD card, in your editor's backup logs, etc).
+
+Note: I don't believe the Raspberry Pi's currently support 5 G radios.  I tested with 2.4 G and things worked. I tested with 5 G and this stuff did not work.
 
 ```
 ctrl_interface=DIR=/var/run/wpa_supplicant GROUP=netdev
