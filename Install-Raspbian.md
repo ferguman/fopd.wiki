@@ -54,7 +54,8 @@ As per [this page](https://www.raspberrypi.org/documentation/configuration/wirel
 
 - Prepare your wpa_supplicant.conf file. Edit the file created above to contain the correct wifi information for your new PI.  A sample file is copied below.  Note that you will have to set your country, ssid, and psk to values that match your network.  The sample file contains a hashed psk.  Google wpa_supplicant to learn more about how to create this file and hashed psk values.  You could put your wifi password directly in this file but it is not recommended as this practice causes your password to be made vulnerable at multiple spots (e.g. on the SD card, in your editor's backup logs, etc).
 
-   - Note: I don't believe the Raspberry Pi's currently support 5 G radios.  I tested with 2.4 G and things worked. I tested with 5 G and this stuff did not work.
+   - I don't believe the Raspberry Pi's currently support 5 G radios.  I tested with 2.4 G and things worked. I tested with 5 G and this stuff did not work.
+   - You can enter the psk into the wpa_supplicant.conf file as plain text (e.g. psk="your password goes here") or as a hashed value (e.g. psk=1233214123412341241241231241241234123423423423423423423423423423).  On linux use the ```wpa_passphrase``` command to generate your hashed psk value. The syntax is ```wpa_passphrase 'ssid value' pass_phrase_value```. 
 
 ```
 ctrl_interface=DIR=/var/run/wpa_supplicant GROUP=netdev
