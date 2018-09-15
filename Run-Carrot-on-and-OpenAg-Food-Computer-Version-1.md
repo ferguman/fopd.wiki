@@ -1,3 +1,5 @@
+NOTE - DO NOT USE - THIS STUFF IS NOT DONE YET
+
 # Prerequisites
 - It is assumed that one has a Food Computer Version 1 that powers up and has working sensors and actuators installed. See the [[Food Computer V1 electrical assembly|https://github.com/OpenAgInitiative/gro-hardware/blob/master/ElectronicsSchematicLarge.pdf]].
 
