@@ -39,7 +39,7 @@ Climate files are JSON structures consumed by python/climate_controller.py.
 Can be specified as hours only (e.g. "start_time": 3) or as hours and minutes (e.g. "start_time": 3:15)
 
 ## air_flush
-during the interval of the day defined by start_time and end_time turn the fan on for duration minutes every interval minutes. So for example if you wanted to turn the fan on for two minutes every 15 minutes from 6 am till 10 pm you would use the following step:
+During the interval of the day defined by start_time and end_time turn the fan on for _duration_ minutes every _interval_ minutes. So for example if you wanted to turn the fan on for two minutes every 15 minutes from 6 am till 10 pm you would use the following step:
 
 ```
  "air_flush": [
