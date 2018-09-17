@@ -5,7 +5,6 @@
 - Make sure that you have Python 3 installed.
 
 - Setup a python virtual environment for your local instance of fopd.
-   - ```python3 -m venv venv```
    - ```cd ./fopd```
    - ```python3 -m venv venv```
 
