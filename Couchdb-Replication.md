@@ -1,5 +1,5 @@
 # Introduction
-Notes on replicating your fopd's couchdb.
+Notes on replicating your fopd's couchdb document store.
 
 # Via Fauxton
 Using Fauxton one can trigger a replication. Note the following before you attempt your first replication:
