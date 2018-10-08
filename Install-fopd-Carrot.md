@@ -14,3 +14,4 @@
    - ```pip install -r requirements.txt```
 
 - Setup couchdb replication
+see [[Couchdb Replication]]
