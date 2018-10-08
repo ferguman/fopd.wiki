@@ -1,6 +1,6 @@
-# MVP Roadmap
+# fopd Roadmap
 
-## MVP consists of the following Stages:
+## A fopd system may contain Stages 1, 2, or 3 of the following IOT stages:
 
 * Stage 1: Sensors and Actuators
 * Stage 2: Data Acquisition and Transmission
@@ -9,7 +9,7 @@
 
 ## Standards - we will have to tap people to write these standards.
 
-* MVP Brain - need to document the required functionality of the brain that was conceived by Ian and Peter.  This will be a standard that is vendor and technology agnostic.  Defines the minimal brain environment.
+* fopd Brain - need to document the required functionality of the brain that was conceived by Ian and Peter.  This will be a standard that is vendor and technology agnostic.  Defines the minimal brain environment.
 * Stage 2 database standard - what is required from local database
 * Stage 3 database standard - what is required from the cloud database
 
