@@ -14,7 +14,7 @@ To create a new replication via Fauxton click on the replication logo in the lef
 
 - Select Username and Password for the authentication method.  This will cause the interface to display text boxes for capturing the username and password.  This date will be stored in the Authorization key of the _replication database record.
 
-# Via the Replicator Database
+# Via the _replicator Database
 When you create a replication using the Fauxton user interface a record is created in the ```_replication``` database.  You can bypass the Fauxton interface and ```PUT``` replication documents into the ```_replication``` database directly.  See [[Couchd DB docs|http://guide.couchdb.org/draft/replication.html]] for more details.
 
 The replication documents look like the following:
