@@ -47,5 +47,5 @@ The following instructions assume you currently have an SSH public key and know 
 - ```ssh pi@[ip address of your pi]``` - Confirm that you can log back onto your pi via ssh.
 
 # Next Step
-[[Install mvp blossom]]
+[[Install fopd carrot]]
 
