@@ -1,15 +1,16 @@
 # Prerequisites
 
-## Python Packages
+# fopd
+Use git to clone the fopd code:
+   - ```cd ~```
+   - ```git clone -b carrot https://github.com/ferguman/fopd```
+
+## Python
 
 - Make sure that you have Python 3 installed and the version is greater than or equal to 3.5
    - To install a particular version of Python 3 do the following. Note that if you decide to build Python from source then it will take awhile on a Raspberry Pi so devote some time to it.
       - Download the desired version from [[python.org downloads page|https://www.python.org/downloads/]]
       - Follow the instruction at [[python linux build procedure|https://docs.python.org/3.7/using/unix.html#on-linux]]
-
-- Clone the fopd code
-   - ```cd ~```
-   - ```git clone -b carrot https://github.com/ferguman/fopd```
 
 - Setup a python virtual environment for your local instance of fopd.
    - ```cd ./fopd```
@@ -19,6 +20,12 @@
    - ```cd ~/fopd```
    - ```source ./venv/bin/activate```
    - ```pip install -r requirements.txt```
+
+- Install fopd
+   - ```cd ~fopd```
+   - ```source ./fopd/bin/activate```
+   - python fopd.py - At this point fopd will detect that it has not been run before and it will start to ask you questions. If you ever get stuck and need to get back to this point then simply delete the files in the config folder and start over.  Of course once you get things running you should never delete the files in the config folder because then you will lose a lot things such as your private key which could make it impossible to get back to where you were.
+      - private key
 
 - Install Couchdb
 If your fopd is going to use any features that require a couchdb then following the instructions below to install it.
