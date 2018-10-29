@@ -22,10 +22,27 @@
 
 - Install Couchdb
    - Follow the instructions at [[Couchdb Installation | http://docs.couchdb.org/en/2.2.0/install/index.html]]
-   - Assuming your install is succesful
-   - ```cp -r rel/couchdb /usr/local/lib``` - Assuming your install is successful then cd to the couchdb directory that the installation program created. The dir will be named something like: ```apache-couchdb-2.2.0```. The copy the couchdb code and configuration to a proper place such as /usr/local/lib. Or you can leave the couchdb installation where the make program created it.
-   - ```cd /usr/local/lib```
-   - ```sudo chown -R pi:pi couchdb```
+   - Do follow the instructions at [[First Time Setup |http://docs.couchdb.org/en/2.2.0/install/setup.html#install-setup]]
+   - Instead of using runit to run couchdb as a daemon set it up as a systemd server.  A sample service file is pasted below:
+```[Unit]
+Description=System-wide CouchDB instance
+Wants=network-online.target
+After=network-online.target
+
+[Service]
+RuntimeDirectory=/home/couchdb
+User=couchdb
+ExecStart=/home/couchdb/bin/couchdb
+Restart=on-failure
+
+[Install]
+WantedBy=multi-user.target
+```
+      - create file in /lib/sytemd/system/ named couchdb.service.  Put content in it similar to the above service file content but edited if necessary for your installation.
+      - ```sudo systemctl enable couchdb``` - This enables the service to be automatically started each time your system boots.
+      - ```sudo systemctl start couchdb``` - Manually start your couchdb instance.
+
+
 
 - Test and the Couchdb Installation
    - ```cd /usr/local/lib/couchdb```
