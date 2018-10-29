@@ -28,7 +28,8 @@
       - bind to 127.0.0.1 - this will limit access to couchdb to the local system.
    - Setup Couchdb as system service
       - Instead of using runit to run couchdb as a daemon set it up as a systemd server.  A sample service file is pasted below:
-```[Unit]
+<code>
+[Unit]
 Description=System-wide CouchDB instance
 Wants=network-online.target
 After=network-online.target
@@ -41,7 +42,7 @@ Restart=on-failure
 
 [Install]
 WantedBy=multi-user.target```
-
+</code>
       - create file in /lib/sytemd/system/ named couchdb.service.  Put content in it similar to the above service file content but edited if necessary for your installation.
       - ```sudo systemctl enable couchdb``` - This enables the service to be automatically started each time your system boots.
       - ```sudo systemctl start couchdb``` - Manually start your couchdb instance.
