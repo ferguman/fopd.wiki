@@ -22,6 +22,21 @@
 
 - Install Couchdb
    - Follow the instructions at [[Couchdb Installation | http://docs.couchdb.org/en/2.1.2/install/unix.html]]
+   - Assuming your install is succesful
+   - ```cp -r rel/couchdb /usr/local/lib``` - Assuming your install is successful then cd to the couchdb directory that the installation program created. The dir will be named something like: ```apache-couchdb-2.2.0```. The copy the couchdb code and configuration to a proper place such as /usr/local/lib. Or you can leave the couchdb installation where the make program created it.
+   - ```cd /usr/local/lib```
+   - ```sudo chown -R pi:pi couchdb```
+
+- Test and the Couchdb Installation
+   - ```cd /usr/local/lib/couchdb```
+   - ```./lib/couchdb``` - This will start couchdb in the terminal window and you will see the couchdb log entries spewing directly to this window. We are just testing now. Later on we will install Couchdb as a Systemd service.
+   - In a different terminal window run ```curl localhost:5984``` - You should see the response from the Couchdb web server and it should look 'all good' -> ```{"couchdb":"Welcome","version":"2.2.0","git_sha":"2a16ec4","features":["pluggable-storage-engines","scheduler"],"vendor":{"name":"The Apache Software Foundation"}}```
+   - Optional: Test Futon access
+       - Create an ssh tunnel from your workstation to the couchdb server by executing this command in a terminal on your workstation: ```ssh -L8080:localhost:5984 pi@germ.local``` - replace germ.local with either the IP address or domain name of your couchdb server.  This command tells the ssh terminal to listen on the workstation for network traffic to/from port 5984 and to send it untouched through the ssh connection to the couchdb server and put it to port localhost:5984 once it gets to the couchdb server.  At least that's what I think.  I find tunneling confusing.
+
+- Configure Couchdb
+   - goto futu
+
 
 - Setup couchdb replication
 see [[Couchdb Replication]]
