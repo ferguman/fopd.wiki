@@ -38,12 +38,6 @@ If your fopd is going to use any features that require a couchdb then following 
       - In a web browser on your workstation visit ```http://localhost:5984/_utils/```. You should see the Fauxton web interface.
 
 - Couchdb Configuration
-   - fopd datbase and user
-      - Use the Fauxton interface to create a new database for your fopd device.  
-      - Create a user 
-Replication
-   - create the fc database
-   - create a food computer user
-   - Setup couchdb replication 
-Replication is optional. If you intend to connect to a cloud provider to replicate your food computer's database then do the following:
-      see [[Couchdb Replication]]
+   - Use the Fauxton interface to create a new database for your fopd device.  You will need the name of this database when you configure your fopd.  
+   - Replication
+Replication is optional. If you intend to connect to a cloud provider to replicate your food computer's database then see [[Couchdb Replication]].
