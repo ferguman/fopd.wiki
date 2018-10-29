@@ -21,7 +21,7 @@
    - ```pip install -r requirements.txt```
 
 - Install Couchdb
-   - Follow the instructions at [[Couchdb Installation | http://docs.couchdb.org/en/2.1.2/install/unix.html]]
+   - Follow the instructions at [[Couchdb Installation | http://docs.couchdb.org/en/2.2.0/install/index.html]]
    - Assuming your install is succesful
    - ```cp -r rel/couchdb /usr/local/lib``` - Assuming your install is successful then cd to the couchdb directory that the installation program created. The dir will be named something like: ```apache-couchdb-2.2.0```. The copy the couchdb code and configuration to a proper place such as /usr/local/lib. Or you can leave the couchdb installation where the make program created it.
    - ```cd /usr/local/lib```
