@@ -21,46 +21,27 @@
    - ```pip install -r requirements.txt```
 
 - Install Couchdb
+If your fopd is going to use any features that require a couchdb then following the instructions below to install it.
    - Follow the instructions at [[Couchdb Installation | http://docs.couchdb.org/en/2.2.0/install/index.html]]
    - The install instructions contain a link to [[First Time Setup |http://docs.couchdb.org/en/2.2.0/install/setup.html#install-setup]]
       - Configure as a single node
       - create an admin account: username: admin, password: pick a hard password and put it somewhere safe
       - bind to 127.0.0.1 - this will limit access to couchdb to the local system.
    - Setup Couchdb as system service
-      - Instead of using runit to run couchdb as a daemon set it up as a systemd server.  A sample service file is pasted below:
-
-```
-[Unit]
-Description=System-wide CouchDB instance
-Wants=network-online.target
-After=network-online.target
-
-[Service]
-RuntimeDirectory=/home/couchdb
-User=couchdb
-ExecStart=/home/couchdb/bin/couchdb
-Restart=on-failure
-
-[Install]
-WantedBy=multi-user.target
-```
-
+      - Instead of using runit to run couchdb as a daemon set it up as a systemd server.  [[sample service file|https://github.com/ferguman/fopd/blob/carrot/docs/sample_couchdb_service_file.txt]]
       - create file in /lib/sytemd/system/ named couchdb.service.  Put content in it similar to the above service file content but edited if necessary for your installation.
       - ```sudo systemctl enable couchdb``` - This enables the service to be automatically started each time your system boots.
       - ```sudo systemctl start couchdb``` - Manually start your couchdb instance.
 
-
-
-- Test and the Couchdb Installation
-   - ```cd /usr/local/lib/couchdb```
-   - ```./lib/couchdb``` - This will start couchdb in the terminal window and you will see the couchdb log entries spewing directly to this window. We are just testing now. Later on we will install Couchdb as a Systemd service.
-   - In a different terminal window run ```curl localhost:5984``` - You should see the response from the Couchdb web server and it should look 'all good' -> ```{"couchdb":"Welcome","version":"2.2.0","git_sha":"2a16ec4","features":["pluggable-storage-engines","scheduler"],"vendor":{"name":"The Apache Software Foundation"}}```
-   - Optional: Test Futon access
-       - Create an ssh tunnel from your workstation to the couchdb server by executing this command in a terminal on your workstation: ```ssh -L5984:localhost:5984 pi@germ.local``` - replace germ.local with either the IP address or domain name of your couchdb server.  This command tells the ssh terminal to listen on the workstation for network traffic to/from port 5984 (the first occurrence of 5984 in the above command) and to send it untouched through the ssh connection to the couchdb server and send it to localhost:5984 once it gets to the couchdb server.
+   - Remote Futon Access
+       - Create an ssh tunnel from your workstation to the couchdb server by executing this command in a terminal on your workstation: ```ssh -L5984:localhost:5984 pi@germ.local``` - replace germ.local with either the IP address or domain name of your couchdb server.  This command tells the ssh terminal to listen on your workstation for network traffic from port 5984 (the first occurrence of 5984 in the above command) and to send it untouched through the ssh connection to the couchdb server and once there to send it to localhost:5984.
       - In a web browser on your workstation visit ```http://localhost:5984/_utils/```. You should see the Fauxton web interface.
 
-- Configure Couchdb
-   - turn off the admin party
+- Couchdb Configuration
+   - fopd datbase and user
+      - Use the Fauxton interface to create a new database for your fopd device.  
+      - Create a user 
+Replication
    - create the fc database
    - create a food computer user
    - Setup couchdb replication 
