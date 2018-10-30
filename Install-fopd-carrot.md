@@ -1,5 +1,8 @@
 # Prerequisites
 
+# Raspbian
+[[Install Raspbian]]
+
 # fopd
 Use git to clone the fopd code:
    - ```cd ~```
