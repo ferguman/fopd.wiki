@@ -1,7 +1,11 @@
 # Prerequisites
 
 # Raspbian
-[[Install Raspbian]]
+- [[Install Raspbian]]
+- [[Harden your Raspberry]]
+- ```sudo raspi-config``` - This invokes the rasperberry pi configuration program.  Browse around and set things to you liking.  For use as a food computer be sure to enable the following interfaces:
+   - camera
+   - I2C
 
 # fopd
 Use git to clone the fopd code:
@@ -10,7 +14,7 @@ Use git to clone the fopd code:
 
 ## Python
 
-- Make sure that you have Python 3 installed and the version is greater than or equal to 3.5
+- ```python3 --version``` - Make sure that you have Python 3 installed and the version is greater than or equal to 3.5
    - To install a particular version of Python 3 do the following. Note that if you decide to build Python from source then it will take awhile on a Raspberry Pi so devote some time to it.
       - Download the desired version from [[python.org downloads page|https://www.python.org/downloads/]]
       - Follow the instruction at [[python linux build procedure|https://docs.python.org/3.7/using/unix.html#on-linux]]
