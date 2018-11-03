@@ -57,7 +57,7 @@ If your fopd is going to use any features that require a couchdb then following 
 
 - Couchdb Configuration
    - Use the Fauxton interface to create a new database for your fopd device.  You will need the name of this database when you configure your fopd.
-   - Create a user account especially for accessing your fopd couchdb database:
+   - Create a user account especially for accessing your fopd couchdb database. One way to do this is with a curl command. If you use the [[sample curl command|https://github.com/ferguman/fopd/blob/carrot/docs/new_user_curl_command.txt]] be sure to put in your specific username and password into the sample before executing it.
       - ```
 curl -X PUT http://localhost:5984/_users/org.couchdb.user:[Put username here] \
      -H "Accept: application/json" \
