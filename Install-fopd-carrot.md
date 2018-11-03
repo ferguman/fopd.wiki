@@ -41,7 +41,7 @@ If your fopd is going to use any features that require a couchdb then following 
       - The instructions suggest creating a usernamed couchdb and then putting the couchdb exectuables in this user's home directory. If you do this then be warned that you will be seeing paths such as ```home/couchdb/couchdb/bin/couchdb``` in your console and systemd files.  It all works fine but it is a _hella lot a couchdb_.
    - The install instructions contain a link to [[First Time Setup |http://docs.couchdb.org/en/2.2.0/install/setup.html#install-setup]]
       - Configure as a single node
-      - create an admin account: username: admin, password: pick a hard password and put it somewhere safe. You will need this account information (i.e. the username and password) when you configure your fopd device.
+      - create an admin account: username: admin, password: pick a hard password and put it somewhere safe. You will need this account information (i.e. the username and password) when you want to perform admin activities on your couchdb installation.
       - bind to 127.0.0.1 - this will limit access to couchdb to the local system.
    - Setup Couchdb as system service
       - Instead of using runit to run couchdb as a daemon set it up as a systemd server.  [[sample service file|https://github.com/ferguman/fopd/blob/carrot/docs/sample_couchdb_service_file.txt]]
@@ -56,6 +56,13 @@ If your fopd is going to use any features that require a couchdb then following 
       - In a web browser on your workstation visit ```http://localhost:5984/_utils/```. You should see the Fauxton web interface.
 
 - Couchdb Configuration
-   - Use the Fauxton interface to create a new database for your fopd device.  You will need the name of this database when you configure your fopd.  
+   - Use the Fauxton interface to create a new database for your fopd device.  You will need the name of this database when you configure your fopd.
+   - Create a user account especially for accessing your fopd couchdb database:
+      - ```
+curl -X PUT http://localhost:5984/_users/org.couchdb.user:[Put username here] \
+     -H "Accept: application/json" \
+     -H "Content-Type: application/json" \
+     -d '{"name": "[put username here]", "password": "[put password here]", "roles": [], "type": "user"}'
+```
    - Replication
 Replication is optional. If you intend to connect to a cloud provider to replicate your food computer's database then see [[Couchdb Replication]].
