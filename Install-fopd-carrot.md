@@ -40,7 +40,7 @@ If your fopd is going to use any features that require a couchdb then following 
    - Follow the instructions at [[Couchdb Installation | http://docs.couchdb.org/en/2.2.0/install/index.html]]
    - The install instructions contain a link to [[First Time Setup |http://docs.couchdb.org/en/2.2.0/install/setup.html#install-setup]]
       - Configure as a single node
-      - create an admin account: username: admin, password: pick a hard password and put it somewhere safe
+      - create an admin account: username: admin, password: pick a hard password and put it somewhere safe. You will need this account information (i.e. the username and password) when you configure your fopd device.
       - bind to 127.0.0.1 - this will limit access to couchdb to the local system.
    - Setup Couchdb as system service
       - Instead of using runit to run couchdb as a daemon set it up as a systemd server.  [[sample service file|https://github.com/ferguman/fopd/blob/carrot/docs/sample_couchdb_service_file.txt]]
