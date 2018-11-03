@@ -38,6 +38,7 @@ Use git to clone the fopd code:
 - Install Couchdb
 If your fopd is going to use any features that require a couchdb then following the instructions below to install it.
    - Follow the instructions at [[Couchdb Installation | http://docs.couchdb.org/en/2.2.0/install/index.html]]
+      - The instructions suggest creating a usernamed couchdb and then putting the couchdb exectuables in this user's home directory. If you do this then be warned that you will be seeing paths such as ```home/couchdb/couchdb/bin/couchdb``` in your console and systemd files.  It all works fine but it is a _hella lot a couchdb_.
    - The install instructions contain a link to [[First Time Setup |http://docs.couchdb.org/en/2.2.0/install/setup.html#install-setup]]
       - Configure as a single node
       - create an admin account: username: admin, password: pick a hard password and put it somewhere safe. You will need this account information (i.e. the username and password) when you configure your fopd device.
@@ -46,7 +47,9 @@ If your fopd is going to use any features that require a couchdb then following 
       - Instead of using runit to run couchdb as a daemon set it up as a systemd server.  [[sample service file|https://github.com/ferguman/fopd/blob/carrot/docs/sample_couchdb_service_file.txt]]
       - create file in /lib/sytemd/system/ named couchdb.service.  Put content in it similar to the above service file content but edited if necessary for your installation.
       - ```sudo systemctl enable couchdb``` - This enables the service to be automatically started each time your system boots.
-      - ```sudo systemctl start couchdb``` - Manually start your couchdb instance.
+      - ```sudo systemctl start couchdb``` - Manually start your couchdb instance. Use ```stop``` in the forgoing command to stop the service. Use ```restart``` to stop and then start it.
+      - ```sudo systemctl status couchdb``` - To see the status of couchdb
+      - ```sudo journalctl -u couchdb``` - To see the log file for the couchdb service.
 
    - Remote Futon Access
        - Create an ssh tunnel from your workstation to the couchdb server by executing this command in a terminal on your workstation: ```ssh -L5984:localhost:5984 pi@germ.local``` - replace germ.local with either the IP address or domain name of your couchdb server.  This command tells the ssh terminal to listen on your workstation for network traffic from port 5984 (the first occurrence of 5984 in the above command) and to send it untouched through the ssh connection to the couchdb server and once there to send it to localhost:5984.
