@@ -4,6 +4,7 @@
 - [[Install Raspbian]]
 - [[Harden your Raspberry]]
 - ```sudo raspi-config``` - This invokes the rasperberry pi configuration program.  Browse around and set things to you liking.  For use as a food computer be sure to enable the following interfaces:
+   - Set your time zone to be the correct value
    - camera
    - I2C
 
