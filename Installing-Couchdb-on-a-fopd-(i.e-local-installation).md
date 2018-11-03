@@ -1,5 +1,7 @@
+- Introduction
+This guide is for local installation of a couchdb instance. It has been successfully tested on the Raspberry Pi Model 3B running the ```stretch``` release of Raspbian
+
 - Install Couchdb
-If your fopd is going to use any features that require a couchdb then following the instructions below to install it.
    - Follow the instructions at [[Couchdb Installation | http://docs.couchdb.org/en/2.2.0/install/index.html]]
       - The instructions suggest creating a usernamed couchdb and then putting the couchdb exectuables in this user's home directory. If you do this then be warned that you will be seeing paths such as ```home/couchdb/couchdb/bin/couchdb``` in your console and systemd files.  It all works fine but it is a _hella lot a couchdb_.
    - The install instructions contain a link to [[First Time Setup |http://docs.couchdb.org/en/2.2.0/install/setup.html#install-setup]]
