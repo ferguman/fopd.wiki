@@ -1,5 +1,7 @@
 # Prerequisites
 
+You must have a fopd compatible device.
+
 # Raspbian
 - [[Install Raspbian]]
 - [[Harden your Raspberry]]
@@ -15,12 +17,15 @@
       - Download the desired version from [[python.org downloads page|https://www.python.org/downloads/]]
       - Follow the instruction at [[python linux build procedure|https://docs.python.org/3.7/using/unix.html#on-linux]]
 
+# Couchdb (Optional)
+If your fopd is going to use any features that require a couchdb then following the instructions at [[Installing Couchdb on a fopd (i.e local installation)]].  Installing locally gives access to these two features:
+   - Local storage of sensor data
+   - Replication to another couchdb (local or remote)
+
 # fopd
-Use git to clone the fopd code:
+- Use git to clone the fopd code:
    - ```cd ~```
    - ```git clone -b carrot https://github.com/ferguman/fopd```
-
-
 
 - Setup a python virtual environment for your local instance of fopd.
    - ```cd ./fopd```
@@ -37,8 +42,5 @@ Use git to clone the fopd code:
    - python fopd.py - At this point fopd will detect that it has not been run before and it will start to ask you questions. If you ever get stuck and need to get back to this point then simply delete the files in the config folder and start over.  Of course once you get things running you should never delete the files in the config folder because then you will lose a lot things such as your private key which could make it impossible to get back to where you were.
       - private key
 
-- Install Couchdb (Optional)
-If your fopd is going to use any features that require a couchdb then following the instructions at [[Installing Couchdb on a fopd (i.e local installation)]].  Installing locally gives access to these two features:
-   - Local storage of sensor data
-   - Replication to another couchdb (local or remote)
+
 
