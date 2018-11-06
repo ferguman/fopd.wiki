@@ -44,8 +44,11 @@ If your fopd is going to use any features that require a couchdb then following 
 - Install fopd
    - ```cd ~fopd```
    - ```source ./fopd/bin/activate```
-   - python fopd.py - At this point fopd will detect that it has not been run before and it will start to ask you questions. If you ever get stuck and need to get back to this point then simply delete the files in the config folder and start over.  Of course once you get things running you should never delete the files in the config folder because then you will lose a lot things such as your private key which could make it impossible to get back to where you were.
-      - private key
+   - create your private key file - TBD automate this.
+   - create your configuration file - TBD automate this to create a config file that allows the user to run
+     in standalone mode.
+
+- Install fopd as a systemd service
 
 
 
