@@ -20,6 +20,7 @@ You must have a fopd compatible device.
 # Couchdb (Optional)
 If your fopd is going to use any features that require a couchdb then following the instructions at [[Installing Couchdb on a fopd (i.e local installation)]].  Installing locally gives access to these two features:
    - Local storage of sensor data
+       - data view - Add this [[view |https://github.com/ferguman/fopd/blob/carrot/docs/couchdb.view.txt]] to your couchdb.  Set the Design Document value to _design/doc and set the Index name of the view to be ```attribute_value```.
    - Replication to another couchdb (local or remote)
 
 # fopd
