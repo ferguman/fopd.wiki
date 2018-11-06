@@ -21,11 +21,7 @@ You must have a fopd compatible device.
 If your fopd is going to use any features that require a couchdb then following the instructions at [[Installing Couchdb on a fopd (i.e local installation)]].  Installing locally gives access to these two features:
    - Local storage of sensor data
        - data view - Add this [[view |https://github.com/ferguman/fopd/blob/carrot/docs/couchdb.view.txt]] to your couchdb.  Set the Design Document value to _design/doc and set the Index name of the view to be ```attribute_value```.
-   - Replication to another couchdb (local or remote) - The assumption is that you are replicating from your local database to an existing remote database.
-      - You will need a couchdb username/password for the remote database. This couchdb user will need admin access to the remote database that you are replicating.
-      - You will need a couchdb username/password for the local database. This couchdb user will need admin access to the local database.
-      - You will need the URL of the remote database.  It will look like: ```https://fop4.urbanspacefarms.com:6984/[name of remote database goes here]/```.  This assumes you are using https to replicate.
-      - Once you have the above information then use the Fauxton interface to create a replication job on your local server.  Set the job to be continuous.
+   - Replication to another couchdb (local or remote) - The assumption is that you are replicating from your local database to an existing remote database. See [[Couchdb-Replication]].
 
 # fopd
 - Use git to clone the fopd code:
