@@ -24,6 +24,7 @@ If your fopd is going to use any features that require a couchdb then following 
    - Replication to another couchdb (local or remote) - The assumption is that you are replicating from your local database to an existing remote database. See [[Couchdb-Replication]].
 
 # fopd
+## Installation
 - Use git to clone the fopd code:
    - ```cd ~```
    - ```git clone -b carrot https://github.com/ferguman/fopd```
@@ -36,15 +37,16 @@ If your fopd is going to use any features that require a couchdb then following 
    - ```cd ~/fopd```
    - ```source ./venv/bin/activate```
    - ```pip install -r requirements.txt```
+## Configuration
 
-- Install fopd
+- Configure fopd
    - ```cd ~fopd```
    - ```source ./fopd/bin/activate```
    - create your private key file - TBD automate this.
    - create your configuration file - TBD automate this to create a config file that allows the user to run
      in standalone mode.
 
-- Install fopd as a systemd service
+# Run fopd as a Service
 
 [[Tutorial on Systemd|https://www.digitalocean.com/community/tutorials/how-to-use-systemctl-to-manage-systemd-services-and-units]]
 
