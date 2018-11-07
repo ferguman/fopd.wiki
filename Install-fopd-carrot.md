@@ -45,6 +45,11 @@ If your fopd is going to use any features that require a couchdb then following 
      in standalone mode.
 
 - Install fopd as a systemd service
+[[Tutorial on Systemd|https://www.digitalocean.com/community/tutorials/how-to-use-systemctl-to-manage-systemd-services-and-units]]
+   - ```sudo vim /lib/system/systemd/fopd.service``` - Paste in the [[sample systemd service file|https://github.com/ferguman/fopd/blob/carrot/docs/sample_fopd_systemd_file.txt]] and then edit it so the content fits your installation. Save the file when you are done editing.
+   - ```sudo systemd enable fopd.service``` - This will tell Linux to start the service at boot time.
+   - ```sudo sytsemd start fopd.service``` - To start the service manually
+   - ```sudo systemd status fopd.service``` - To view the status of the service.kh
 
 
 
