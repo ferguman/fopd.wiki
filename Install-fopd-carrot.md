@@ -35,7 +35,7 @@ If your fopd is going to use any features that require a couchdb then following 
 
 - Install the requisite Python packages
    - ```cd ~/fopd```
-   - ```source ./venv/bin/activate```
+   - ```source ./fopd/bin/activate```
    - ```pip install -r requirements.txt```
 ## Configuration
 
