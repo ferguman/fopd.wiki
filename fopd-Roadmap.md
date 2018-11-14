@@ -1,5 +1,19 @@
 # fopd Roadmap
 
+# Releases
+## dill
+- add remote system setup.  Will automatically install the correct system json into the config file.
+- add bootstrap code (i.e the first time the software is run) to allow the user to do the following:
+   - choose standalone or cloud configuration.
+   - create local private key(s)
+   - create config file
+
+## carrot
+- 11/?/2018 - current release
+
+## blossom
+- NO LONGER SUPPORTED 
+
 ## A fopd system may contain Stages 1, 2, or 3 of the following IOT stages:
 
 * Stage 1: Sensors and Actuators
