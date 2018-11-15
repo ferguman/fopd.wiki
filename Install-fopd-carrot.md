@@ -42,8 +42,9 @@ If your fopd is going to use any features that require a couchdb then following 
 - Configure fopd
    - ```cd ~fopd```
    - ```source ./fopd/bin/activate```
-   - ```python fopd.py -u configure_system```
-   - ```python fopd.py -u create_private_key``` - This command will guide you through the creation of a private key file.  The private key is used to protect your sensitive information such as couchdb paswords.
+   - ```python fopd.py -u select_system``` - This command will allow you select a system (e.g. futureag MVP or Openag Food Computer V2).  The fopd software must know which system it is expected to operate within.
+   - ```python fopd.py -u create_private_key``` - This command will guide you through the creation of a private key file.  The private key is used to protect your sensitive information such as couchdb passwords.
+   - ```python fopd.py -u configure``` - This command will ask you questions (e.g what device name do you want to use?) in order to configure your system as per your needs.
    - create your configuration file - TBD automate this to create a config file that allows the user to run
      in standalone mode.
 
