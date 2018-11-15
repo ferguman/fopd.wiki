@@ -42,7 +42,8 @@ If your fopd is going to use any features that require a couchdb then following 
 - Configure fopd
    - ```cd ~fopd```
    - ```source ./fopd/bin/activate```
-   - create your private key file - TBD automate this.
+   - ```python fopd.py -u configure_system```
+   - ```python fopd.py -u create_private_key``` - This command will guide you through the creation of a private key file.  The private key is used to protect your sensitive information such as couchdb paswords.
    - create your configuration file - TBD automate this to create a config file that allows the user to run
      in standalone mode.
 
