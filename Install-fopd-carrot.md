@@ -42,11 +42,24 @@ If your fopd is going to use any features that require a couchdb then following 
 - Configure fopd
    - ```cd ~fopd```
    - ```source ./fopd/bin/activate```
-   - ```python fopd.py -u select_system``` - This command will allow you select a system (e.g. futureag MVP or Openag Food Computer V2).  The fopd software must know which system it is expected to operate within.
-   - ```python fopd.py -u create_private_key``` - This command will guide you through the creation of a private key file.  The private key is used to protect your sensitive information such as couchdb passwords.
-   - ```python fopd.py -u configure``` - This command will ask you questions (e.g what device name do you want to use?) in order to configure your system as per your needs.
-   - create your configuration file - TBD automate this to create a config file that allows the user to run
-     in standalone mode.
+   - ```python fopd.py -u create_private_key``` - This command will guide you through the creation of a private key and a file to keep it in.  The private key is used to protect your sensitive information such as couchdb passwords. 
+   - ```python fopd.py -u create_system``` - This command will allow you to select a system (e.g. fc1 or MVP).  The fopd software must know which system it is expected to operate. In addition it will ask you for cloud resource information and identifying information for the components of your food computer (e.g. the id of the camera).  If you plan to run your food computer with no cloud connection than select "auto" when that is an option or fill in placeholder information (e.g. "none") when you aren't sure what to supply.
+# Run your food computer
+
+## Start your food computer at a command prompt.
+
+   - ```source fopd/bin/activate```
+   - ```python fopd.py```
+(Note: see the section named "Run fopd as a Service" below for instructions on how to install your food computer as a Systemd service)
+
+## Control your food computer
+
+   - Open a new terminal on your food computer   
+   - ```cd ~/fopd/logs && tail -F fopd.log``` - Open the log file and track it.
+
+   - Open a web browser on your food computer and goto ```http://127.0.0.1:5000/``` - You will see the food computer local web.
+
+
 
 # Run fopd as a Service
 
