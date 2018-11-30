@@ -59,7 +59,7 @@ If your fopd is going to use any features that require a couchdb then following 
 
    - Open a web browser on your food computer and goto ```http://127.0.0.1:5000/``` - You will see the food computer local web.
 
-
+![fopd local web interface](https://github.com/ferguman/fopd/blob/carrot/docs/fopd_local_web_screenshot.png)
 
 # Run fopd as a Service
 
