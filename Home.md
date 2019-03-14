@@ -1,6 +1,6 @@
-# TODOs:
+# Release Dill Roadmap:
 
-- Finish image upload implementation
-- Implement MQTT incoming command processor
+- 
+- Document MQTT incoming command processor and test all commands.  Add command security.
 - Integrate Mender and demonstrate OTA updates
 
