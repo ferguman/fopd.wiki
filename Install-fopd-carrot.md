@@ -52,7 +52,9 @@ If your fopd is going to use any features that require a couchdb then following 
    - ```python fopd.py```
 (Note: see the section named "Run fopd as a Service" below for instructions on how to install your food computer as a Systemd service)
 
-## Control your food computer
+## Observe your food computer crops
+
+Note that the carrot version of the fopd web server has two functions: images and charts.  You must therefore have enabled the necessary functionary via the configuration file (such as mqtt and couchdb settings) in order for the underlying data to be available to the web server.
 
    - Open a new terminal on your food computer   
    - ```cd ~/fopd/logs && tail -F fopd.log``` - Open the log file and track it.
