@@ -42,15 +42,17 @@ if you are comfortable with the commands involved.
 
 - run ```sudo dd bs=1m if=Downloads/[name_of_your_raspbian_img_file]  of=[rdisk_access_to_your_sd_card]```. For example on my system I ran: ```sudo dd bs=1m if=Downloads/2018-04-18-raspbian-stretch.img  of=/dev/rdisk3```. Note that [rdisk_access_to_your_sd_card] is a faster access method to your card.  This command will take awhile to complete and will not show any status.  Be patient and wait for the command to complete.
 
-# Preload your WIFI information onto the SD Card<br>
+# Preload your WiFi information onto the SD Card<br>
 
-If you want your new MVP to boot up and automatically join your wireless network then please follow the instructions here. Otherwise skip to the next section.
+If you want your new FOP Device to boot up and automatically join your wireless network then please follow the instructions here. Otherwise skip to the next section.
 
 As per [this page](https://www.raspberrypi.org/documentation/configuration/wireless/headless.md) you can set things up so that Raspbian will join the wifi network and enable the SSH service the first time you boot the SD card.  Also see [here](https://core-electronics.com.au/tutorials/raspberry-pi-zerow-headless-wifi-setup.html). These instructions will work anytime. You don't necessarily have to follow them for the first boot.
 
 <i>If a wpa_supplicant.conf file is placed into the /boot/ directory, this will be moved to the /etc/wpa_supplicant/ directory the next time the system is booted, overwriting the network settings; this allows a Wifi configuration to be preloaded onto a card from a Windows or other machine that can only see the boot partition.</i>
 
-- Create a file named wpa_supplicant.conf in the top directory of the newly created SD card image.  Use your favorite text editor to open a file and then save the empty file to the top level of the SD card image. Make sure it is saved as wpa_supplicant.conf. Some editors will try to be helpful and name the file wpa_supplicant.conf.txt. Don't let this happen.
+- ```df -l``` Use this command to find the name of your mounted SD volume.
+- ```cd /Volumes/boot``` /Volumes/boot was taken from the output of the above command
+- ```vim wpa_supplicant.conf``` Create a file named wpa_supplicant.conf in the top directory of the newly created SD card image.  Use your favorite text editor to open a file and then save the empty file to the top level of the SD card image. Make sure it is saved as wpa_supplicant.conf. Some editors will try to be helpful and name the file wpa_supplicant.conf.txt. Don't let this happen.
 
 - Prepare your wpa_supplicant.conf file. Edit the file created above to contain the correct wifi information for your new PI.  A sample file is copied below.  Note that you will have to set your country, ssid, and psk to values that match your network.  The sample file contains a hashed psk.  Google wpa_supplicant to learn more about how to create this file and hashed psk values.  You could put your wifi password directly in this file but it is not recommended as this practice causes your password to be made vulnerable at multiple spots (e.g. on the SD card, in your editor's backup logs, etc).
 
