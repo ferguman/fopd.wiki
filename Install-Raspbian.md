@@ -1,7 +1,7 @@
 # Assumptions:
 
-- The target hardware is a [MVP II](https://github.com/webbhm/OpenAg-MVP-II) compatible system.
-- The blossom version of the code is being installed
+- The target hardware is a fopd compatible system (e.g. MVP, food computer version 1 or 2, custom system)
+- The carrot version of the code is being installed
 - You will use an OS X system to prepare and SD card for the Raspberry PI that is attached to your MVP
 - You will configure the SD card to autoconnect to your wireless network on boot. This will allow you to set things up with out needing to connect a keyboard and mouse to your Raspberry Pi.
 - You will use SSH to connect to your MVP to configure it and install the mvp software
@@ -11,12 +11,12 @@
 
 - An SD card - Nothing huge 8G or 16G
 - A Macbook Pro or equivalent OS X system
-- An MVP system
-- A LAN with Wifi that both your Macbook Pro and the MVP can connect to.
+- An fopd system
+- A LAN with WIFI that both your Macbook Pro and the fopd can connect to.
 
 # Get Raspbian
 
-- Download [raspbian](https://www.raspberrypi.org/downloads/raspbian/).  For these instructions I downloaded the zip version of "stretch with desktop" file name: ```2018-04-18-raspbian-stretch.zip```
+- Download [raspbian](of).  For these instructions I downloaded the zip version of "stretch with desktop" file name: ```2018-04-18-raspbian-stretch.zip```
 - Double click the file zip file downloaded above at which point your OS X system will unzip the contents. After your system is done unzipping it will create an image file. The image file created on my system was named: ```2018-04-18-raspbian-stretch.img```.  Make note of the image file name. You will need it later when you see "[name_of_your_raspbian_img_file]" in the instructions.
 - Note as time moves on and new versions of Raspbian are released the file names given above will become obsolete.  Just go with the flow and use the newest released version of Raspbian. It will probably work but no guarantees. Sorry I didn't create the Internet.
 
@@ -33,7 +33,7 @@ if you are comfortable with the commands involved.
 
 - run ```diskutil unmountDisk [name_of_your_sd_card_disk]```.  For example on my system my SD card was named /dev/disk3 so I ran the following command: ```diskutil unmountDisk /dev/disk3```. 
 
-- run ```sudo diskutil eraseDisk FAT32 MVP MBRFormat [name_of_your_sd_card_disk]```. Note that this command will erase all the data on the drive name that you supply for [name_of_your_sd_card_disk]. Make damn sure you specify the correct disk name. On my system the command was: ```sudo diskutil eraseDisk FAT32 MVP MBRFormat /dev/disk3```.  Note that the second parameter to the ``eraseDisk`` command is the name that you want the drive to have and thus you are free to choose whatever you want for this value. I used "MVP".
+- run ```sudo diskutil eraseDisk FAT32 FOPD MBRFormat [name_of_your_sd_card_disk]```. Note that this command will erase all the data on the drive name that you supply for [name_of_your_sd_card_disk]. Make damn sure you specify the correct disk name. On my system the command was: ```sudo diskutil eraseDisk FAT32 MVP MBRFormat /dev/disk3```.  Note that the second parameter to the ``eraseDisk`` command is the name that you want the drive to have and thus you are free to choose whatever you want for this value. I used "MVP".
 
 - If you run into issues with the above command then:
    - Use the [Official SD Memory Card Formatter](https://www.sdcard.org/downloads/formatter_4/) application to format your SD.
@@ -42,7 +42,7 @@ if you are comfortable with the commands involved.
 
 - run ```sudo dd bs=1m if=Downloads/[name_of_your_raspbian_img_file]  of=[rdisk_access_to_your_sd_card]```. For example on my system I ran: ```sudo dd bs=1m if=Downloads/2018-04-18-raspbian-stretch.img  of=/dev/rdisk3```. Note that [rdisk_access_to_your_sd_card] is a faster access method to your card.  This command will take awhile to complete and will not show any status.  Be patient and wait for the command to complete.
 
-# Preload your Wifi information onto the SD Card<br>
+# Preload your WIFI information onto the SD Card<br>
 
 If you want your new MVP to boot up and automatically join your wireless network then please follow the instructions here. Otherwise skip to the next section.
 
