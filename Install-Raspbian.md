@@ -12,7 +12,7 @@
 - An SD card - Nothing huge 8G or 16G
 - A Macbook Pro or equivalent OS X system
 - An fopd system
-- A LAN with WIFI that both your Macbook Pro and the fopd can connect to.
+- A LAN with WiFi that both your Macbook Pro and the fopd can connect to.
 
 # Get Raspbian
 
@@ -87,10 +87,13 @@ By default Raspbian boots up with SSH disabled. To tell Raspbian to boot up with
 - Locate your PI on the network and identify it's IP address. I do this by logging into my router and looking at the list of DHCP leases.  The PI will identify itself in this list as ```raspberrypi```.
 - run ```ssh pi@[ip address of your pi]``` on my setup ran ```ssh 192.168.4.147```
 - You will be prompted for a password. Enter "raspberry". This is the default password. You should change this immediately.
+
+#### Delete this stuff
 - run ```passwd pi``` and follow the prompts to change your password.
 
 # Install fswebcam
 ```sudo apt-get install fswebcam```
+#### end of delete this stuff
 
 # Next step: [[Harden your Raspberry]]
 
