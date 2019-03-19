@@ -1,4 +1,4 @@
-# Prerequisites
+# Pre-requisites
 
 You must have a fopd compatible device.
 
@@ -9,8 +9,7 @@ You must have a fopd compatible device.
    - Set your time zone to be the correct value
    - camera
    - I2C
-- Install fswebcam
-   - ```sudo apt-get install fswebcam```
+- ```sudo apt-get install fswebcam``` - Install fswebcam. fopd uses fswebcam to control the camera. If your system does not have a camera then you don't need to run this command.
 
 ## Python
 
