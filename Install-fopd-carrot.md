@@ -9,6 +9,8 @@ You must have a fopd compatible device.
    - Set your time zone to be the correct value
    - camera
    - I2C
+- Install fswebcam
+   - ```sudo apt-get install fswebcam```
 
 ## Python
 
