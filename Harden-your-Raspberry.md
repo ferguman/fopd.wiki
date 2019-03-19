@@ -26,9 +26,9 @@ then give it a unique hostname.
 - ```ssh pi@mvp1.local``` -> log back on your pi. You may be able to use the new host name if your network supports [.local](https://en.wikipedia.org/wiki/.local) DNS resolution as my network does.
 
 # Restrict ssh access to key based
-This change will disable password based ssh access to your pi and restrict access to keys that you place on the pi. See [here](https://www.raspberrypi.org/documentation/remote-access/ssh/passwordless.md) or [here](http://raspi.tv/2012/how-to-set-up-keys-and-disable-password-login-for-ssh-on-your-raspberry-pi)for more details.  You might find the preceding references or others you can find by searching on the Internet more accessible to your needs in which case you can ignore the following steps in this section.
+This change will disable password based ssh access to your pi and restrict access to keys that you place on the pi. See [here](https://www.raspberrypi.org/documentation/remote-access/ssh/passwordless.md) or  [here](http://raspi.tv/2012/how-to-set-up-keys-and-disable-password-login-for-ssh-on-your-raspberry-pi)for more details.  You might find the preceding references or others you can find by searching on the Internet more accessible to your needs in which case you can ignore the following steps in this section.
 
-The following instructions assume you currently have an SSH public key and know how to use them. If not then check the references listed above for further information.
+The following instructions assume you currently have an SSH public key and know how to use such a thing. If not then check the references listed above for further information.
 
 ## Create the ssh directory on your pi
 - ```cd ~```
