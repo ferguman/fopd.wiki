@@ -3,7 +3,7 @@ This guide is for local installation of a couchdb instance. It has been successf
 
 - Install Couchdb
    - Follow the instructions at [[Couchdb Installation | http://docs.couchdb.org/en/stable/install/unix.html#debian-based-systems]] to install Couchdb from source.  Note that the you have to download the couchdb source code before you compile the code.  You can find the source by clicking the Download button at the [[couchdb website|http://couchdb.apache.org/]].
-   - The install instructions contain a link to [[First Time Setup |http://docs.couchdb.org/en/2.2.0/install/setup.html#install-setup]]
+   - The install instructions contain a link to [[First Time Setup |http://docs.couchdb.org/en/stable/setup/index.html#setup]]
       - Configure as a single node
       - create an admin account: username: admin, password: pick a hard password and put it somewhere safe. You will need this account information (i.e. the username and password) when you want to perform admin activities on your couchdb installation.
       - bind to 127.0.0.1 - this will limit access to couchdb to the local system.
