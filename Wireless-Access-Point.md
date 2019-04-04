@@ -2,8 +2,7 @@
 
 See [[Setting up a Raspberry Pi as an access point in a standalone network (NAT) | https://www.raspberrypi.org/documentation/configuration/wireless/access-point.md]] for instruction on how to setup a wireless access point.
 
-I confirmed that that the above reference works on one of the pis (fc3).  Now i need to figure out how to run the 
-AP and a wireless client at the same time.  See the bottom fo this link for a possible solution: https://www.raspberrypi.org/forums/viewtopic.php?t=138730
+I confirmed that that the above reference works on one of the pis (fc3).  Note: that in addition to the commands in the above referenced document one must run ```sudo systemctl unmask hostapd```. 
 
 # Switch from Access Point to Wireless Client
 
@@ -35,4 +34,7 @@ AP and a wireless client at the same time.  See the bottom fo this link for a po
 
 ```sudo reboot now``` - Reboot. After the reboot you will be able to access the fopd via it's WIFI hotspot.
 
+# Simultaneous Access Point and WIFI Client
 
+It would be nice to be able to run the 
+AP and a wireless client at the same time.  See the bottom of this link for a possible solution: https://www.raspberrypi.org/forums/viewtopic.php?t=138730
