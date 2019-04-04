@@ -2,6 +2,7 @@
 
 # Releases
 ## dill
+- Ability to access the fopd via a built-in hotspot for the purpose of setting the local WIFI credentials. Also force the reset of the local hotspot credentials.
 - add remote system setup.  Will automatically install the correct system json into the config file.
 - add bootstrap code (i.e the first time the software is run) to allow the user to do the following:
    - choose standalone or cloud configuration.
