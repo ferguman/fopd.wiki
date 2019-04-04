@@ -35,5 +35,4 @@ AP and a wireless client at the same time.  See the bottom fo this link for a po
 
 ```sudo reboot now``` - Reboot. After the reboot you will be able to access the fopd via it's WIFI hotspot.
 
-TODO: Create a python component (a fopd resource) that will set up the AP automatically.  It will do this when a new system boots and when the user presses the system reset button.  Once the AP is setup the resource will turn off the dnsmasq and hostapd services and remove the entries from /etc/dhcpcd.conf and reboot to enable the wifi client to operate.
 
