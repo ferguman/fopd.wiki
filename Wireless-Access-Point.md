@@ -9,9 +9,11 @@ AP and a wireless client at the same time.  See the bottom fo this link for a po
 
 ```sudo vim /etc/dhcpcd.conf``` - Remove the static IP assignment by deleteing or commenting the following lines in the file:
 
-#interface wlan0
+
+```#interface wlan0
 #    static ip_address=192.168.5.1/24
 #    nohook wpa_supplicant
+```
 
 ```sudo systemctl disable hostapd``` - Turn off the Access Point server.
 
