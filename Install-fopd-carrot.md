@@ -40,11 +40,14 @@ If your fopd is going to use any features that require a couchdb then following 
    - ```pip install -r requirements.txt```
 ## Configuration
 
-- Configure fopd
+- Create a configuration that matches your grow system
    - ```cd ~fopd```
    - ```source ./fopd/bin/activate```
    - ```python fopd.py -u create_private_key``` - This command will guide you through the creation of a private key and a file to keep it in.  The private key is used to protect your sensitive information such as couchdb passwords. 
    - ```python fopd.py -u create_system``` - This command will allow you to select a system (e.g. fc1 or MVP).  The fopd software must know which system it is expected to operate. In addition it will ask you for cloud resource information and identifying information for the components of your food computer (e.g. the id of the camera).  If you plan to run your food computer with no cloud connection than select "auto" when that is an option or fill in placeholder information (e.g. "none") when you aren't sure what to supply.
+
+- Edit your config.py file (custom grow environments only)
+If you selected a fc1, fc2, or MVP when you ran the ```python fopd.py -u create_system``` command above then you do not need to do this step.  If you are running a custom grow system or you want to enable and use cloud connectivity then you must edit the config.py file to specify the requisite data. 
 # Run your food computer
 
 ## Start your food computer at a command prompt.
