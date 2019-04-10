@@ -49,6 +49,7 @@ If your fopd is going to use any features that require a couchdb then following 
 - Edit your config.py file (custom grow environments only)
 
 If you selected a fc1, fc2, or MVP when you ran the ```python fopd.py -u create_system``` command above then you do not need to do this step.  If you are running a custom grow system or you want to enable and use cloud connectivity then you must edit the config.py file to specify the requisite data. 
+
 # Run your food computer
 
 ## Start your food computer at a command prompt.
@@ -68,14 +69,11 @@ Note that the carrot version of the fopd web server has two functions: images an
 
 ![fopd local web interface](https://github.com/ferguman/fopd/blob/carrot/docs/fopd_local_web_screenshot.png)
 
-# Run fopd as a Service
+# Run fopd as a systemd service
 
 [[Tutorial on Systemd|https://www.digitalocean.com/community/tutorials/how-to-use-systemctl-to-manage-systemd-services-and-units]]
 
-   - ```sudo vim /lib/systemd/system/fopd.service``` - Paste in the [[sample systemd service file|https://github.com/ferguman/fopd/blob/carrot/docs/sample_fopd_systemd_file.txt]] and then edit it so the content fits your installation. Save the file when you are done editing.
-   - ```sudo systemctl start fopd.service``` - To start the service manually
-   - ```sudo systemctl status fopd.service``` - To view the status of the service.
-   - ```sudo systemctl enable fopd.service``` - This will tell Linux to start the service at boot time.
+   - ```python fopd.py -u create_service_file``` - follow the instructions printed out by this command.
 
 
 
