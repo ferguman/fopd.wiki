@@ -6,9 +6,10 @@ I confirmed that that the above reference works on one of the pis (fc3).  Note: 
 
 # Switch from Access Point to Wireless Client
 
-```sudo vim /etc/dhcpcd.conf``` - Remove the static IP assignment by deleteing or commenting the following lines in the file:
+```sudo vim /etc/dhcpcd.conf``` - Remove the static IP assignment by deleting or commenting the following lines in the file:
 
-```#interface wlan0
+```
+#interface wlan0
 #    static ip_address=192.168.5.1/24
 #    nohook wpa_supplicant
 ```
@@ -23,7 +24,8 @@ I confirmed that that the above reference works on one of the pis (fc3).  Note: 
 
 ```sudo vim /etc/dhcpcd.conf``` - Add the static IP assignment by adding or un-commenting the following lines in the file:
 
-```interface wlan0
+```
+interface wlan0
     static ip_address=192.168.5.1/24
     nohook wpa_supplicant
 ```
