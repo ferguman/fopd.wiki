@@ -73,6 +73,8 @@ Note that the carrot version of the fopd web server has two functions: images an
 
 [[Tutorial on Systemd|https://www.digitalocean.com/community/tutorials/how-to-use-systemctl-to-manage-systemd-services-and-units]]
 
+   - ```cd ~fopd```
+   - ```source ./fopd/bin/activate```
    - ```python fopd.py -u create_service_file``` - follow the instructions printed out by this command.
 
 
