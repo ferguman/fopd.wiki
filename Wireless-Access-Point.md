@@ -39,4 +39,12 @@ interface wlan0
 # Simultaneous Access Point and WIFI Client
 
 It would be nice to be able to run the 
-AP and a wireless client at the same time.  See the bottom of this link for a possible solution: https://www.raspberrypi.org/forums/viewtopic.php?t=138730
+AP and a wireless client at the same time.  
+
+```iw list``` - Look at the chunk of output produced by this command with the heading ```valid interface combinations```. The information will indicate if your wireless radio supports operating simultaneously as both a wireless client and as an access point.
+
+Here is a list of links that detail how to setup your system:
+
+- https://superuser.com/questions/1272705/wifi-single-radio-acting-as-ap-and-ap-client-simultaneously
+- https://wiki.archlinux.org/index.php/Software_access_point#Wireless_client_and_software_AP_with_a_single_Wi-Fi_device
+- https://unix.stackexchange.com/questions/401464/deciphering-the-output-of-iw-list-valid-interface-combinations
