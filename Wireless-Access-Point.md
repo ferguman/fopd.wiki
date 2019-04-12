@@ -43,7 +43,7 @@ AP and a wireless client at the same time.
 
 ```iw list``` - Look at the chunk of output produced by this command with the heading ```valid interface combinations```. The information will indicate if your wireless radio supports operating simultaneously as both a wireless client and as an access point.
 
-Here is a list of links that detail how to setup your system:
+Here is a list of links that detail how to setup a system for simultanious AP and Wifi client operation. I have not been able to get this to work on the Raspberry pi:
 
 - https://superuser.com/questions/1272705/wifi-single-radio-acting-as-ap-and-ap-client-simultaneously
 - https://wiki.archlinux.org/index.php/Software_access_point#Wireless_client_and_software_AP_with_a_single_Wi-Fi_device
