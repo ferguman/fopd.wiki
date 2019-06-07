@@ -2,6 +2,8 @@
 
 See [[Setting up a Raspberry Pi as an access point in a standalone network (NAT) | https://www.raspberrypi.org/documentation/configuration/wireless/access-point.md]] for instruction on how to setup a wireless access point.
 
+Note: The reference above uses the subnet 192.168.4.1/24. This is purely arbitrary but pick a subnet that is distinct from pre-existing networks on your LAN.
+
 I confirmed that that the above reference works on one of the pis (fc3).  Note: that in addition to the commands in the above referenced document one must run ```sudo systemctl unmask hostapd```. 
 
 # Switch from Access Point to Wireless Client
