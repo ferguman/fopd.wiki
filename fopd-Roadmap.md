@@ -4,10 +4,8 @@
 ## dill
 - Ability to access the fopd via a built-in hotspot for the purpose of setting the local WIFI credentials. Also force the reset of the local hotspot credentials.
 - add remote system setup.  Will automatically install the correct system json into the config file.
-- add bootstrap code (i.e the first time the software is run) to allow the user to do the following:
-   - choose standalone or cloud configuration.
-   - create local private key(s)
-   - create config file
+- add fopd cloud (mender) .img to repository and instructions on how to install
+- add non-mender image to the repository (boots with fopd wifi and has webcinterface to adding to a user's local wifi). User can also just plug it in and turn off the fopd wifi.
 
 ## carrot
 - 11/?/2018 - current release
