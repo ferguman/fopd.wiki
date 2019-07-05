@@ -21,7 +21,28 @@ Decide which way you want your Raspberry to connect to the internet (Ethernet or
 
 ## Wi-Fi Network
 
-   - 
+### Configure for your Wi-Fi Network
+
+   - ```sudo vim /etc/wpa_supplicant/wpa_supplicant.conf``` - Edit the ```wpa_supplicant.conf`` file and add the   information for your Wi-Fi network.  A sample file is copied below.  Note that you will have to set your country, ssid, and psk to values that match your network.  The sample file contains a hashed psk.  Google wpa_supplicant to learn more about how to edit this file and hashed psk values.  You could put your wifi password directly in this file but it is not recommended as this practice causes your password to be made vulnerable at multiple spots (e.g. on the SD card, in your editor's backup logs, etc).
+
+   - I don't believe the Raspberry Pi's (i.e Model 3) currently support 5 G radios.  I tested with 2.4 G and things worked. I tested with 5 G and this stuff did not work.
+   - You can enter the psk into the wpa_supplicant.conf file as plain text (e.g. psk="your password goes here") or as a hashed value (e.g. psk=1233214123412341241241231241241234123423423423423423423423423423).  On Linux use the ```wpa_passphrase``` command to generate your hashed psk value. The syntax is ```wpa_passphrase 'ssid value' pass_phrase_value```. 
+
+```
+ctrl_interface=DIR=/var/run/wpa_supplicant GROUP=netdev
+update_config=1
+country=US
+
+network={
+    ssid="the Munster Household"
+    psk=1233214123412341241241231241241234123423423423423423423423423423
+    key_mgmt=WPA-PSK
+}
+```
+
+### Turn off the fopd Wi-Fi Hotspot
+
+   [[https://github.com/ferguman/fopd/wiki/Wireless-Access-Point#switch-from-access-point-to-wireless-client]]
 
 ## Select fopd Wi-Fi Mode
 
@@ -32,4 +53,4 @@ Note that the Wi-Fi switch turns on the Wi-Fi and switches the mode to manual.  
 
 ### Manual Mode
 
-# Authorize the Device on the fopd Mender OTA Update network
+# Join fopd cloud
