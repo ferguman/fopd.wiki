@@ -7,7 +7,7 @@ NOTE - DO NOT USE - THIS STUFF IS NOT DONE YET
 
 # Firmware Install
 
-- see [[firmware install|http://ferguman.blogspot.com/2018/01/openag-firmware-bare-mega-3560-install.html]] for instructions on how to install the firmware
+- see [[firmware install|https://github.com/ferguman/openag-firmware/wiki/Firmware-Installation]] for instructions on how to install the firmware
 
 - see [[changing devices|http://ferguman.blogspot.com/2018/02/change-sensors-or-actuators-used-by.html]] for instructions on how to add the FC V1 devices to the firmware.
 
