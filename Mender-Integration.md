@@ -9,3 +9,5 @@
 
 - Delete all but the first two lines of /etc/wpa_supplicant/wpa_supplicant.conf
 - Follow the procedure to put the system in [[hotspot|https://github.com/ferguman/fopd/wiki/Wireless-Access-Point]] mode.
+- Edit settings.py to set the correct values
+- Remove git globals named user.name and user.email - figure out a way never to have them in place to begin with maybe by doing all development on mender instances and not on the Golden Pi instance.
