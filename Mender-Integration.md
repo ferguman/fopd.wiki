@@ -7,6 +7,8 @@
 
 # Create a Mendor Ready Master Image
 
+Note: These instruction assume that you are maintaining a Raspbian image that serves as a "Golden" copy. This golden system serves as the input to the Mender Convert utility.  As such one must not leave any artifacts such as passwords on the golden copy.  All development is done on protected Mender enabled devices and then once the code is checked into Git it is downloaded to the golden copy.
+
 - Create the desired Raspbian release and configure as per this wiki [TODO: add links]
 - Install the desired version of Couchdb
 - Delete all but the first two lines of /etc/wpa_supplicant/wpa_supplicant.conf
