@@ -11,6 +11,9 @@ Note: These instruction assume that you are maintaining a Raspbian image that se
 
 - Create the desired Raspbian release and configure as per this wiki [TODO: add links]
 - Install the desired version of Couchdb
+   - The location of the couchdb may be set in the local.ini file.
+   - The admin username/password can be set in the local.ini file. I setup the username/password: admin/fopd.
+   - Put the couchdb server in single node mode, create a database named fopd, create a user named fopd with password fopd. Add the view that allows the fopd code to query the db for sensor readings.
 - [[Install PlatformIO|https://github.com/ferguman/openag-firmware/wiki/Firmware-Installation]] - This page contains the information to install PlatformIO and to clone the openag-firmware code.  This adds support to fopd for flashing and testing the Openag Arduino Microcontroller code.
 - Delete all but the first two lines of /etc/wpa_supplicant/wpa_supplicant.conf
 - Follow the procedure to put the system in [[hotspot|https://github.com/ferguman/fopd/wiki/Wireless-Access-Point]] mode.
