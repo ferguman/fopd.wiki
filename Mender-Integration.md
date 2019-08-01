@@ -38,16 +38,17 @@ Run the following commands on your Mender development machine:
 - ```source set_mender_convert_env.sh``` - Set your environment variables.
 - ```sudo ./docker-mender-convert raw-disk-image-shrink-rootfs --raw-disk-image ${RAW_DISK_IMAGE}``` - This command will shrink your golden image file. It will overwrite the input image file with the shrunk version.
 
-The following command will create the mender ready image and artifact files. Note that you will need to set some of the parameters based upon your local environment.
+When you run docker-command-convert in order generate your Mender enabled image and artifact images you will typically need to set some of the parameters based upon your local environment.
 
-- --storage-total-size-mb - If your SD card linux partition exceeds the default maximum size of mender-convert (which as of this writing is 4000 MB per partition) then you must use the --storage-total-size-mb parameter to tell mender-convert how large to make the linux partitions.  mender-convert creates two partitions containing a copy of your linux system and the --storage-total-size-mb parameter value must be set to a value that is large enough to accomodate both partitions.  see [[How to set new partition size with mender-convert|https://hub.mender.io/t/how-to-set-new-partition-size-with-mender-convert/399]] for further details.
+- --storage-total-size-mb - If your SD card linux partition exceeds the default maximum size of docker-mender-convert (which as of this writing is 4000 MB per partition) then you must use the --storage-total-size-mb parameter to tell docker-mender-convert how large to make the linux partitions.  docker-mender-convert creates two partitions containing a copy of your linux system and the --storage-total-size-mb parameter value must be set to a value that is large enough to accommodate both partitions.  See [[How to set new partition size with mender-convert|https://hub.mender.io/t/how-to-set-new-partition-size-with-mender-convert/399]] for further details.
 
 - --tenant-token - This is private information that connects your mender disk image to your cloud mender service.  See the mender documentation for further details.
 
 - --server-url - Much like the tenant token this is information that allows your mender enabled linux systems to find the OTA cloud update service.  In the command below I specify the current mender hosted service URL. See the mender documentation for further details.
 
-- ```sudo ./docker-mender-convert from-raw-disk-image --raw-disk-image $RAW_DISK_IMAGE --mender-disk-image $MENDER_DISK_IMAGE --device-type $DEVICE_TYPE --artifact-name $ARTIFACT_NAME --bootloader-toolchain arm-buildroot-linux-gnueabihf --server-url "https://hosted.mender.io" --tenant-token $TENANT_TOKEN --storage-total-size-mb 10608```
+The following command will create the mender ready image and artifact files.
 
+- ```sudo ./docker-mender-convert from-raw-disk-image --raw-disk-image $RAW_DISK_IMAGE --mender-disk-image $MENDER_DISK_IMAGE --device-type $DEVICE_TYPE --artifact-name $ARTIFACT_NAME --bootloader-toolchain arm-buildroot-linux-gnueabihf --server-url "https://hosted.mender.io" --tenant-token $TENANT_TOKEN --storage-total-size-mb 10608```
 
 # Deploy the Artifact
 
