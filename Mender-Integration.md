@@ -52,5 +52,7 @@ The following command will create the mender ready image and artifact files.
 
 # Deploy the Artifact
 
+docker-mender-convert will create three files in the folder named output.  The file ending with the suffix .mender is an artifact file. The artifact file can be uploaded to a Mender cloud service as a Release and then used in a Deployment. See the mender documentation for further information.
+
 # Install the Mender Image
 - Upload to the mender service and deploy to the remote devices as needed.
