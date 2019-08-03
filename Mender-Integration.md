@@ -18,11 +18,25 @@ Note: These instruction assume that you are maintaining a Raspbian image that se
 - [[Install PlatformIO|https://github.com/ferguman/openag-firmware/wiki/Firmware-Installation]] - This page contains the information to install PlatformIO and to clone the openag-firmware code.  This adds support to fopd for flashing and testing the Openag Arduino Microcontroller code.
 - Delete all but the first two lines of /etc/wpa_supplicant/wpa_supplicant.conf
 - Follow the procedure to put the system in [[hotspot|https://github.com/ferguman/fopd/wiki/Wireless-Access-Point]] mode.
-- Create the fopd directory and clone the fopd git repository.
+
+# Install fopd
+- Use git to clone the fopd code:
+   - ```cd ~```
+   - ```git clone -b carrot https://github.com/ferguman/fopd```
+
+- Setup a python virtual environment for your local instance of fopd.
+   - ```cd ./fopd```
+   - ```python3 -m venv fopd```
+
+- Install the requisite Python packages
+   - ```cd ~/fopd```
+   - ```source ./fopd/bin/activate```
+   - ```pip install -r requirements.txt```
    - Clone fopd
    - Setup the python environment
    - Install all the python dependencies
-   - Edit settings.py to set the correct values
+
+- Edit settings.py to set the correct values
 
 # Deploy Golden Copy 
 
