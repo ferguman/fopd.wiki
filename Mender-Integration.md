@@ -10,6 +10,7 @@
 Note: These instruction assume that you are maintaining a Raspbian image that serves as a "Golden" copy. This golden system serves as the input to the Mender Convert utility.  As such one must not leave any artifacts such as passwords on the golden copy.  All development is done on protected Mender enabled devices and then once the code is checked into Git it is downloaded to the golden copy.
 
 - Create the desired Raspbian release and configure as per this wiki [TODO: add links]
+   - Note that docker-mender-convert needs to be tested for each new release of Raspbian before it can be trusted to work on that release. Thus never upgrade your golden copy of Raspbian until the mender community has [[tested|https://hub.mender.io/t/raspberry-pi-3-model-b-b-raspbian/140]] the latest release.
 - Install the desired version of Couchdb
    - The location of the couchdb may be set in the local.ini file.
    - The admin username/password can be set in the local.ini file. I setup the username/password: admin/fopd.
