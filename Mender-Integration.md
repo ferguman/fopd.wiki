@@ -42,7 +42,7 @@ Note: These instruction assume that you are maintaining a Raspbian image that se
 
 ## Capture the image of your golden fopd system
 - Insert the SD card that contains your golden (non-Mender) working system into your development computer's SD card reader slot.  
-- ```sudo dd if=/dev/disk2 of=fopd.img bs=1m``` - copy the image on the SD card to your computer's hard drive.
+- ```sudo dd if=/dev/[name of disk] of=fopd.img bs=1m``` - copy the image on the SD card to your computer's hard drive where you use the assigned disk name in place of [name of disk].  On my computer the assigned name for the SD card is typically disk2 so the command that I run is ```sudo dd if=/dev/disk2 of=fopd.img bs=1m```
 - ```scp fopd.img [user_name]@[build_server_url]~/mender-convert/input/fopd.img``` - I use a different machine to run mender-convert so I have to copy the image file to that machine.
 
 ## Run Mender Convert
