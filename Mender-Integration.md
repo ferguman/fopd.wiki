@@ -12,7 +12,7 @@ Note: These instruction assume that you are maintaining a Raspbian image that se
 - Create the desired Raspbian release and configure as per this wiki [TODO: add links]
    - Note that docker-mender-convert needs to be tested for each new release of Raspbian before it can be trusted to work on that release. Thus never upgrade your golden copy of Raspbian until the mender community has [[tested|https://hub.mender.io/t/raspberry-pi-3-model-b-b-raspbian/140]] the latest release.
 
-- [[Install-https://github.com/ferguman/fopd/wiki/Installing-Couchdb-on-a-fopd-(i.e-local-installation)]] the desired version of Couchdb
+- [[Install|https://github.com/ferguman/fopd/wiki/Installing-Couchdb-on-a-fopd-(i.e-local-installation)]] the desired version of Couchdb.
    - The location of the couchdb may be set in the local.ini file.
    - The admin username/password can be set in the local.ini file. I setup the username/password: admin/fopd.
    - Put the couchdb server in single node mode, create a database named fopd, create a user named fopd with password fopd. Add the view that allows the fopd code to query the db for sensor readings.
