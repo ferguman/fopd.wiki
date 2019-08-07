@@ -1,5 +1,5 @@
 - Introduction
-This guide is for local installation of a couchdb instance. It has been successfully tested on the Raspberry Pi Model 3B running the ```stretch``` release of Raspbian
+This guide is for local installation of a couchdb instance. It has been successfully tested on the Raspberry Pi Model 3B running the ```buster``` release of Raspbian.
 
 - Install Couchdb
    - Follow the instructions at [[Couchdb Installation | http://docs.couchdb.org/en/stable/install/unix.html#debian-based-systems]] to install Couchdb from source.  Note that the you have to download the couchdb source code before you compile the code.  You can find the source by clicking the Download button at the [[couchdb website|http://couchdb.apache.org/]].
