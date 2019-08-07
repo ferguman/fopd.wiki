@@ -4,8 +4,8 @@ This guide is for local installation of a couchdb instance. It has been successf
 - Install Couchdb
    - Follow the instructions at [[Couchdb Installation | http://docs.couchdb.org/en/stable/install/unix.html#debian-based-systems]] to install Couchdb from source.  Note that before you follow the instructions you have to download the couchdb source code.  You can find the source by clicking the Download button at the [[couchdb website|http://couchdb.apache.org/]].  My download commands are shown below for reference but they are specific to version 2.3.1 and thus will be outdated in the future.
 
-   -- ```wget http://apache-mirror.8birdsvideo.com/couchdb/source/2.3.1/apache-couchdb-2.3.1.tar.gz```
-   -- ```tar -xvf apache-couchdb-2.3.1.tar.gz```
+       - ```wget http://apache-mirror.8birdsvideo.com/couchdb/source/2.3.1/apache-couchdb-2.3.1.tar.gz```
+       - ```tar -xvf apache-couchdb-2.3.1.tar.gz```
 
    - The install instructions contain a link to [[First Time Setup |http://docs.couchdb.org/en/stable/setup/index.html#setup]]
       - Configure as a single node
