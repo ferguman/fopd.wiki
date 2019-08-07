@@ -51,6 +51,8 @@ Run the following commands on your Mender development machine:
 - ```cd mender_convert```
 - ```vim set_mender_convert_env.sh``` - Setup your environment variables to be correct.
 - ```source set_mender_convert_env.sh``` - Set your environment variables.
+
+$$$$$$ the shrink command below does not seem to be either avialable or necessary anymore $$$$$$$
 - ```sudo ./docker-mender-convert raw-disk-image-shrink-rootfs --raw-disk-image ${RAW_DISK_IMAGE}``` - This command will shrink your golden image file. It will overwrite the input image file with the shrunk version.
 
 When you run docker-command-convert in order generate your Mender enabled image and artifact images you will typically need to set some of the parameters based upon your local environment.
