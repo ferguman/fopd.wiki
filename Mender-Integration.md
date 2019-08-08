@@ -7,6 +7,8 @@ Mender has many good features which I won't list here. Here are some limitations
    - Raspbian compatibility is limited by the fact that the Raspbian community changes its firmware drivers occasionally.  Mender cannot deploy boot partition updates so when this happens the user must re-install their entire system with a new Mender image.
 
    - Mender updates are full images which requires a lot of bandwidth for updates. Updates can be done manually or remotely which may alleviate this somewhat.  This is not necessarily a limitation however there are different approaches to OTA see [[this pdf|https://elinux.org/images/3/31/Comparison_of_Linux_Software_Update_Technologies.pdf]] for some alternatives. 
+
+   - If you are only running one or a handful of fopd devices then you can certainly manage the updates manually without recourse to a system such as Mender.
  
 # References
 [[Exploring .img files on Linux|https://dev.iachieved.it/iachievedit/exploring-img-files-on-linux/]]
