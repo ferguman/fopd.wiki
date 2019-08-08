@@ -29,8 +29,7 @@ Note: These instruction assume that you are maintaining a Raspbian image that se
    - The admin username/password can be set in the local.ini file. I setup the username/password: admin/fopd.
    - Put the couchdb server in single node mode, create a database named fopd, create a user named fopd with password fopd. Add the view that allows the fopd code to query the db for sensor readings.
 - [[Install PlatformIO|https://github.com/ferguman/openag-firmware/wiki/Firmware-Installation]] - This page contains the information to install PlatformIO and to clone the openag-firmware code.  This adds support to fopd for flashing and testing the Openag Arduino Microcontroller code.
-- Delete all but the first two lines of /etc/wpa_supplicant/wpa_supplicant.conf
-- Follow the procedure to put the system in [[hotspot|https://github.com/ferguman/fopd/wiki/Wireless-Access-Point]] mode.
+
 
 # Install fopd
 - Use git to clone the fopd code:
@@ -49,9 +48,15 @@ Note: These instruction assume that you are maintaining a Raspbian image that se
    - Setup the python environment
    - Install all the python dependencies
 
-- Edit settings.py to set the correct values
 
-# Deploy Golden Copy 
+# Deploy Golden Copy
+
+## Configure Golden for Deployment
+
+   - Set the time zone.
+   - Delete all but the first two lines of /etc/wpa_supplicant/wpa_supplicant.conf
+   - Follow the procedure to put the system in [[hotspot|https://github.com/ferguman/fopd/wiki/Wireless-Access-Point]] mode. 
+   - Edit settings.py to set the correct values
 
 ## Capture the image of your golden fopd system
 - Insert the SD card that contains your golden (non-Mender) working system into your development computer's SD card reader slot.  
