@@ -80,7 +80,19 @@ The following command will create the mender ready image and artifact files.
 
 # Deploy the Artifact
 
+## OTA Deployment
+
 docker-mender-convert will create three files in the folder named output.  The file ending with the suffix .mender is an artifact file. The artifact file can be uploaded to a Mender cloud service as a Release and then used in a Deployment. See the mender documentation for further information.
 
+## Manually Deployment
+
+TBD
+
 # Install the Mender Image
-- Upload to the mender service and deploy to the remote devices as needed.
+
+For new system installs you will want to use the *.sdimg file that docker-mender-convert creates.
+
+   - [[Burn the image onto an SD card|TBD]]
+   - [[Configure the new fopd|TBD]]
+   - [[Authorize the new device on the Mender cloud server|TBD]]
+   - [[Register the new device on the fopd cloud server|TBD]]
