@@ -1,4 +1,14 @@
+# Introduction
 
+This page contains information on creating Mender images using a Raspbian system as the input.  [[Mender|https://mender.io/]] is an open source OTA ecosystem.  It's current homepage has this tagline -> _Enable over-the-air software updates with the only open source client-server update manager_
+
+Mender has many good features which I won't list here. Here are some limitations that I perceive:
+
+   - Raspbian compatibility is limited by the fact that the Raspbian community changes its firmware drivers occasionally.  Mender cannot deploy boot partition updates so when this happens the user must re-install their entire system with a new Mender image.
+
+   - Mender updates are full images which requires a lot of bandwidth for updates. Updates can be done manually or remotely which may alleviate this somewhat.  This is not necessarily a limitation however there are different approaches to OTA see [[this pdf|https://elinux.org/images/3/31/Comparison_of_Linux_Software_Update_Technologies.pdf]] for some alternatives. 
+ 
+# References
 [[Exploring .img files on Linux|https://dev.iachieved.it/iachievedit/exploring-img-files-on-linux/]]
 
 [[Mender Convert Git| https://github.com/mendersoftware/mender-convert]]
@@ -58,7 +68,7 @@ $$$$$$ the shrink command below does not seem to be either avialable or necessar
 
 When you run docker-command-convert in order generate your Mender enabled image and artifact images you will typically need to set some of the parameters based upon your local environment.
 
-- --storage-total-size-mb - If your SD card linux partition exceeds the default maximum size of docker-mender-convert (which as of this writing is 4000 MB per partition) then you must use the --storage-total-size-mb parameter to tell docker-mender-convert how large to make the linux partitions.  docker-mender-convert creates two partitions containing a copy of your linux system and the --storage-total-size-mb parameter value must be set to a value that is large enough to accommodate both partitions.  See [[How to set new partition size with mender-convert|https://hub.mender.io/t/how-to-set-new-partition-size-with-mender-convert/399]] for further details.
+- --storage-total-size-mb - If your SD card Linux partition exceeds the default maximum size of docker-mender-convert (which as of this writing is 4000 MB per partition) then you must use the --storage-total-size-mb parameter to tell docker-mender-convert how large to make the Linux partitions.  docker-mender-convert creates two partitions each containing a copy of your Linux system and the --storage-total-size-mb parameter value must be set to a value that is large enough to accommodate both partitions and the boot partition.  See [[How to set new partition size with mender-convert|https://hub.mender.io/t/how-to-set-new-partition-size-with-mender-convert/399]] for further details.  Also note that according to my testing one cannot update a deployed Mender device with an Artificat that contains Linux partitions that are larger than the ones existing on the deployed device. This means that once you deploy a device you can no longer change the partition sizes (via a Mender update anyway).
 
 - --tenant-token - This is private information that connects your mender disk image to your cloud mender service.  See the mender documentation for further details.
 
@@ -66,7 +76,7 @@ When you run docker-command-convert in order generate your Mender enabled image 
 
 The following command will create the mender ready image and artifact files.
 
-- ```sudo ./docker-mender-convert from-raw-disk-image --raw-disk-image $RAW_DISK_IMAGE --mender-disk-image $MENDER_DISK_IMAGE --device-type $DEVICE_TYPE --artifact-name $ARTIFACT_NAME --bootloader-toolchain arm-buildroot-linux-gnueabihf --server-url "https://hosted.mender.io" --tenant-token $TENANT_TOKEN --storage-total-size-mb 10608```
+- ```sudo ./docker-mender-convert from-raw-disk-image --raw-disk-image $RAW_DISK_IMAGE --mender-disk-image $MENDER_DISK_IMAGE --device-type $DEVICE_TYPE --artifact-name $ARTIFACT_NAME --bootloader-toolchain arm-buildroot-linux-gnueabihf --server-url "https://hosted.mender.io" --tenant-token $TENANT_TOKEN --storage-total-size-mb 12000```
 
 # Deploy the Artifact
 
