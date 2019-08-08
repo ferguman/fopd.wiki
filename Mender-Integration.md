@@ -91,6 +91,8 @@ The following command will create the mender ready image and artifact files.
 
 docker-mender-convert will create three files in the folder named output.  The file ending with the suffix .mender is an artifact file. The artifact file can be uploaded to a Mender cloud service as a Release and then used in a Deployment. See the mender documentation for further information.
 
+Note that the standard polling interval for mender clients to check for new updates is 30 minutes.  One can run ```mender -check-update``` from a shell on the client in order to cause that client to immediately check for an update. (TBD - This needs to be tested on a fopd device)
+
 ## Manually Deployment
 
 TBD
