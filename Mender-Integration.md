@@ -15,7 +15,9 @@ Mender has many good features which I won't list here. Here are some limitations
 
 [[Mender Convert Git| https://github.com/mendersoftware/mender-convert]]
 
-[[Raspberry Pi Mender Convert Walkthrough | https://hub.mender.io/t/raspberry-pi-3-model-b-b-raspbian/140]]
+[[Raspberry Pi Model 3 Mender Convert Walkthrough | https://hub.mender.io/t/raspberry-pi-3-model-b-b-raspbian/140]]
+
+[[Raspberry Pi Zero W Mender Convert | https://hub.mender.io/t/raspberry-pi-0-wifi-raspbian/215]]
 
 # Create a Mendor Ready Master Image
 
