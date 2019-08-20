@@ -27,7 +27,6 @@ Note: These instruction assume that you are maintaining a Raspbian image that se
 [[Raspberry Pi Zero W Mender Convert Walkthrough | https://hub.mender.io/t/raspberry-pi-0-wifi-raspbian/215]] to see if your target version of Raspbian and board (i.e Pi 3B or Pi Zero W) is compatible with the mender-convert utility. These websites currently (as of 8/19/2019) contain tables that show the tested versions of Raspbian.
 
 - Create the desired Raspbian release and configure as per this wiki [TODO: add links]
-   - Note that docker-mender-convert needs to be tested for each new release of Raspbian before it can be trusted to work on that release. Thus never upgrade your golden copy of Raspbian until the mender community has [[tested|https://hub.mender.io/t/raspberry-pi-3-model-b-b-raspbian/140]] the latest release.
 
 - [[Install|https://github.com/ferguman/fopd/wiki/Installing-Couchdb-on-a-fopd-(i.e-local-installation)]] the desired version of Couchdb.
    - The location of the couchdb may be set in the local.ini file.
@@ -53,7 +52,6 @@ Note: These instruction assume that you are maintaining a Raspbian image that se
    - Setup the python environment
    - Install all the python dependencies
 
-
 # Deploy Golden Copy
 
 ## Configure Golden for Deployment
@@ -72,11 +70,8 @@ Note: These instruction assume that you are maintaining a Raspbian image that se
 Run the following commands on your Mender development machine:
 
 - ```cd mender_convert```
-- ```vim set_mender_convert_env.sh``` - Setup your environment variables to be correct.
+- ```vim set_mender_convert_env.sh``` - [TODO: Add a sample template of this file] Create a bash script to hold the mender-convert environment variables. Setup your environment variables to be correct.
 - ```source set_mender_convert_env.sh``` - Set your environment variables.
-
-$$$$$$ the shrink command below does not seem to be either avialable or necessary anymore $$$$$$$
-- ```sudo ./docker-mender-convert raw-disk-image-shrink-rootfs --raw-disk-image ${RAW_DISK_IMAGE}``` - This command will shrink your golden image file. It will overwrite the input image file with the shrunk version.
 
 When you run docker-command-convert in order generate your Mender enabled image and artifact images you will typically need to set some of the parameters based upon your local environment.
 
@@ -85,6 +80,8 @@ When you run docker-command-convert in order generate your Mender enabled image 
 - --tenant-token - This is private information that connects your mender disk image to your cloud mender service.  See the mender documentation for further details.
 
 - --server-url - Much like the tenant token this is information that allows your mender enabled linux systems to find the OTA cloud update service.  In the command below I specify the current mender hosted service URL. See the mender documentation for further details.
+
+- --device-type - Specify either ```raspberrypi3``` or ```raspberrypi0w``` depending upon which board you wish to use the mender system on.
 
 The following command will create the mender ready image and artifact files.
 
