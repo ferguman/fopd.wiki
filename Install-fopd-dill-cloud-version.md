@@ -4,9 +4,26 @@
 - Burn to SD Card
 - Boot SD Card
 
-# Secure the fopd Wi-Fi Network
+# Access the fopd
 
 - Look for a Wi-Fi network named ```fopd``` and connect to it using the password that came with your download.  How you do this depends on your system (e.g. Mac OS X, Windows, IOS, Android, etc).
+
+- ```ssh pi@fopd.local``` - The default password for pi is ```raspberry```
+
+# Initial Configuration
+
+   In this step you will change the host name and the pi password to be values personal to your fopd.  These values are maintained by Linux. An overlay is created to hold your personalized values in the /data partition. This will allow your fopd to receive firmware updates (i.e. Mender) and maintain your personalized values.
+
+   - ```cd /data```
+   - ```sudo mkdir etc```
+   - ```sudo mkdir work```
+   - ```sudo mount -t overlay -o lowerdir=/etc,upperdir=/data/etc,workdir=/data/work overlay /etc```
+   - ```sudo vim /etc/hostname``` - edit the hostname file and change the hostname form ```fopd``` to your chosen value.
+   - ```sudo vim /etc/hosts``` - edit the hosts file and change the value ```fopd``` in this file to the same value you chose to put in the hostname file.
+
+# Secure the fopd
+
+
 - Change the Wi-Fi Password
    - ```ssh pi@fopd.local```
    - ```sudo vim /etc/hostapd/hostapd.conf``` - Locate the line that contains ```wpa-passphrase=...``` and change the passphrase to whatever you want it to be subject to it being a legal wifi passphrase. Then save your change and exit vim.  SAVE THE NEW PASSWORD. You will need it in order to connect to the fopd Wi-Fi network in the future.
