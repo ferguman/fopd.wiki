@@ -23,7 +23,8 @@ Mender has many good features which I won't list here. Here are some limitations
 
 Note: These instruction assume that you are maintaining a Raspbian image that serves as a "Golden" copy. This golden system serves as the input to the Mender Convert utility.  As such one must not leave any artifacts such as passwords on the golden copy.  All development is done on protected Mender enabled devices and then once the code is checked into Git it is downloaded to the golden copy.
 
-- Reference [[Raspberry Pi Mender Convert Walkthrough | https://hub.mender.io/t/raspberry-pi-3-model-b-b-raspbian/140]] to see if your target version of Raspbian is compatible with the mender-convert utility. This website is currently (20190816) updated as issues and fixes are found with each new release of Raspbian.
+- Reference the [[Raspberry Pi Model 3 Mender Convert Walkthrough | https://hub.mender.io/t/raspberry-pi-3-model-b-b-raspbian/140]] or the 
+[[Raspberry Pi Zero W Mender Convert Walkthrough | https://hub.mender.io/t/raspberry-pi-0-wifi-raspbian/215]] to see if your target version of Raspbian and board (i.e Pi 3B or Pi Zero W) is compatible with the mender-convert utility. These websites currently (as of 8/19/2019) contain tables that show the tested versions of Raspbian.
 
 - Create the desired Raspbian release and configure as per this wiki [TODO: add links]
    - Note that docker-mender-convert needs to be tested for each new release of Raspbian before it can be trusted to work on that release. Thus never upgrade your golden copy of Raspbian until the mender community has [[tested|https://hub.mender.io/t/raspberry-pi-3-model-b-b-raspbian/140]] the latest release.
