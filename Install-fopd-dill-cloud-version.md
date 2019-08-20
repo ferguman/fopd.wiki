@@ -10,9 +10,27 @@
 
 - ```ssh pi@fopd.local``` - The default password for pi is ```raspberry```
 
+# Set up Overlay
+
+An overlay is created to hold your personalized values in the /data partition. This will allow your fopd to receive firmware updates (i.e. Mender) and maintain your personalized values.
+  
+   - ```cd /data```
+   - ```sudo mkdir etc```
+   - ```sudo mkdir work```
+   - ```cd /sbin```
+   - ```sudo mkdir fopd```
+   - ```cd /sbin/fopd```
+   - ```sudo vim data_overlay.sh``` - edit the file and put the following two lines in it:
+      - ```#!/bin/sh```
+      - ```sudo mount -t overlay -o lowerdir=/etc,upperdir=/data/etc,workdir=/data/work overlay /etc```
+   - ```cd /uboot```
+   - ```vim cmdline.txt``` - put the following at the end of the line in this file:
+      - ```init=/sbin/fopd/data_overlay.sh```
+
+
 # Initial Configuration
 
-   In this step you will change the host name and the pi password to be values personal to your fopd.  These values are maintained by Linux. An overlay is created to hold your personalized values in the /data partition. This will allow your fopd to receive firmware updates (i.e. Mender) and maintain your personalized values.
+   In this step you will change the host name and the pi password to be values personal to your fopd.  These values are maintained by Linux. 
 
    - ```cd /data```
    - ```sudo mkdir etc```
