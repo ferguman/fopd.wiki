@@ -104,6 +104,6 @@ TBD
 For new system installs you will want to use the *.sdimg file that docker-mender-convert creates.
 
    - [[Burn the image onto an SD card|TBD]]
-   - [[Configure the new fopd|Install fopd Dill]]
+   - [[Configure the new fopd|Install fopd dill cloud version]]
    - [[Authorize the new device on the Mender cloud server|TBD]]
    - [[Register the new device on the fopd cloud server|TBD]]
