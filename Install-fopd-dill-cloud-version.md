@@ -14,19 +14,22 @@
 
 TODO: This stuff can be made part of the mender image build and thus would not be something the user needs to do.
 
-- Move linux files necessary to specify hostname to the data partition
+- Move hostname specific files to the boot partition
 
-   - ```sudo mkdir /data/etc```   
-   - ```sudo cp /etc/hosts /data/etc/```
+   - ```sudo mkdir /boot/etc```   
+   - ```sudo cp /etc/hosts /boot/etc/```
    - ```sudo mv /etc/hosts /etc/hosts.original```
    - ```cd /etc```
-   - ```sudo ln -s /data/etc/hosts /etc/hosts```
-   - ```cp hostname /data/etc/hostname```
+   - ```sudo ln -s /boot/etc/hosts /etc/hosts```
+   - ```cp hostname /boot/etc/hostname```
    - ```sudo mv hostname hostname.original```
-   - ```sudo ln -s /data/etc/hostname hostname```
+   - ```sudo ln -s /boot/etc/hostname hostname```
    - ```sudo vim hosts``` - change fopd to your chosen device name.
    - ```sudo vim hostname``` - change fopd to your chosen device name.
 
+- Move hotspot specific files to the boot partition
+
+   - 
 
 
 # Initial Configuration
