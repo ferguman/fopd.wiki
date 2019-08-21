@@ -12,7 +12,7 @@
 
 # Setup links for Linux files
 
-TODO: This stuff can be made part of the mender image build and thus would not be something the user needs to do.
+TODO: The link setup part can be made part of the mender image build and thus would not be something the user needs to do.
 
 - Move hostname specific files to the boot partition
 
@@ -24,13 +24,26 @@ TODO: This stuff can be made part of the mender image build and thus would not b
    - ```cp hostname /boot/etc/hostname```
    - ```sudo mv hostname hostname.original```
    - ```sudo ln -s /boot/etc/hostname hostname```
+
+- Change hostname
+
    - ```sudo vim hosts``` - change fopd to your chosen device name.
    - ```sudo vim hostname``` - change fopd to your chosen device name.
 
 - Move hotspot specific files to the boot partition
 
-   - 
+   - ```sudo cp /etc/dhcpcd.conf /boot/etc/```
+   - ```sudo mv /etc/dhcpcd.conf /etc/dhcpcd.conf.original```
+   - ```sudo ln -s /boot/etc/dhcpcd.conf /etc/dhcpcd.conf```
+   - ```sudo mkdir /boot/etc/hostapd/```
+   - ```sudo cp /etc/hostapd/hostapd.conf /boot/etc/hostapd/```
+   - ```sudo mv /etc/hostapd/hostapd.conf /etc/hostapd/hostapd.conf.orginal```
+   - ```sudo ln -s /boot/etc/hostapd/hostapd.conf /etc/hostapd/hostapd.conf```
 
+- Change hotspot name and password
+
+- Move pi account specific file to boot partition
+TODO
 
 # Initial Configuration
 
