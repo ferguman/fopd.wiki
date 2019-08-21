@@ -10,22 +10,23 @@
 
 - ```ssh pi@fopd.local``` - The default password for pi is ```raspberry```
 
-# Set up Overlay
+# Setup links for Linux files
 
-An overlay is created to hold your personalized values in the /data partition. This will allow your fopd to receive firmware updates (i.e. Mender) and maintain your personalized values.
-  
-   - ```cd /data```
-   - ```sudo mkdir etc```
-   - ```sudo mkdir work```
-   - ```cd /sbin```
-   - ```sudo mkdir fopd```
-   - ```cd /sbin/fopd```
-   - ```sudo vim data_overlay.sh``` - edit the file and put the following two lines in it:
-      - ```#!/bin/sh```
-      - ```sudo mount -t overlay -o lowerdir=/etc,upperdir=/data/etc,workdir=/data/work overlay /etc```
-   - ```cd /uboot```
-   - ```vim cmdline.txt``` - put the following at the end of the line in this file:
-      - ```init=/sbin/fopd/data_overlay.sh```
+TODO: This stuff can be made part of the mender image build and thus would not be something the user needs to do.
+
+- Move linux files necessary to specify hostname to the data partition
+
+   - ```sudo mkdir /data/etc```   
+   - ```sudo cp /etc/hosts /data/etc/```
+   - ```sudo mv /etc/hosts /etc/hosts.original```
+   - ```cd /etc```
+   - ```sudo ln -s /data/etc/hosts /etc/hosts```
+   - ```cp hostname /data/etc/hostname```
+   - ```sudo mv hostname hostname.original```
+   - ```sudo ln -s /data/etc/hostname hostname```
+   - ```sudo vim hosts``` - change fopd to your chosen device name.
+   - ```sudo vim hostname``` - change fopd to your chosen device name.
+
 
 
 # Initial Configuration
