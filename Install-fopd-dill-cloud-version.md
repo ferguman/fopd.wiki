@@ -36,7 +36,7 @@ TODO: The link setup part can be made part of the mender image build and thus wo
 
 - Move Wi-Fi Client file to boot partition
    - ```sudo mkdir /boot/etc/wpa_supplicant```
-   - ```sudo cp /etc/wpa_supplicant/wpa_supplicant.conf /boot/etc/wpa_supplicant/wpa_supplicant.con```
+   - ```sudo cp /etc/wpa_supplicant/wpa_supplicant.conf /boot/etc/wpa_supplicant/wpa_supplicant.conf```
    - ```sudo mv /etc/wpa_supplicant/wpa_supplicant.conf /etc/wpa_supplicant/wpa_supplicant.conf.original```
    - ```sudo ln -s /boot/etc/wpa_supplicant/wpa_supplicant.conf /etc/wpa_supplicant/wpa_supplicant.conf```
 
