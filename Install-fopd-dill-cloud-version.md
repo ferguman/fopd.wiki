@@ -4,13 +4,13 @@
 - Burn to SD Card
 - Boot SD Card
 
-# Access the fopd
+# Access the fopd hotspot
 
 - Look for a Wi-Fi network named ```fopd``` and connect to it using the password that came with your download.  How you do this depends on your system (e.g. Mac OS X, Windows, IOS, Android, etc).
 
 - ```ssh pi@fopd.local``` - The default password for pi is ```raspberry```
 
-# Setup links for Linux files
+# Setup symbolic links for Linux files
 
 TODO: The link setup part can be made part of the mender image build and thus would not be something the user needs to do.
 
@@ -41,8 +41,13 @@ TODO: The link setup part can be made part of the mender image build and thus wo
    - ```sudo mv /etc/wpa_supplicant/wpa_supplicant.conf /etc/wpa_supplicant/wpa_supplicant.conf.original```
    - ```sudo ln -s /boot/etc/wpa_supplicant/wpa_supplicant.conf /etc/wpa_supplicant/wpa_supplicant.conf```
 
-- Move pi account specific file to boot partition
-TODO
+# Lock pi Account
+In this step we will setup the fopd to allow you to authenticate via ssh and then we will lock the pi account.  Be careful when you do these steps. If you don't have the ssh file setup correctly then you will be locked out after you lock the pi account.  Test ssh access before you close the shell used to perform the following steps.
+   - ```sudo mkdir /boot/home/pi/.ssh```
+   - ```sudo vim /boot/home/pi/.ssh/authorized_keys``` - Add your public key to this file.
+   - ```sudo mkdir /home/pi/.ssh```
+   - ```sudo ln -s /boot/home/pi/.ssh/authorized_keys /home/pi/.ssh/authorized_keys```
+   - ```sudo passwd -l pi```
 
 # Initial Configuration
 
