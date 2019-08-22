@@ -19,11 +19,10 @@ TODO: The link setup part can be made part of the mender image build and thus wo
    - ```sudo mkdir /boot/etc```   
    - ```sudo cp /etc/hosts /boot/etc/```
    - ```sudo mv /etc/hosts /etc/hosts.original```
-   - ```cd /etc```
    - ```sudo ln -s /boot/etc/hosts /etc/hosts```
-   - ```cp hostname /boot/etc/hostname```
-   - ```sudo mv hostname hostname.original```
-   - ```sudo ln -s /boot/etc/hostname hostname```
+   - ```sudo cp /etc/hostname /boot/etc/hostname```
+   - ```sudo mv /etc/hostname /etc/hostname.original```
+   - ```sudo ln -s /boot/etc/hostname /etc/hostname```
 
 - Move hotspot specific files to the boot partition
 
@@ -37,7 +36,7 @@ TODO: The link setup part can be made part of the mender image build and thus wo
 
 - Move Wi-Fi Client file to boot partition
    - ```sudo mkdir /boot/etc/wpa_supplicant```
-   - ```sudo cp /etc/wpa_supplicant/wpa_supplicant.conf /boot/etc/wpa_supplicant/wpa_supplicant.conf```
+   - ```sudo cp /etc/wpa_supplicant/wpa_supplicant.conf /boot/etc/wpa_supplicant/wpa_supplicant.con```
    - ```sudo mv /etc/wpa_supplicant/wpa_supplicant.conf /etc/wpa_supplicant/wpa_supplicant.conf.original```
    - ```sudo ln -s /boot/etc/wpa_supplicant/wpa_supplicant.conf /etc/wpa_supplicant/wpa_supplicant.conf```
 
