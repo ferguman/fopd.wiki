@@ -25,11 +25,6 @@ TODO: The link setup part can be made part of the mender image build and thus wo
    - ```sudo mv hostname hostname.original```
    - ```sudo ln -s /boot/etc/hostname hostname```
 
-- Change hostname
-
-   - ```sudo vim hosts``` - change fopd to your chosen device name.
-   - ```sudo vim hostname``` - change fopd to your chosen device name.
-
 - Move hotspot specific files to the boot partition
 
    - ```sudo cp /etc/dhcpcd.conf /boot/etc/```
@@ -40,29 +35,34 @@ TODO: The link setup part can be made part of the mender image build and thus wo
    - ```sudo mv /etc/hostapd/hostapd.conf /etc/hostapd/hostapd.conf.orginal```
    - ```sudo ln -s /boot/etc/hostapd/hostapd.conf /etc/hostapd/hostapd.conf```
 
-- Change hotspot name and password
+- Move Wi-Fi Client file to boot partition
+   - ```sudo mkdir /boot/etc/wpa_supplicant```
+   - ```sudo cp /etc/wpa_supplicant/wpa_supplicant.conf /boot/etc/wpa_supplicant/wpa_supplicant.conf```
+   - ```sudo mv /etc/wpa_supplicant/wpa_supplicant.conf /etc/wpa_supplicant/wpa_supplicant.conf.original```
+   - ```sudo ln -s /boot/etc/wpa_supplicant/wpa_supplicant.conf /etc/wpa_supplicant/wpa_supplicant.conf```
 
 - Move pi account specific file to boot partition
 TODO
 
 # Initial Configuration
 
-   In this step you will change the host name and the pi password to be values personal to your fopd.  These values are maintained by Linux. 
+   In this step you will change values such as host name and the pi password to be values personal to your fopd.  These values are maintained by Linux. 
 
-   - ```cd /data```
-   - ```sudo mkdir etc```
-   - ```sudo mkdir work```
-   - ```sudo mount -t overlay -o lowerdir=/etc,upperdir=/data/etc,workdir=/data/work overlay /etc```
-   - ```sudo vim /etc/hostname``` - edit the hostname file and change the hostname form ```fopd``` to your chosen value.
-   - ```sudo vim /etc/hosts``` - edit the hosts file and change the value ```fopd``` in this file to the same value you chose to put in the hostname file.
+   - Change hostname
+      - ```cd /etc```
+      - ```sudo vim hosts``` - change fopd to your chosen device name.
+      - ```sudo vim hostname``` - change fopd to your chosen device name.
 
-# Secure the fopd
+   - Change hotspot ssid and password
+      - ```sudo vim /etc/hostapd/hostapd.conf``` 
+      - Locate the line that contains ```wpa-passphrase=...``` and change the passphrase to whatever you want it to be subject to it being a legal wifi passphrase. Then save your change and exit vim.  SAVE THE NEW PASSWORD. You will need it in order to connect to the fopd Wi-Fi network in the future.
+      - Locate the line that contains ```ssid=...``` and change the ssid value to whatever you want.
 
+# Join your Wi-Fi network
+In this step you will switch your fopd from being a hotspot to being a Wi-Fi client.  
+   - Follow the instructions at [[Switch from Access Point to Wireless Client|https://github.com/ferguman/fopd/wiki/Wireless-Access-Point]].
 
-- Change the Wi-Fi Password
-   - ```ssh pi@fopd.local```
-   - ```sudo vim /etc/hostapd/hostapd.conf``` - Locate the line that contains ```wpa-passphrase=...``` and change the passphrase to whatever you want it to be subject to it being a legal wifi passphrase. Then save your change and exit vim.  SAVE THE NEW PASSWORD. You will need it in order to connect to the fopd Wi-Fi network in the future.
-   - ```sudo systemctl restart hostapd``` - This will restart the Wi-Fi access point and your connection to the Raspberry Pi will be lost.  At this point your system will disconnect. You will then need to reconnect to the wifi fopd network using the new password that you specified in hostapd.conf.
+      - ```sudo systemctl restart hostapd``` - This will restart the Wi-Fi access point and your connection to the Raspberry Pi will be lost.  At this point your system will disconnect. You will then need to reconnect to the wifi fopd network using the new password that you specified in hostapd.conf.
 
 # Establish an Internet Connection
 Decide which way you want your Raspberry to connect to the internet (Ethernet or Wi-Fi) and follow the appropriate instructions below.
