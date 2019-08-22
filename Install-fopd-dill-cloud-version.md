@@ -63,44 +63,13 @@ In this step we will setup the fopd to allow you to authenticate via ssh and the
       - Locate the line that contains ```ssid=...``` and change the ssid value to whatever you want.
 
 # Join your Wi-Fi network
-In this step you will switch your fopd from being a hotspot to being a Wi-Fi client.  
-   - Follow the instructions at [[Switch from Access Point to Wireless Client|https://github.com/ferguman/fopd/wiki/Wireless-Access-Point]].
+In this step you will switch your fopd from being a hotspot to being a Wi-Fi client.  Note that if your fopd has an Ethernet port the you can simple connect to your network via this port and turn off the hotspot.
+ 
+   - Follow the instructions at [[Switch from Access Point to Wireless Client|https://github.com/ferguman/fopd/wiki/Wireless-Access-Point]] in order to turn off your hotspot and enable the Wi-Fi client.
 
       - ```sudo systemctl restart hostapd``` - This will restart the Wi-Fi access point and your connection to the Raspberry Pi will be lost.  At this point your system will disconnect. You will then need to reconnect to the wifi fopd network using the new password that you specified in hostapd.conf.
 
-# Establish an Internet Connection
-Decide which way you want your Raspberry to connect to the internet (Ethernet or Wi-Fi) and follow the appropriate instructions below.
-
-## Ethernet Connection
-
-  - Connect your device to your Ethernet network using an appropriate cable and then verify that you see the device on your network and can connect using SSH.
-
-## Wi-Fi Network
-
-### Configure for your Wi-Fi Network
-
-   - ```sudo vim /etc/wpa_supplicant/wpa_supplicant.conf``` - Edit the ```wpa_supplicant.conf`` file and add the   information for your Wi-Fi network.  A sample file is copied below.  Note that you will have to set your country, ssid, and psk to values that match your network.  The sample file contains a hashed psk.  Google wpa_supplicant to learn more about how to edit this file and hashed psk values.  You could put your wifi password directly in this file but it is not recommended as this practice causes your password to be made vulnerable at multiple spots (e.g. on the SD card, in your editor's backup logs, etc).
-
-   - I don't believe the Raspberry Pi's (i.e Model 3) currently support 5 G radios.  I tested with 2.4 G and things worked. I tested with 5 G and this stuff did not work.
-   - You can enter the psk into the wpa_supplicant.conf file as plain text (e.g. psk="your password goes here") or as a hashed value (e.g. psk=1233214123412341241241231241241234123423423423423423423423423423).  On Linux use the ```wpa_passphrase``` command to generate your hashed psk value. The syntax is ```wpa_passphrase 'ssid value' pass_phrase_value```. 
-
-```
-ctrl_interface=DIR=/var/run/wpa_supplicant GROUP=netdev
-update_config=1
-country=US
-
-network={
-    ssid="the Munster Household"
-    psk=1233214123412341241241231241241234123423423423423423423423423423
-    key_mgmt=WPA-PSK
-}
-```
-
-### Turn off the fopd Wi-Fi Hotspot
-
-   [[https://github.com/ferguman/fopd/wiki/Wireless-Access-Point#switch-from-access-point-to-wireless-client]]
-
-## Select fopd Wi-Fi Mode
+## TODO: Select fopd Wi-Fi Mode
 
 There are 2 modes: Auto and Manual
 Note that the Wi-Fi switch turns on the Wi-Fi and switches the mode to manual.  This allows one to gain access to the Raspberry Pi via the fopd Wi-Fi when network access is lost.
