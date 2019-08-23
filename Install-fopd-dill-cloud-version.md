@@ -42,6 +42,8 @@ TODO: The link setup part can be made part of the mender image build and thus wo
 
 # Lock pi Account
 In this step we will setup the fopd to allow you to authenticate via ssh and then we will lock the pi account.  Be careful when you do these steps. If you don't have the ssh file setup correctly then you will be locked out after you lock the pi account.  Test ssh access before you close the shell used to perform the following steps.
+   - ```sudo mkdir /boot/home```
+   - ```sudo mkdir /boot/home/pi```
    - ```sudo mkdir /boot/home/pi/.ssh```
    - ```sudo vim /boot/home/pi/.ssh/authorized_keys``` - Add your public key to this file.
    - ```sudo mkdir /home/pi/.ssh```
@@ -63,12 +65,12 @@ In this step we will setup the fopd to allow you to authenticate via ssh and the
       - Locate the line that contains ```ssid=...``` and change the ssid value to whatever you want.
 
 # Join your Wi-Fi network
-In this step you will setup your Wi-Fi crendentials on the fopd and then switch your fopd from being a hotspot to being a Wi-Fi client.  Note that if your fopd has an Ethernet port the you can simple connect to your network via this port and turn off the hotspot.
+In this step you will setup your Wi-Fi credentials on the fopd and then switch your fopd from being a hot spot to being a Wi-Fi client.  Note that if your fopd has an Ethernet port then you can simple connect to your network via this port and turn off the hot spot.
 
-   - ```sudo vim /etc/wpa_supplicant/wpa_supplicant.conf``` your wpa_supplicant.conf file. Edit the file created above to contain the correct wifi information for your new PI.  A sample file is copied below.  Note that you will have to set your country, ssid, and psk to values that match your network.  The sample file contains a hashed psk.  Google wpa_supplicant to learn more about how to create this file and hashed psk values.  You could put your wifi password directly in this file but it is not recommended as this practice causes your password to be made vulnerable at multiple spots (e.g. on the SD card, in your editor's backup logs, etc).
+   - ```sudo vim /etc/wpa_supplicant/wpa_supplicant.conf``` - Edit this file to contain the correct Wi-Fi information for your fopd.  A sample file is copied below.  Note that you will have to set your country, ssid, and psk to values that match your network.  The sample file contains a hashed psk.  Google wpa_supplicant to learn more about how to create this file and hashed psk values.  You could put your wifi password directly in this file but it is not recommended as this practice causes your password to be made vulnerable at multiple spots (e.g. on the SD card, in your editor's backup logs, etc).
 
    - I don't believe the Raspberry Pi's currently support 5 G radios.  I tested with 2.4 G and things worked. I tested with 5 G and this stuff did not work.
-   - You can enter the psk into the wpa_supplicant.conf file as plain text (e.g. psk="your password goes here") or as a hashed value (e.g. psk=1233214123412341241241231241241234123423423423423423423423423423).  On linux use the ```wpa_passphrase``` command to generate your hashed psk value. The syntax is ```wpa_passphrase 'ssid value' pass_phrase_value```. 
+   - You can enter the psk into the wpa_supplicant.conf file as plain text (e.g. psk="your password goes here") or as a hashed value (e.g. psk=1233214123412341241241231241241234123423423423423423423423423423).  On Linux use the ```wpa_passphrase``` command to generate your hashed psk value. The syntax is ```wpa_passphrase 'ssid value' pass_phrase_value```. 
 
 ```
 ctrl_interface=DIR=/var/run/wpa_supplicant GROUP=netdev
@@ -83,8 +85,6 @@ network={
 ```
  
    - Follow the instructions at [[Switch from Access Point to Wireless Client|https://github.com/ferguman/fopd/wiki/Wireless-Access-Point]] in order to turn off your hotspot and enable the Wi-Fi client.
-
-
 
 ## TODO: Select fopd Wi-Fi Mode
 
