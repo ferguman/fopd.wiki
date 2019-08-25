@@ -89,7 +89,7 @@ The following command will create the mender ready image and artifact files.
 
 ## Post Process the Mender Image and/or Artifact
 
-[Post Processing Utility|https://github.com/ferguman/fopd_mender_post_process]]
+[[Post Processing Utility|https://github.com/ferguman/fopd_mender_post_process]]
 
 # Deploy the Artifact
 
