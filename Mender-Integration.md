@@ -87,6 +87,10 @@ The following command will create the mender ready image and artifact files.
 
 - ```sudo ./docker-mender-convert from-raw-disk-image --raw-disk-image $RAW_DISK_IMAGE --mender-disk-image $MENDER_DISK_IMAGE --device-type $DEVICE_TYPE --artifact-name $ARTIFACT_NAME --bootloader-toolchain arm-buildroot-linux-gnueabihf --server-url "https://hosted.mender.io" --tenant-token $TENANT_TOKEN --storage-total-size-mb 12000```
 
+## Post Process the Mender Image and/or Artifact
+
+[Post Processing Utility|https://github.com/ferguman/fopd_mender_post_process]]
+
 # Deploy the Artifact
 
 ## OTA Deployment
