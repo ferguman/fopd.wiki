@@ -10,44 +10,12 @@
 
 - ```ssh pi@fopd.local``` - The default password for pi is ```raspberry```
 
-# Setup symbolic links for Linux files
-
-TODO: The link setup part can be made part of the mender image build and thus would not be something the user needs to do.
-
-- Move hostname specific files to the boot partition
-
-   - ```sudo mkdir /boot/etc```   
-   - ```sudo cp /etc/hosts /boot/etc/```
-   - ```sudo mv /etc/hosts /etc/hosts.original```
-   - ```sudo ln -s /boot/etc/hosts /etc/hosts```
-   - ```sudo cp /etc/hostname /boot/etc/hostname```
-   - ```sudo mv /etc/hostname /etc/hostname.original```
-   - ```sudo ln -s /boot/etc/hostname /etc/hostname```
-
-- Move hotspot specific files to the boot partition
-
-   - ```sudo cp /etc/dhcpcd.conf /boot/etc/```
-   - ```sudo mv /etc/dhcpcd.conf /etc/dhcpcd.conf.original```
-   - ```sudo ln -s /boot/etc/dhcpcd.conf /etc/dhcpcd.conf```
-   - ```sudo mkdir /boot/etc/hostapd/```
-   - ```sudo cp /etc/hostapd/hostapd.conf /boot/etc/hostapd/```
-   - ```sudo mv /etc/hostapd/hostapd.conf /etc/hostapd/hostapd.conf.orginal```
-   - ```sudo ln -s /boot/etc/hostapd/hostapd.conf /etc/hostapd/hostapd.conf```
-
-- Move Wi-Fi Client file to boot partition
-   - ```sudo mkdir /boot/etc/wpa_supplicant```
-   - ```sudo cp /etc/wpa_supplicant/wpa_supplicant.conf /boot/etc/wpa_supplicant/wpa_supplicant.conf```
-   - ```sudo mv /etc/wpa_supplicant/wpa_supplicant.conf /etc/wpa_supplicant/wpa_supplicant.conf.original```
-   - ```sudo ln -s /boot/etc/wpa_supplicant/wpa_supplicant.conf /etc/wpa_supplicant/wpa_supplicant.conf```
-
 # Lock pi Account
+
+[TBD: Need to add pi locking to the fopd mender post processing so that the pi account doesn't get unlocked by mender updates.]
+
 In this step we will setup the fopd to allow you to authenticate via ssh and then we will lock the pi account.  Be careful when you do these steps. If you don't have the ssh file setup correctly then you will be locked out after you lock the pi account.  Test ssh access before you close the shell used to perform the following steps.
-   - ```sudo mkdir /boot/home```
-   - ```sudo mkdir /boot/home/pi```
-   - ```sudo mkdir /boot/home/pi/.ssh```
-   - ```sudo vim /boot/home/pi/.ssh/authorized_keys``` - Add your public key to this file.
-   - ```sudo mkdir /home/pi/.ssh```
-   - ```sudo ln -s /boot/home/pi/.ssh/authorized_keys /home/pi/.ssh/authorized_keys```
+   - ```sudo vim /home/pi/.ssh/authorized_keys``` - Add your public key to this file.
    - ```sudo passwd -l pi```
 
 # Initial Configuration
