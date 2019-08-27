@@ -34,7 +34,6 @@ Note: These instruction assume that you are maintaining a Raspbian image that se
    - Put the couchdb server in single node mode, create a database named fopd, create a user named fopd with password fopd. Add the view that allows the fopd code to query the db for sensor readings.
 - [[Install PlatformIO|https://github.com/ferguman/openag-firmware/wiki/Firmware-Installation]] - This page contains the information to install PlatformIO and to clone the openag-firmware code.  This adds support to fopd for flashing and testing the Openag Arduino Microcontroller code.
 
-
 # Install fopd
 - Use git to clone the fopd code:
    - ```cd ~```
@@ -51,6 +50,14 @@ Note: These instruction assume that you are maintaining a Raspbian image that se
    - Clone fopd
    - Setup the python environment
    - Install all the python dependencies
+
+- Install fopd Systemd Service
+
+- Install Mender boot Service
+
+The [[fopd Mender boot script|https://github.com/ferguman/fopd/fopd_mender_boot.py]] is meant to be run at boot time by a [[systemd service|https://github.com/ferguman/fopd/docs/fopd_mender_boot.service]].  This scripts replaces the hostname and hosts files in /etc with copies stored at /data/etc. This ensures that the fopd maintains its local value for the hostname across Mender updates.
+
+   - Setup and enable the fopd_mender_boot.service file.
 
 # Deploy Golden Copy
 
