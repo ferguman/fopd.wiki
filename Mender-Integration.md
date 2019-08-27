@@ -55,7 +55,7 @@ Note: These instruction assume that you are maintaining a Raspbian image that se
 
 - Install Mender boot Service
 
-The [[fopd Mender boot script|https://github.com/ferguman/fopd/blob/master/fopd_mender_boot.py]] is meant to be run at boot time by a [[systemd service|https://https://github.com/ferguman/fopd/blob/master/docs/fopd_mender_boot.service]].  This scripts replaces the hostname and hosts files in /etc with copies stored at /data/etc. This ensures that the fopd maintains its local value for the hostname across Mender updates.
+The [[fopd Mender boot script|https://github.com/ferguman/fopd/blob/master/fopd_mender_boot.py]] is meant to be run at boot time by a [[systemd service|//https://github.com/ferguman/fopd/blob/master/docs/fopd_mender_boot.service]].  This scripts replaces the hostname and hosts files in /etc with copies stored at /data/etc. This ensures that the fopd maintains its local value for the hostname across Mender updates.
 
    - Setup and enable the fopd_mender_boot.service file.
 
