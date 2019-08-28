@@ -53,6 +53,7 @@ Note: These instruction assume that you are maintaining a Raspbian image that se
 
 - Install fopd Systemd Service
 
+[TODO: This mender boot service stuff is pending deletion if the Mender state script testing is successful.]
 - Install Mender boot Service
 
 The [[fopd Mender boot script|https://github.com/ferguman/fopd/blob/master/fopd_mender_boot.py]] is meant to be run at boot time by a [[systemd service|https://github.com/ferguman/fopd/blob/master/docs/fopd_mender_boot.service]].  This scripts replaces the hostname and hosts files in /etc with copies stored at /data/etc. This ensures that the fopd maintains its local value for the hostname across Mender updates.
@@ -66,7 +67,7 @@ The [[fopd Mender boot script|https://github.com/ferguman/fopd/blob/master/fopd_
    - Set the time zone.
    - Delete all but the first two lines of /etc/wpa_supplicant/wpa_supplicant.conf
    - Follow the procedure to put the system in [[hotspot|https://github.com/ferguman/fopd/wiki/Wireless-Access-Point]] mode. 
-   - Edit settings.py to set the correct values
+   - Edit data_location.py in the /fopd directory to set the correct values
 
 ## Capture the image of your golden fopd system
 - Insert the SD card that contains your golden (non-Mender) working system into your development computer's SD card reader slot.  
