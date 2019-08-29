@@ -90,7 +90,7 @@ The following command will create the mender ready image and artifact files.
 
 - ```sudo ./docker-mender-convert from-raw-disk-image --raw-disk-image $RAW_DISK_IMAGE --mender-disk-image $MENDER_DISK_IMAGE --device-type $DEVICE_TYPE --artifact-name $ARTIFACT_NAME --bootloader-toolchain arm-buildroot-linux-gnueabihf --server-url "https://hosted.mender.io" --tenant-token $TENANT_TOKEN --storage-total-size-mb 12000```
 
-## Post Process the Mender Image and/or Artifact
+## Post-Process the Mender Image and/or Artifact
 
 Certain files that are part of the Linux O/S (such as hostname) must be customizable at the device level and the customized files must survive intact across device updates. Such data is referred to as ```non-fungible``` in this document.
 
@@ -100,9 +100,9 @@ Certain files that are part of the Linux O/S (such as hostname) must be customiz
 
 The [[Post Processing Utility|https://github.com/ferguman/fopd_mender_post_process]] will perform the above operations automatically.
 
-# Package a Linux filesystem (e.g. *.ext4) Into an Artificat
+# Create the Artifact
 
-After post processing an *.ext4 file it must be packaged into a Mender Artifact.  Use the mender-artifact tool to do this.  Enter ```./mender-artifact write rootfs-image -h``` for help.
+After post-processing an *.ext4 file it must be packaged into a Mender Artifact (*.mender).  Use the mender-artifact tool to do this.  Enter ```./mender-artifact write rootfs-image -h``` for help.
 
    - Install the Mender Artifact tool if necessary
       - [[Mender Artifact Documentation|https://docs.mender.io/2.1/artifacts/modifying-a-mender-artifact]] - Download and install the mender-artifact utility
