@@ -116,7 +116,7 @@ After post-processing an *.ext4 file it must be packaged into a Mender Artifact 
 
 ## OTA Deployment
 
-docker-mender-convert will create three files in the folder named output.  The file ending with the suffix .mender is an artifact file. The artifact file can be uploaded to a Mender cloud service as a Release and then used in a Deployment. See the mender documentation for further information.
+Files ending with the suffix .mender are artifact files. The artifact file can be uploaded to a Mender cloud service as a Release and then used in a Deployment. See the mender documentation for further information.
 
 Note that the standard polling interval for mender clients to check for new updates is 30 minutes.  One can run ```mender -check-update``` from a shell on the client in order to cause that client to immediately check for an update. (TBD - This needs to be tested on a fopd device)
 
@@ -126,7 +126,7 @@ TBD
 
 # Install the Mender Image
 
-For new system installs you will want to use the *.sdimg file that docker-mender-convert creates.
+For new system installs you will want to use an *.sdimg file.
 
    - [[Burn the image onto an SD card|TBD]]
    - [[Configure the new fopd|Install fopd dill cloud version]]
