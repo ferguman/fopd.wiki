@@ -53,12 +53,7 @@ Note: These instruction assume that you are maintaining a Raspbian image that se
 
 - Install fopd Systemd Service
 
-[TODO: This mender boot service stuff is pending deletion if the Mender state script testing is successful.]
-- Install Mender boot Service
-
-The [[fopd Mender boot script|https://github.com/ferguman/fopd/blob/master/fopd_mender_boot.py]] is meant to be run at boot time by a [[systemd service|https://github.com/ferguman/fopd/blob/master/docs/fopd_mender_boot.service]].  This scripts replaces the hostname and hosts files in /etc with copies stored at /data/etc. This ensures that the fopd maintains its local value for the hostname across Mender updates.
-
-   - Setup and enable the fopd_mender_boot.service file.
+[TBD - provide instructions for installing the fopd systemd service - will also need to modify the fopd code so that it doesn't freak out when it comes alive with a newly installed system with no network or configuration files or any else setup.]
 
 # Deploy Golden Copy
 
@@ -78,10 +73,10 @@ The [[fopd Mender boot script|https://github.com/ferguman/fopd/blob/master/fopd_
 Run the following commands on your Mender development machine:
 
 - ```cd mender_convert```
-- ```vim set_mender_convert_env.sh``` - [TODO: Add a sample template of this file] Create a bash script to hold the mender-convert environment variables. Setup your environment variables to be correct.
-- ```source set_mender_convert_env.sh``` - Set your environment variables.
+- ```vim set_mender_convert_env.sh``` - Edit the file to contain the correct values for the mender-convert environment variables.  See the explanations below of the variable syntax. Also reference the Mender documentation.
+- ```source set_mender_convert_env.sh``` - Set the environment variables that docker-mender-convert will be reading when it runs.
 
-When you run docker-command-convert in order generate your Mender enabled image and artifact images you will typically need to set some of the parameters based upon your local environment.
+When you run docker-mender-convert in order generate your Mender enabled image and artifact images you will typically need to set some of the parameters based upon your local environment.
 
 - --storage-total-size-mb - If your SD card Linux partition exceeds the default maximum size of docker-mender-convert (which as of this writing is 4000 MB per partition) then you must use the --storage-total-size-mb parameter to tell docker-mender-convert how large to make the Linux partitions.  docker-mender-convert creates two partitions each containing a copy of your Linux system and the --storage-total-size-mb parameter value must be set to a value that is large enough to accommodate both partitions and the boot partition.  See [[How to set new partition size with mender-convert|https://hub.mender.io/t/how-to-set-new-partition-size-with-mender-convert/399]] for further details.  Also note that according to my testing one cannot update a deployed Mender device with an Artificat that contains Linux partitions that are larger than the ones existing on the deployed device. This means that once you deploy a device you can no longer change the partition sizes (via a Mender update anyway).
 
@@ -97,7 +92,21 @@ The following command will create the mender ready image and artifact files.
 
 ## Post Process the Mender Image and/or Artifact
 
-[[Post Processing Utility|https://github.com/ferguman/fopd_mender_post_process]]
+Certain files that are part of the Linux O/S (such as hostname) must be customizable at the device level and the customized files must survive intact across device updates. Such data is referred to as ```non-fungible``` in this document.
+
+   - The /data partition of the Mender Image (*.stdimg) needs to be populated with the non-fungible Linux files.
+   - The Linux filesystem (*.ext4 or *.stdimg) needs to be populate with links to the non-fungible files on /data.
+   - The Download_Leave_01 state script needs to be installed (*.ext4 or *.stdimg).
+
+The [[Post Processing Utility|https://github.com/ferguman/fopd_mender_post_process]] will perform the above operations automatically.
+
+# Package a Linux filesystem (e.g. *.ext4) Into an Artificat
+
+After post processing an *.ext4 file it must be packaged into a Mender Artifact.  Use the mender-artifact tool to do this.  Enter ```./mender-artifact write rootfs-image -h``` for help.
+
+   -```./mender-artifact write rootfs-image -t raspberrypi0w -n fopd_20190828_buster_desktop_20190710_rp0w -f ../mender-convert/output/fopd_20190828_buster_desktop_20190710_rp0w_mender.ext4 -o ../mender-convert/output/fopd_20190828_buster_desktop_20190710_rp0w_mender_pp.mender```
+
+      - [
 
 # Deploy the Artifact
 
