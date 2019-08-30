@@ -106,7 +106,7 @@ After post-processing an *.ext4 file it must be packaged into a Mender Artifact 
 
    - Install the Mender Artifact tool if necessary
       - [[Mender Artifact Documentation|https://docs.mender.io/2.1/artifacts/modifying-a-mender-artifact]] - Download and install the mender-artifact utility
-
+   - ```cd ./fopd_mender_post_process``` - connect to the directory containing the Mender Artifact tool executable.
    - ```./mender-artifact write rootfs-image -t [device_type] -n [artifact name] -f [path of input file (*.ext4)] -o [path to output file (*.mender)]``` - Package the ext4 file into an Artifact file (a tar file).
       - [device_type] - one of raspberrypi0w, raspberrypi3, etc. See the Mender documentation for details.
       - [artifact name] - The Artifact name (-n) must correspond to the name stated inside the root file system at /etc/mender/artifact_info. See the Mender documentation for details.
