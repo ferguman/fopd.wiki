@@ -23,7 +23,11 @@ In this step we will setup the fopd to allow you to authenticate via ssh and the
    In this step you will change values such as host name and the pi password to be values personal to your fopd.  These values are maintained by Linux. 
 
    - Change hostname
+The hostname and hosts file masters should be considered to be the copies located in /data/etc. This is because the Mender update process replaces the files in the Linux /etc directory with the copies located at /data/etc. So the data needs to be changed in two places.  [TBD: Change the Mender state script Download_Leave_01 to source the files from the retiring Linux filesystem instead of /data. This will alleviate having the data in two places]
       - ```cd /etc```
+      - ```sudo vim hosts``` - change fopd to your chosen device name.
+      - ```sudo vim hostname``` - change fopd to your chosen device name.
+      - ```cd /data/etc```
       - ```sudo vim hosts``` - change fopd to your chosen device name.
       - ```sudo vim hostname``` - change fopd to your chosen device name.
 
