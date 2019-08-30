@@ -118,7 +118,9 @@ After post-processing an *.ext4 file it must be packaged into a Mender Artifact 
 
 Files ending with the suffix .mender are artifact files. The artifact file can be uploaded to a Mender cloud service as a Release and then used in a Deployment. See the mender documentation for further information.
 
-Note that the standard polling interval for mender clients to check for new updates is 30 minutes.  One can run ```mender -check-update``` from a shell on the client in order to cause that client to immediately check for an update. (TBD - This needs to be tested on a fopd device)
+Note that the standard polling interval for mender clients to check for new updates is 30 minutes.
+   - ```sudo mender -check-update``` - Run this command from a shell on the client in order to cause that client to immediately check for an update instead of waiting for the next polling interval.
+   -```sudo vim /etc/mender/mender.conf``` - The polling interval is a parameter stored in this file. One can edit the file in order to change the polling interval.  The Mender service should be restarted in order to pick up the new polling interval.
 
 ## Manually Deployment
 
