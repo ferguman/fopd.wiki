@@ -118,10 +118,12 @@ Certain files that are part of the Linux O/S (such as hostname) must be customiz
 
 ### Couchdb
 
-   - ```mkdir /data/couchdb``` - create a directory to hold the couchdb database and localized *.ini file.
-   - ```cp -r /home/couchdb/data /data/couchdb/data```
-   - ```sudo mv /home/couchdb/etc/local.ini /data/couchdb/etc/local.ini```
-   - ```vim /data/couchdb/etc/local.ini``` - edit this file and set the value of database_dir to ```/home/couchdb/data```
+   - ```mkdir /data/fopd/couchdb``` - create a directory to hold the couchdb database and localized *.ini file.
+   - ```cp -r /home/couchdb/data /data/fopd/couchdb/data```
+   - ```sudo mkdir /data/fopd/couchdb/etc```
+   - ```sudo mv /home/couchdb/etc/local.ini /data/fopd/couchdb/etc/local.ini```
+   - ```sudo ln -s /data/fopd/couchdb/etc/local.ini /home/couchdb/etc/local.ini```
+   - ```vim /data/fopd/couchdb/etc/local.ini``` - edit this file and set the value of database_dir to ```/home/couchdb/data```
    - ```sudo chown -R /data/couchdb couchdb:couchdb```
 
 TODO: add the couchdb related file processing to the Post Processing program.
