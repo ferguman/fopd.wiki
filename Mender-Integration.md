@@ -29,6 +29,7 @@ Note: These instruction assume that you are maintaining a Raspbian image that se
 - Create the desired Raspbian release and configure as per this wiki [TODO: add links]
 
 # Install Support Software
+
 - ```sudo apt-get install fswebcam``` - Install fswebcam. fopd uses fswebcam to control the camera. If your system does not have a camera then you don't need to run this command.
 
 -```sudo apt-get install -y i2c-tools``` - this is optional. Having the i2ctools installed is handy for debugging i2c related problems.  Look [here](https://learn.sparkfun.com/tutorials/raspberry-pi-spi-and-i2c-tutorial) for helpful command line i2c related utilities such as ```i2cdetect -y 1```
