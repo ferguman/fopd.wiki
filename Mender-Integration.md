@@ -109,12 +109,22 @@ The following command will create the mender ready image and artifact files.
 
 ## Post-Process the Mender Image and/or Artifact
 
+### Device Specific Linux Files
 Certain files that are part of the Linux O/S (such as hostname) must be customizable at the device level and the customized files must survive intact across device updates. Such data is referred to as ```non-fungible``` in this document.
 
    - The /data partition of the Mender Image (*.stdimg) needs to be populated with the non-fungible Linux files.
    - The Linux filesystem (*.ext4 or *.stdimg) needs to be populate with links to the non-fungible files on /data.
    - The Download_Leave_01 state script needs to be installed (*.ext4 or *.stdimg).
 
+### Couchdb
+
+   - ```mkdir /data/couchdb``` - create a directory to hold the couchdb database and localized *.ini file.
+   - ```cp -r /home/couchdb/data /data/couchdb/data```
+   - ```sudo mv /home/couchdb/etc/local.ini /data/couchdb/etc/local.ini```
+   - ```vim /data/couchdb/etc/local.ini``` - edit this file and set the value of database_dir to ```/home/couchdb/data```
+   - ```sudo chown -R /data/couchdb couchdb:couchdb```
+
+TODO: add the couchdb related file processing to the Post Processing program.
 The [[Post Processing Utility|https://github.com/ferguman/fopd_mender_post_process]] will perform the above operations automatically.
 
 # Create the Artifact
