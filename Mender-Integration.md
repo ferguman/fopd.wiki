@@ -28,10 +28,18 @@ Note: These instruction assume that you are maintaining a Raspbian image that se
 
 - Create the desired Raspbian release and configure as per this wiki [TODO: add links]
 
+# Install Support Software
+- ```sudo apt-get install fswebcam``` - Install fswebcam. fopd uses fswebcam to control the camera. If your system does not have a camera then you don't need to run this command.
+
+```sudo apt-get install -y i2c-tools``` - this is optional. Having the i2ctools installed is handy for debugging i2c related problems.  Look [here](https://learn.sparkfun.com/tutorials/raspberry-pi-spi-and-i2c-tutorial) for helpful command line i2c related utilities such as ```i2cdetect -y 1``
+
+# Install Couchdb
 - [[Install|https://github.com/ferguman/fopd/wiki/Installing-Couchdb-on-a-fopd-(i.e-local-installation)]] the desired version of Couchdb.
    - The location of the couchdb may be set in the local.ini file.
    - The admin username/password can be set in the local.ini file. I setup the username/password: admin/fopd.
    - Put the couchdb server in single node mode, create a database named fopd, create a user named fopd with password fopd. Add the view that allows the fopd code to query the db for sensor readings.
+
+# Install PlatformIO
 - [[Install PlatformIO|https://github.com/ferguman/openag-firmware/wiki/Firmware-Installation]] - This page contains the information to install PlatformIO and to clone the openag-firmware code.  This adds support to fopd for flashing and testing the Openag Arduino Microcontroller code.
 
 # Install fopd
