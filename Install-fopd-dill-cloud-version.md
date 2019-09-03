@@ -63,8 +63,10 @@ network={
 There are 2 modes: Auto and Manual
 Note that the Wi-Fi switch turns on the Wi-Fi and switches the mode to manual.  This allows one to gain access to the Raspberry Pi via the fopd Wi-Fi when network access is lost.
 
-### Auto Mode
+# Create fopd directory tree
+[TODO - automate this part]]
+- ```vim data_location.py``` - Edit this file to specify the directories where fopd stores it's various data files.
+- Use the ```mkdir``` command to create the directories specified in data_location.py
 
-### Manual Mode
 
 # Join fopd cloud
