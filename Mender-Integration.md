@@ -26,7 +26,13 @@ Note: These instruction assume that you are maintaining a Raspbian image that se
 - Reference the [[Raspberry Pi Model 3 Mender Convert Walkthrough | https://hub.mender.io/t/raspberry-pi-3-model-b-b-raspbian/140]] or the 
 [[Raspberry Pi Zero W Mender Convert Walkthrough | https://hub.mender.io/t/raspberry-pi-0-wifi-raspbian/215]] to see if your target version of Raspbian and board (i.e Pi 3B or Pi Zero W) is compatible with the mender-convert utility. These websites currently (as of 8/19/2019) contain tables that show the tested versions of Raspbian.
 
-- Create the desired Raspbian release and configure as per this wiki [TODO: add links]
+# Install Raspbian
+- [[Install Raspbian]]<br>
+- [[Harden your Raspberry]]<br>
+- Use the raspi-config command line configuration editor tool to set the following items on your Raspberry Pi:
+   - Enable I2C
+   - Enable 1-Wire
+   - Set the time zone to your local time zone - This is optional.  The default time zone is UTC but if you want things to display times in your time zone then do this.
 
 # Install Support Software
 
