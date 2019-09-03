@@ -27,8 +27,8 @@ Note: These instruction assume that you are maintaining a Raspbian image that se
 [[Raspberry Pi Zero W Mender Convert Walkthrough | https://hub.mender.io/t/raspberry-pi-0-wifi-raspbian/215]] to see if your target version of Raspbian and board (i.e Pi 3B or Pi Zero W) is compatible with the mender-convert utility. These websites currently (as of 8/19/2019) contain tables that show the tested versions of Raspbian.
 
 # Install Raspbian
-- [[Install Raspbian]]<br>
-- [[Harden your Raspberry]]<br>
+- [[Install Raspbian]] - You might not want to put information such as WiFi password on the system because if you distribute Mender images to the world that are built from this system then that info will go out with the distribution.
+- [[Harden your Raspberry]] - As per the above comment don't put personalized information (such as changing the pi user password) on this system build.
 - Use the raspi-config command line configuration editor tool to set the following items on your Raspberry Pi:
    - Enable I2C
    - Enable 1-Wire
