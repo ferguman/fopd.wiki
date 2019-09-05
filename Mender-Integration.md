@@ -70,13 +70,15 @@ TODO: The service file installation can be automated.
 - Install fopd Systemd Service
    - ```sudo vim /lib/systemd/system/fopd.service``` - Paste in the [[fopd service file|https://github.com/ferguman/fopd/blob/master/docs/sample_fopd_service_file.txt]]
 
-[TBD - provide instructions for installing the fopd systemd service - will also need to modify the fopd code so that it doesn't freak out when it comes alive with a newly installed system with no network or configuration files or any else setup.]
+TODO: will  need to modify the fopd code so that it doesn't freak out when it comes alive with a newly installed system with no network or configuration files or any else setup.
 
 # Deploy Golden Copy
 
 ## Configure Golden for Deployment
 
    - Set the time zone.
+
+   TODO - Move this stuff to the post processing stage.  You will have to figure out how to enable/disable systemd services via the file system - if that is even doable.
    - Delete all but the first two lines of /etc/wpa_supplicant/wpa_supplicant.conf
    - Follow the procedure to put the system in [[hotspot|https://github.com/ferguman/fopd/wiki/Wireless-Access-Point]] mode. 
    - Edit data_location.py in the /fopd directory to set the correct values
