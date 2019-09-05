@@ -66,8 +66,9 @@ Note: When you create the Mender image you will edit the Linux partitions to cha
    - ```pip install -r requirements.txt```
 ls
 
+TODO: The service file installation can be automated.
 - Install fopd Systemd Service
-   - ```sudo vim /lib/systemd/system/fopd.service - Create the service file and past in the 
+   - ```sudo vim /lib/systemd/system/fopd.service``` - Paste in the [[fopd service file|https://github.com/ferguman/fopd/blob/master/docs/sample_fopd_service_file.txt]]
 
 [TBD - provide instructions for installing the fopd systemd service - will also need to modify the fopd code so that it doesn't freak out when it comes alive with a newly installed system with no network or configuration files or any else setup.]
 
