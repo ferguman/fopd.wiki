@@ -64,11 +64,10 @@ Note: When you create the Mender image you will edit the Linux partitions to cha
    - ```cd ~/fopd```
    - ```source ./fopd/bin/activate```
    - ```pip install -r requirements.txt```
-   - Clone fopd
-   - Setup the python environment
-   - Install all the python dependencies
+ls
 
 - Install fopd Systemd Service
+   - ```sudo vim /lib/systemd/system/fopd.service - Create the service file and past in the 
 
 [TBD - provide instructions for installing the fopd systemd service - will also need to modify the fopd code so that it doesn't freak out when it comes alive with a newly installed system with no network or configuration files or any else setup.]
 
