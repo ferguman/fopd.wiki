@@ -44,6 +44,7 @@ Note: These instruction assume that you are maintaining a Raspbian image that se
 Note: When you create the Mender image you will edit the Linux partitions to change the content of local.ini to relocate the fopd database to /data and to move the local.ini file to the /data partition.
 
 - [[Install|https://github.com/ferguman/fopd/wiki/Installing-Couchdb-on-a-fopd-(i.e-local-installation)]] the desired version of Couchdb.
+TODO: The post processing will move the couchdb data to the /data partition.  Leave the couchdb in place at /home/couchdb at this step. Check to make sure the pp.py file picks it up at the correct location.  Currenlty (9/6/2019) the pp.py program is picking up the. Couchdb data at /home/pi. This needs to be changed in the future.
    - The location of couchdb may be set in the local.ini file.
    - The admin username/password can be set in the local.ini file. I setup the username/password: admin/fopd.
    - Put the couchdb server in single node mode, create a database named fopd, create a user named fopd with password fopd. Add the view that allows the fopd code to query the db for sensor readings.
