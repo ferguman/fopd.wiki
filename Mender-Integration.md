@@ -33,6 +33,7 @@ Note: These instruction assume that you are maintaining a Raspbian image that se
    - Enable I2C
    - Enable 1-Wire
    - Set the time zone to your local time zone - This is optional.  The default time zone is UTC but if you want things to display times in your time zone then do this.
+   - Optional: Enable VNC
 
 # Install Support Software
 
