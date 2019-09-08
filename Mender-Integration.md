@@ -45,15 +45,16 @@ Note: When you create the Mender image you will edit the Linux partitions to cha
 
 ## Install Couchdb
 - [[Install|https://github.com/ferguman/fopd/wiki/Installing-Couchdb-on-a-fopd-(i.e-local-installation)]] the desired version of Couchdb.
-   - Follow the standard install advice at the above link to put create a user named couchdb and to put the couchdb built couchdb environment in /home/couchdb.
+   - Follow the standard install advice at the above link to create a user named couchdb and to put the couchdb built couchdb environment in /home/couchdb.
    - The location of couchdb may be set in the local.ini file. Leave the location of the database directory at /home/couchdb/data.
    - The admin username/password can be set in the local.ini file. I setup the username/password: admin/fopd.
 
 ## Configure Couchdb for fopd
+
    - Put the couchdb server in single node mode 
    - create a database named fopd, create a user named fopd with password fopd.
-   - Add the view that allows the fopd code to query the db for sensor readings.
-
+   - Add this [[view |https://github.com/ferguman/fopd/blob/carrot/docs/couchdb.view.txt]] to your couchdb.  Set the Design Document value to _design/doc and set the Index name of the view to be ```attribute_value```. This view is accessed by the fopd code to query the local couchdb server for sensor readings.
+   
 # Install PlatformIO
 - [[Install PlatformIO|https://github.com/ferguman/openag-firmware/wiki/Firmware-Installation]] - This page contains the information to install PlatformIO and to clone the openag-firmware code.  This adds support to fopd for flashing and testing the Openag Arduino Microcontroller code.
 
