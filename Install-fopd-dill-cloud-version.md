@@ -6,7 +6,7 @@
 
 # Access the fopd hotspot
 
-- Look for a Wi-Fi network named ```fopd``` and connect to it using the password that came with your download.  How you do this depends on your system (e.g. Mac OS X, Windows, IOS, Android, etc).
+- Look for a Wi-Fi network named ```fopd``` and connect to it using the password that came with your download or x(df43ka if you don't have a custom password for your download.  How you do this depends on your system (e.g. Mac OS X, Windows, IOS, Android, etc).
 
 - ```ssh pi@fopd.local``` - The default password for pi is ```raspberry```
 
