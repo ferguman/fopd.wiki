@@ -93,11 +93,13 @@ TODO: will  need to modify the fopd code so that it doesn't freak out when it co
 
 ## Capture the image of your golden fopd system
 
-### 3 Hop Image Capture
+Insert your SD card in your computer and capture the image on the SD card as a file via a method such as the Direct Mender Server Image Capture or the 1 Hop Image Capture which are detailed below:
+
+### Direct Mender Server Image Capture
 - ```sudo ls``` - This command will prompt you for your password in order to gate keep root access.  The point is that the next command doesn't work if the password prompt is invoked.
 - sudo dd bs=1m if=[name of the disk device e.g. /dev/rdisk2] | ssh [username@server_name e.g. alice@alice_server.local] dd of=[name of captured image file e.g. /home/alice/mender-convert/input/golden_fopd_20190908_buster_desktop_20190710.sdimg]
 
-### 2 Hop Image Capture
+### 1 Hop Image Capture
 - Insert the SD card that contains your golden (non-Mender) working system into your development computer's SD card reader slot.  
 - ```sudo dd if=/dev/[name of disk] of=fopd.img bs=1m``` - copy the image on the SD card to your computer's hard drive where you use the assigned disk name in place of [name of disk].  On my computer the assigned name for the SD card is typically disk2 so the command that I run is ```sudo dd if=/dev/disk2 of=fopd.img bs=1m```
 - ```scp fopd.img [user_name]@[build_server_url]~/mender-convert/input/fopd.img``` - I use a different machine to run mender-convert so I have to copy the image file to that machine.
