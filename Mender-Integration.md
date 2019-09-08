@@ -130,22 +130,10 @@ The following command will create the mender ready image and artifact files.
 ### Device Specific Linux Files
 Certain files that are part of the Linux O/S (such as hostname) must be customizable at the device level and the customizations must survive intact across device updates. Such data is referred to as ```non-fungible``` in this document.
 
-
    - The Download_Leave_01 state script needs to be installed (*.ext4 or *.stdimg) - When the Mender client sees that this file is installed then it will run it as part of it's update process.  The name tells Mender to run the script after the Download of the new image file has completed.  This script copies the files necessary to maintain non-fungible data from the retiring Linux file system to the new Linux file system.
 
-   - Create an empty authorized_keys file for the pi user - The Download_Leave_01 state script assumes this file exits.
+   - Move the Couchdb data to the /data partition - Instead of copying the couchdb from the retiring Linux filesystem to the new Linux filesystem everytime a Mender update is performed, fopd adopts the strategy of locating the Couchdb on the /data partition of the Mender image. 
 
-   - Move the Couchdb data to the /data partition
-
-      - ```mkdir /data/fopd/couchdb``` - create a directory to hold the couchdb database and localized *.ini file.
-      - ```cp -r /home/couchdb/data /data/fopd/couchdb/data```
-      - ```sudo mkdir /data/fopd/couchdb/etc```
-      - ```sudo mv /home/couchdb/etc/local.ini /data/fopd/couchdb/etc/local.ini```
-      - ```sudo ln -s /data/fopd/couchdb/etc/local.ini /home/couchdb/etc/local.ini```
-      - ```vim /data/fopd/couchdb/etc/local.ini``` - edit this file and set the value of database_dir to ```/data/fopd/couchdb/data```
-      - ```sudo chown -R /data/couchdb couchdb:couchdb```
-
-TODO: add the couchdb related file processing to the Post Processing program.
 The [[Post Processing Utility|https://github.com/ferguman/fopd_mender_post_process]] will perform the above operations automatically.
 
 # Create the Artifact
