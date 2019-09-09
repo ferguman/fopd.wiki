@@ -63,6 +63,13 @@ Note that the Wi-Fi switch turns on the Wi-Fi and switches the mode to manual.  
 
 In this section you will change the admin and user passwords for your couchdb.
 
+- Set up a loop back in order to connect to the fopd Couchdb server
+   - From your laptop: ```ssh -L 5984:127.0.0.1:5984 pi@[IP or hostname of your fopd]```
+   - Open a browser on your laptop and goto ```http://127.0.0.1:5984/_utils```
+   - Login Fauxton as admin using the default password of fopd
+   - You should now see the Couchdb Fauxton web interface in your browser
+      - Navigate to the User Management webpage and change the password of the Admin user.  Keep a record of the new password. You will need it when you configure you fopd for couchdb access.
+
    - change the passwords in couchdb
    - change the passwords in the fopd config file.
 
