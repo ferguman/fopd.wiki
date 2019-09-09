@@ -90,6 +90,7 @@ TODO: will  need to modify the fopd code so that it doesn't freak out when it co
    - Delete all but the first two lines of /etc/wpa_supplicant/wpa_supplicant.conf
    - Follow the procedure to put the system in [[hotspot|https://github.com/ferguman/fopd/wiki/Wireless-Access-Point]] mode. 
    - Edit data_location.py in the /fopd directory to set the correct values
+   - ```history c``` - clear the bash history for the pi user.
 
 ## Capture the image of your golden fopd system
 
