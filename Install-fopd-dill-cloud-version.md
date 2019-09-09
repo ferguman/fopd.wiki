@@ -65,7 +65,7 @@ In this section you will change the admin and fopd user passwords for your couch
 
 ## Admin User
 
-- ```vim /home/couchdb/etc/local.ini``` - Search for the line that starts the admin section: ```[admins]```. The line beneath this section marker will look like ```admin = foobar```.  Change foobar which is the password for the couchdb admin user to something else. Keep a record of the new password. You will need it when you configure you fopd for couchdb access. 
+- ```vim /home/couchdb/etc/local.ini``` - Search for the line that starts the admin section: ```[admins]```. The line beneath this section marker will look like ```admin = foobar```.  Change foobar which is the password for the couchdb admin user to something else. Keep a record of the new password. You will need it when you want to administer your couchdb.
 
 ## fopd User
 
