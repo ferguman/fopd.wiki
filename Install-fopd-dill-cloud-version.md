@@ -61,17 +61,36 @@ Note that the Wi-Fi switch turns on the Wi-Fi and switches the mode to manual.  
 
 # Couchdb
 
-In this section you will change the admin and user passwords for your couchdb.
+In this section you will change the admin and fopd user passwords for your couchdb.
+
+## Admin User
+
+- ```vim /home/couchdb/etc/local.ini``` - Search for the line that starts the admin section: ```[admins]```. The line beneath this section marker will look like ```admin = foobar```.  Change foobar which is the password for the couchdb admin user to something else. Keep a record of the new password. You will need it when you configure you fopd for couchdb access. 
+
+## fopd User
 
 - Set up a loop back in order to connect to the fopd Couchdb server
    - From your laptop: ```ssh -L 5984:127.0.0.1:5984 pi@[IP or hostname of your fopd]```
    - Open a browser on your laptop and goto ```http://127.0.0.1:5984/_utils```
-   - Login Fauxton as admin using the default password of fopd
+   - Login Fauxton as the admin user
    - You should now see the Couchdb Fauxton web interface in your browser
-      - Navigate to the User Management webpage and change the password of the Admin user.  Keep a record of the new password. You will need it when you configure you fopd for couchdb access.
-
-   - change the passwords in couchdb
-   - change the passwords in the fopd config file.
+   - Open the ```_users``` database.
+   - Open the document named ```org.couchdb.user:fopd```. You will see a document that looks like the one below:
+```
+{
+  "_id": "org.couchdb.user:fopd",
+  "_rev": "1-e728ddee089a34c14117369b02f1f2d6",
+  "name": "fopd",
+  "roles": [],
+  "type": "user",
+  "password_scheme": "pbkdf2",
+  "iterations": 10,
+  "derived_key": "4f5e946c4f1b769fc71e684f57477fdef12022a7",
+  "salt": "0952695febdad02eea1d123ceb80d4b1"
+}
+```
+   - Delete the lines that contain password_scheme, iterations, derived_key, and salt.
+   - Add the following line to the document: "password":"your new password for the fopd user". Remember the value of your new password. You will need it when you configure the fopd software for your grow device. 
 
 # Configure fopd
 
