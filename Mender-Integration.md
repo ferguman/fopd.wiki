@@ -168,6 +168,8 @@ TBD
 
 For new system installs you will want to use an *.sdimg file.
 
+Note that using uboot has the side effect that the MAC address Raspbian uses is locked after first boot. So if you boot on one Raspberry Pi board and then move the SD card to a different board the MAC address from the first card will continue to be used by Raspbian on the 2nd card. This causes the two boards to have the same IP address when powered onto the network at the same time. It also causes Mender to reject the authorization requests of the 2nd card if the 1st card has been previously authorized. See [[here|https://hub.mender.io/t/mac-address-seems-to-be-getting-hardcoded-onto-the-sd-card/514/11]]
+
    - [[Burn the image onto an SD card|TBD]]
    - [[Configure the new fopd|Install fopd dill cloud version]]
    - [[Authorize the new device on the Mender cloud server|TBD]]
