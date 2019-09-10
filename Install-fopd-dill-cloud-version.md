@@ -94,9 +94,24 @@ In this section you will change the admin and fopd user passwords for your couch
 
 # Configure fopd
 
-[TODO - automate this part - perhaps move this to the mender post processing]]
+- ```cd ~/fopd```
+- ```source fopd/bin/activate``` - Open up the local Python environment to the current shell
+- ```python fopd.py -u create_private_key``` - create your local private key
+- Create the initial configuration file at ```/data/fopd/config/config.py```
+   - Here is the text to put in that file.  Replace variables with your local values.
+```
+# fopd configuration
 
-- ```vim data_location.py``` - Edit this file to specify the directories where fopd stores it's various data files. (note this should perhaps be moved to Mender post processing)
-- Create the directories specified in the data_location.py file.
+# UUIDs:
+#   To generate random UUIDs run 'python fopd.py -u create_random_uuid' from the fopd Python environment. 
 
-# Join fopd cloud
+version = 'albatross'
+
+from logging import DEBUG, INFO, WARNING, ERROR, CRITICAL
+
+device_name = 'fopd'
+device_id = [UUID] 
+
+system = {'name': device_name, 'device_id': device_id, 'resources':[]}
+```
+
