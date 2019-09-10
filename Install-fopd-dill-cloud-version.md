@@ -70,7 +70,7 @@ In this section you will change the admin and fopd user passwords for your couch
 ## fopd User
 
 - Set up a loop back in order to connect to the fopd Couchdb server
-   - From your laptop: ```ssh -L 5984:127.0.0.1:5984 pi@[IP or hostname of your fopd]```
+   - ```ssh -L 5984:127.0.0.1:5984 pi@[IP or hostname of your fopd]``` - This command sets up a local ssh port forward from the local port 5984 to the jump server p@[]. The jump server connects to 127.0.0.1:5984 which is its couchdb Fauxton website.
    - Open a browser on your laptop and goto ```http://127.0.0.1:5984/_utils```
    - Login Fauxton as the admin user
    - You should now see the Couchdb Fauxton web interface in your browser
