@@ -118,3 +118,37 @@ device_id = [UUID]
 system = {'name': device_name, 'device_id': device_id, 'resources':[]}
 ```
 
+## MQTT Configuration
+
+Enable MQTT to connect your fopd to the cloud. Note you must have a compatible MQTT broker account. Skip this step is you are not going to enable MQTT on your fopd.
+
+- Add the following lines to your config.py file:
+
+```
+# ########### Cloud Settings
+organization_guid='dac952cd-8968-4c26-a508-813861015995'
+
+# ########### MQTT Settings #############
+mqtt_url = '[The url of your mqtt broker]'
+mqtt_port = [The port number of your MQTT broker (typically 8883)]
+mqtt_username = '[your broker account username]'
+mqtt_password_b64_cipher = [The binary 64 encoded encrypted password for your broker account]
+
+mqtt_res = {'imp':'python.mqtt_client', 'enabled': True, 'daemon':False,
+            'args':{'name':'mqtt','enable':True, 'organization_id': organization_guid, 'log_level':INFO,
+                    'client_create_retry_interval': 30,
+                    'mqtt_password_b64_cipher':mqtt_password_b64_cipher,
+                    'mqtt_client_id':device_id, 'mqtt_username':mqtt_username, 'mqtt_url':mqtt_url,
+                    'mqtt_port':mqtt_port}}
+```
+- Change the ```system = ...``` line of your fopd to include the ```mqtt_res``` dictionary (see above) in the resource list.
+
+``` 
+system = {'name': device_name, 'device_id': device_id, 
+          'resources':[mqtt_res]}
+```
+
+
+
+
+
