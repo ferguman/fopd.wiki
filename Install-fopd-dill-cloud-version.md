@@ -99,7 +99,7 @@ In this section you will change the admin and fopd user passwords for your couch
 
 - ```cd ~/fopd```
 - ```source fopd/bin/activate``` - Open up the local Python environment to the current shell
-- ```python fopd.py -u create_private_key``` - create your local private key
+- ```python fopd.py -u create_private_key``` - This command will create a random private key that is unique to your fopd device and store it in a binary file named private_key located at the location specified by the value of the configuration_directory_location variable. This variable is stored in the file named data_location.py which is located in the fopd directory.
 - Create the initial configuration file at ```/data/fopd/config/config.py```
    - Here is the text to put in that file.  Replace variables with your local values.
 ```
@@ -147,6 +147,9 @@ mqtt_res = {'imp':'python.mqtt_client', 'enabled': True, 'daemon':False,
 system = {'name': device_name, 'device_id': device_id, 
           'resources':[mqtt_res]}
 ```
+
+## Local Web Server
+Your fopd can server a local web page that allows you to configure and operate your device.
 
 
 
