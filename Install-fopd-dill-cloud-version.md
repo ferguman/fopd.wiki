@@ -94,6 +94,9 @@ In this section you will change the admin and fopd user passwords for your couch
 
 # Configure fopd
 
+## Initial Configuration
+[TODO: Move the inital configuration creation to the Mender post processing stage]
+
 - ```cd ~/fopd```
 - ```source fopd/bin/activate``` - Open up the local Python environment to the current shell
 - ```python fopd.py -u create_private_key``` - create your local private key
