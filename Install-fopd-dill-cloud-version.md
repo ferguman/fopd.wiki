@@ -148,8 +148,22 @@ system = {'name': device_name, 'device_id': device_id,
           'resources':[mqtt_res]}
 ```
 
+## Local Couchdb
+[TODO - document this configuration item]
+
 ## Local Web Server
 Your fopd can server a local web page that allows you to configure and operate your device.
+
+- Add the following to your config.py file:
+```
+local_web_site =  {'imp':'web.flask_app', 'enabled': True, 'daemon':True, 
+                   'args':{'name':'flask','port':5000, 'host':'127.0.0.1', 'chart_list_source':None}}
+```
+- Add the local_web_site resource to your resource list in the config.py file.
+```
+system = {'name': device_name, 'device_id': device_id, 
+          'resources':[mqtt_res, local_web_site]}
+```
 
 
 
