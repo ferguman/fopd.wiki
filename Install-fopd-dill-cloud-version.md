@@ -149,7 +149,16 @@ system = {'name': device_name, 'device_id': device_id,
 ```
 
 ## Local Couchdb
-[TODO - document this configuration item]
+[TODO - The fopd initialization code should set these variables]
+
+Your fopd comes with a local Couchdb installed. Put the Couchdb access information and credentials into your configuration file by adding the following 3 variables to your config.py file.
+
+```
+# ########## Couchdb Settings ###########
+local_couchdb_url = [url and db name - typically: 'http://localhost:5984/fopd']
+couchdb_username_b64_cipher = [binary 64 encoded encrypted username] 
+couchdb_password_b64_cipher = [binary 64 encoded encrypted password]
+```
 
 ## Local Web Server
 Your fopd can server a local web page that allows you to configure and operate your device.
