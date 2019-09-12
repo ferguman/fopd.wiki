@@ -14,6 +14,8 @@
 
 [TBD: Need to add pi locking to the fopd mender post processing so that the pi account doesn't get unlocked by mender updates.]
 
+[TBD: Need a resource that explains what ssh key based access is and has links or instructions on how to setup (for mac or pc) and use it.]
+
 In this step we will setup the fopd to allow you to authenticate via ssh and then we will lock the pi account.  Be careful when you do these steps. If you don't have the ssh file setup correctly then you will be locked out after you lock the pi account.  Test ssh access before you close the shell used to perform the following steps.
    - ```sudo vim /home/pi/.ssh/authorized_keys``` - Add your public key to this file.
    - ```sudo passwd -l pi```
