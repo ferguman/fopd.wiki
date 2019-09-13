@@ -139,6 +139,11 @@ hc = {'imp':'python.raspberry_pi.rp_hw_controller',  enabled='True', daemon='Fal
                                    {'type':'digital_pin', 'name':'vent_fan', 'pin_num':35, 'active_high':True,
                                      'default':'off'}]}}
 ```
+### Camera(s)
+You can add one or more cameras to your fopd.
+
+TODO: Finish documenting and testing this section.
+
 
 ## MQTT Configuration
 
