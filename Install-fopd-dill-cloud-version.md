@@ -120,6 +120,26 @@ device_id = [UUID]
 system = {'name': device_name, 'device_id': device_id, 'resources':[]}
 ```
 
+## Hardware Configuration
+
+### MVP Compatible Food Computer
+The hardware controller for the MVP [TODO: need link to MVP] is copied below. Add it to your configuration file. Other controllers are fc1 [TODO: add link] and fc2 [TODO; add linke] or write your own for your custom hardware [add link].
+
+```
+hc = {'imp':'python.raspberry_pi.rp_hw_controller',  enabled='True', daemon='False',
+               'args':{'name':'hc', 'log_level':INFO, 'device_id':device_id,
+                       'i2c_bus':[{'sensor_module':'devices.si7021', 'sensor_name':'si7021', 'device_id':device_id,
+                                   'device_name':device_name, 'attributes':[
+                                   {'attribute':'humidity', 'value_name':'humidity', 'units':'Percentage',
+                                    'subject':'air', 'subject_location_id':'c0b1d0dc-66a4-46da-8aec-cc308a3359a1'},
+                                   {'attribute':'temperature','value_name':'air_temp', 'units':'Celsius', 
+                                    'subject':'air', 'subject_location_id':'c0b1d0dc-66a4-46da-8aec-cc308a3359a1'}]}],
+                       'controls':[{'type':'digital_pin','name':'grow_light', 'pin_num':29, 'active_high':True,
+                                    'default':'off', 'camera_pose':'on'},
+                                   {'type':'digital_pin', 'name':'vent_fan', 'pin_num':35, 'active_high':True,
+                                     'default':'off'}]}}
+```
+
 ## MQTT Configuration
 
 Enable MQTT to connect your fopd to the cloud. Note you must have a compatible MQTT broker account. Skip this step is you are not going to enable MQTT on your fopd.
@@ -176,24 +196,7 @@ system = {'name': device_name, 'device_id': device_id,
           'resources':[mqtt_res, local_web_site]}
 ```
 
-- Add your hardware controller(s)
 
-The hardware controller for the MVP [TODO: need link to MVP] is copied below. Add it to your configuration file. Other controllers are fc1 [TODO: add link] and fc2 [TODO; add linke] or write your own for your custom hardware [add link].
-
-```
-hc = {'imp':'python.raspberry_pi.rp_hw_controller',  enabled='True', daemon='False',
-               'args':{'name':'hc', 'log_level':INFO, 'device_id':device_id,
-                       'i2c_bus':[{'sensor_module':'devices.si7021', 'sensor_name':'si7021', 'device_id':device_id,
-                                   'device_name':device_name, 'attributes':[
-                                   {'attribute':'humidity', 'value_name':'humidity', 'units':'Percentage',
-                                    'subject':'air', 'subject_location_id':'c0b1d0dc-66a4-46da-8aec-cc308a3359a1'},
-                                   {'attribute':'temperature','value_name':'air_temp', 'units':'Celsius', 
-                                    'subject':'air', 'subject_location_id':'c0b1d0dc-66a4-46da-8aec-cc308a3359a1'}]}],
-                       'controls':[{'type':'digital_pin','name':'grow_light', 'pin_num':29, 'active_high':True,
-                                    'default':'off', 'camera_pose':'on'},
-                                   {'type':'digital_pin', 'name':'vent_fan', 'pin_num':35, 'active_high':True,
-                                     'default':'off'}]}}
-```
 
 
 
