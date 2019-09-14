@@ -158,6 +158,8 @@ system = {'name': device_name, 'device_id': device_id,
 
 You can add one or more cameras to your fopd using the code below as a template. cameras can have 0, 1 or more subscribers which are specified as a Python tuple in the args dictionary keyed as 'subscribers'.
 
+- Add the following code to your config.py file and customize it for you fopd:
+
 ```
 # ######### Camera Controller #########
 
@@ -174,6 +176,12 @@ cc = {'imp':'python.camera_controller', 'enabled': True, 'daemon':False,
                               'args':{'name': 'image_uploader','frequency':r'\d\d\d0',
                                       'url':fopcw_upload_url, 'take_picture_on_start':True,
                                       'device_id':camera_device_id}})}}
+```
+
+- Add the camera resource to the resource list in config.py:
+
+```
+system = {'name': device_name, 'device_id': device_id, 'resources':[..., cc]}
 ```
 
 ### Camera Subscribers
