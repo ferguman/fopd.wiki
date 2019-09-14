@@ -248,6 +248,8 @@ couchdb_username_b64_cipher = [binary 64 encoded encrypted username]
 couchdb_password_b64_cipher = [binary 64 encoded encrypted password]
 ```
 
+- make sure couchdb is the owner and group values for the /data/fopd/couchdb directory.
+
 
 
 
