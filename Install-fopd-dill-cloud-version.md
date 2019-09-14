@@ -139,9 +139,36 @@ hc = {'imp':'python.raspberry_pi.rp_hw_controller',  enabled='True', daemon='Fal
                                    {'type':'digital_pin', 'name':'vent_fan', 'pin_num':35, 'active_high':True,
                                      'default':'off'}]}}
 ```
-### Camera(s)
-You can add one or more cameras to your fopd.
 
+## Camera(s)
+You can add one or more cameras to your fopd using the code below as a template. cameras can have 0, 1 or more subscribers which are specified as a Python tuple in the args dictionary keyed as 'subscribers'.
+
+### Camera Subscribers
+
+#### LocalWebServer
+The LocalWebServer transfers the incoming pictures from the camera to the local web site directory so that images can be viewed via the local web site.
+
+#### FopCloudStorage
+In order to enable the FopCloudStorage subscriber you will need to do the following:
+   - Configure a server to process incoming image upload posts.  These posts contain a unique camera_device_id and are authenticated via JWT (which means you will need to configure the upload server with a hmac_secret_key and fop_jose_id that matches the values used on this fopd. In addtion you will need to register this fopd and camera with that upload server.
+
+```
+# ######### Camera Controller #########
+
+fopcw_upload_url = [url of upload page e.g. 'https://www.kitten.com/upload']
+camera_device_id = [UUID of this fopd's camera]
+
+cc = {'imp':'python.camera_controller', 'enabled': True, 'daemon':False,
+      'args':{'name':'camera','enable':True, 'log_level':INFO, 'pose_on_cmd':"hc.cmd('cp', 'on')",
+              'pose_off_cmd':"hc.cmd('cp', 'off')",
+              'subscribers':({'sub':'LocalWebServer', 
+                              'args':{'name':'local_website','frequency':r'08\d\d',
+                                      'take_picture_on_start':True, 'destination_dir':local_web_chart_location}},
+                             {'sub':'FopCloudStorage', 
+                              'args':{'name': 'image_uploader','frequency':r'\d\d\d0',
+                                      'url':fopcw_upload_url, 'take_picture_on_start':True,
+                                      'device_id':camera_device_id}})}}
+```
 TODO: Finish documenting and testing this section.
 
 
