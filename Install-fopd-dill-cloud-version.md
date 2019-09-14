@@ -140,6 +140,20 @@ hc = {'imp':'python.raspberry_pi.rp_hw_controller',  enabled='True', daemon='Fal
                                      'default':'off'}]}}
 ```
 
+## Local Web Server
+Your fopd can server a local web page that allows you to configure and operate your device.
+
+- Add the following to your config.py file:
+```
+local_web_site =  {'imp':'web.flask_app', 'enabled': True, 'daemon':True, 
+                   'args':{'name':'flask','port':5000, 'host':'127.0.0.1', 'chart_list_source':None}}
+```
+- Add the local_web_site resource to your resource list in the config.py file.
+```
+system = {'name': device_name, 'device_id': device_id, 
+          'resources':[mqtt_res, local_web_site]}
+```
+
 ## Camera(s)
 
 You can add one or more cameras to your fopd using the code below as a template. cameras can have 0, 1 or more subscribers which are specified as a Python tuple in the args dictionary keyed as 'subscribers'.
@@ -213,19 +227,7 @@ couchdb_username_b64_cipher = [binary 64 encoded encrypted username]
 couchdb_password_b64_cipher = [binary 64 encoded encrypted password]
 ```
 
-## Local Web Server
-Your fopd can server a local web page that allows you to configure and operate your device.
 
-- Add the following to your config.py file:
-```
-local_web_site =  {'imp':'web.flask_app', 'enabled': True, 'daemon':True, 
-                   'args':{'name':'flask','port':5000, 'host':'127.0.0.1', 'chart_list_source':None}}
-```
-- Add the local_web_site resource to your resource list in the config.py file.
-```
-system = {'name': device_name, 'device_id': device_id, 
-          'resources':[mqtt_res, local_web_site]}
-```
 
 
 
