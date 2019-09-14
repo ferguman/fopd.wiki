@@ -154,6 +154,19 @@ system = {'name': device_name, 'device_id': device_id,
           'resources':[mqtt_res, local_web_site]}
 ```
 
+## JWT
+Required for cloud operations such as camera image upload, otherwise optional.
+
+- Add the following 2 variables to you config.py file:
+
+```
+# ############## JWT Settings ##############
+# 64 byte device secret key shared with server
+hmac_secret_key_b64_cipher = [encrypted hmac secret key] 
+# Server's jose ID (sent in the aud field)
+fop_jose_id=[UUID]
+```
+
 ## Camera(s)
 
 You can add one or more cameras to your fopd using the code below as a template. cameras can have 0, 1 or more subscribers which are specified as a Python tuple in the args dictionary keyed as 'subscribers'.
