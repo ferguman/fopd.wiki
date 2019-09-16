@@ -67,7 +67,9 @@ In this section you will change the admin and fopd user passwords for your couch
 
 ## Admin User
 
+- ```sudo chown -R couchdb:couchdb /data/fopd/couchdb```
 - ```vim /home/couchdb/etc/local.ini``` - Search for the line that starts the admin section: ```[admins]```. The line beneath this section marker will look like ```admin = foobar```.  Change foobar which is the password for the couchdb admin user to something else. Keep a record of the new password. You will need it when you want to administer your couchdb.
+- ```sudo systemctl restart couchdb```
 
 ## fopd User
 
@@ -97,7 +99,7 @@ In this section you will change the admin and fopd user passwords for your couch
 # Configure fopd
 
 ## Initial Configuration
-[TODO: Move the inital configuration creation to the Mender post processing stage]
+[TODO: Move the initial configuration creation to the Mender post processing stage]
 
 - ```cd ~/fopd```
 - ```source fopd/bin/activate``` - Open up the local Python environment to the current shell
@@ -126,7 +128,7 @@ system = {'name': device_name, 'device_id': device_id, 'resources':[]}
 The hardware controller for the MVP [TODO: need link to MVP] is copied below. Add it to your configuration file. Other controllers are fc1 [TODO: add link] and fc2 [TODO; add linke] or write your own for your custom hardware [add link].
 
 ```
-hc = {'imp':'python.raspberry_pi.rp_hw_controller',  enabled='True', daemon='False',
+hc = {'imp':'python.raspberry_pi.rp_hw_controller',  'enabled':'True', 'daemon':'False',
                'args':{'name':'hc', 'log_level':INFO, 'device_id':device_id,
                        'i2c_bus':[{'sensor_module':'devices.si7021', 'sensor_name':'si7021', 'device_id':device_id,
                                    'device_name':device_name, 'attributes':[
