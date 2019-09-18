@@ -7,7 +7,7 @@ The current release is Dill.
 
 # Architecture
 
-- [[Configuration File Grammer| https://github.com/ferguman/fopd/wiki/Configuration-File-(Albatros)]]
+- [[Configuration File| https://github.com/ferguman/fopd/wiki/Configuration-File-(Albatros)]]
 
 
 
