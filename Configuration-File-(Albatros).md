@@ -1,5 +1,11 @@
 # Introduction
-This page contains information on how to write version 1 configuration files for fopd devices. Configuration files are written in Python.  
+This page contains information on how to write configuration files (version Albatros) for fopd devices. 
+
+Configuration files contain Python code.  
+
+# Grammer
+
+
 
 # Resources
 The following resources are support:
