@@ -5,7 +5,17 @@ Configuration files contain Python code.
 
 # Grammer
 
+version
+boilerplate
+(NEWLINE | fopd_config_item)
+(NEWLINE)*
+(resource_list)
 
+stmt: fopd_config_item | resource_list | version | boilerplate
+
+version: version = 'albatross'
+
+fopd_config_item: 
 
 # Resources
 The following resources are support:
