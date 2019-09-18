@@ -10,17 +10,29 @@ configuration file:
 version = 'albatross'
 from logging import DEBUG, INFO, WARNING, ERROR, CRITICAL
 fopd_config
+resource_declarations
 system = {'name': device_name, 'device_id': device_id, 'resources':[resource_list]}
 ```
-
 fopd_config: 
 ```
-(device)1
-(couchdb)1
-(organization)0:1
-(jwt)0:1
-(mqtt)0:1
+device
+(organization){0:1}
+couchdb
+(jwt){0:1}
+(mqtt){0:1}
 ```
+
+resource_declarations
+```
+local_web
+(resource)*
+```
+
+resource: 
+
+```
+
+
 
 resource_list: '' | resource_name (, resource_name)*
 
