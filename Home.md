@@ -5,6 +5,12 @@ The current release is Dill.
 - [[Mender version installation|https://github.com/ferguman/fopd/wiki/Install-fopd-dill-cloud-version]]
 - [[Stand-alone version installation]] - Currently there is no Stand-alone version
 
+# Architecture
+
+- [[Configuration File Grammer| https://github.com/ferguman/fopd/wiki/Configuration-File-(Albatros)]]
+
+
+
 # Dill Release Roadmap:
 
 - Document MQTT incoming command processor and test all commands.  Add command security.
