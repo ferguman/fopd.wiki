@@ -5,17 +5,24 @@ Configuration files contain Python code.
 
 # Grammer
 
-version
-boilerplate
-(NEWLINE | fopd_config_item)
-(NEWLINE)*
-(resource_list)
+configuration file:
+```
+version = 'albatross'
+from logging import DEBUG, INFO, WARNING, ERROR, CRITICAL
+fopd_config
+system = {'name': device_name, 'device_id': device_id, 'resources':[resource_list]}
+```
 
-stmt: fopd_config_item | resource_list | version | boilerplate
+fopd_config: 
+```
+(device)1
+(couchdb)1
+(organization)0:1
+(jwt)0:1
+(mqtt)0:1
+```
 
-version: version = 'albatross'
-
-fopd_config_item: 
+resource_list: '' | resource_name (, resource_name)*
 
 # Resources
 The following resources are support:
