@@ -5,6 +5,8 @@
 - Boot SD Card
 
 # Access the fopd hotspot
+[TODO: P.. If wifi credentials are on the machine then attempt to connect via wi-fi and if that fails revert to Hotspot functionality.]
+[TODO: Add a web form on the fopd website for specifying wi-fi credentials]
 
 - Look for a Wi-Fi network named ```fopd``` and connect to it using the password that came with your download or x(df43ka if you don't have a custom password for your download.  How you do this depends on your system (e.g. Mac OS X, Windows, IOS, Android, etc).
 
@@ -21,6 +23,8 @@ In this step we will setup the fopd to allow you to authenticate via ssh and the
    - ```sudo passwd -l pi```
 
 # Configure Raspbian
+
+[TODO - Make this automatic so that names like fopd_1324 are issued automatically at first boot]
 
    In this step you will change values such as host name and the pi password to be values personal to your fopd.  These values are maintained by Linux. 
 
