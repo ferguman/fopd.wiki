@@ -67,38 +67,17 @@ Note that the Wi-Fi switch turns on the Wi-Fi and switches the mode to manual.  
 
 # Couchdb
 
-In this section you will change the admin and fopd user passwords for your couchdb.
+In this section you will change the admin and fopd user passwords for your couchdb. Your new fopd system should have the reset_couchdb_passwords cmd in the system_state.json file:
 
-## Admin User
+'''
+"pending_initialization": [
+      other commands ...,
+      {"cmd":"reset_couchdb_passwords", "args":{"reset_after":false}},
+      other_commands
+   ]
+'''
 
-- ```sudo chown -R couchdb:couchdb /data/fopd/couchdb```
-- ```vim /home/couchdb/etc/local.ini``` - Search for the line that starts the admin section: ```[admins]```. The line beneath this section marker will look like ```admin = foobar```.  Change foobar which is the password for the couchdb admin user to something else. Keep a record of the new password. You will need it when you want to administer your couchdb.
-- ```sudo systemctl restart couchdb```
-
-## fopd User
-
-- Set up a loop back in order to connect to the fopd Couchdb server
-   - ```ssh -L 5984:127.0.0.1:5984 pi@[IP or hostname of your fopd]``` - This command sets up a local ssh port forward from the local port 5984 to the jump server p@[]. The jump server connects to 127.0.0.1:5984 which is its couchdb Fauxton website.
-   - Open a browser on your laptop and goto ```http://127.0.0.1:5984/_utils```
-   - Login Fauxton as the admin user
-   - You should now see the Couchdb Fauxton web interface in your browser
-   - Open the ```_users``` database.
-   - Open the document named ```org.couchdb.user:fopd```. You will see a document that looks like the one below:
-```
-{
-  "_id": "org.couchdb.user:fopd",
-  "_rev": "1-e728ddee089a34c14117369b02f1f2d6",
-  "name": "fopd",
-  "roles": [],
-  "type": "user",
-  "password_scheme": "pbkdf2",
-  "iterations": 10,
-  "derived_key": "4f5e946c4f1b769fc71e684f57477fdef12022a7",
-  "salt": "0952695febdad02eea1d123ceb80d4b1"
-}
-```
-   - Delete the lines that contain password_scheme, iterations, derived_key, and salt.
-   - Add the following line to the document: "password":"your new password for the fopd user". Remember the value of your new password. You will need it when you configure the fopd software for your grow device. 
+Simply run fopd.py by starting the fopd service or running fopd.py from the Python environment and it will execute the above command which will reset the couchdb admin and fopd user account passwords and update the configuration file to contain the new passwords.
 
 # Configure fopd
 
