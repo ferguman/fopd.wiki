@@ -67,7 +67,7 @@ Note that the Wi-Fi switch turns on the Wi-Fi and switches the mode to manual.  
 
 # Couchdb
 
-In this section you will change the admin and fopd user passwords for your couchdb. Your new fopd system should have the reset_couchdb_passwords cmd in the system_state.json file:
+Your new fopd system should have the reset_couchdb_passwords cmd in the system_state.json file:
 
 ```
 "pending_initialization": [
@@ -80,30 +80,6 @@ In this section you will change the admin and fopd user passwords for your couch
 Simply run fopd.py by starting the fopd service or running fopd.py from the Python environment and it will execute the above command which will reset the couchdb admin and fopd user account passwords and update the configuration file to contain the new passwords.
 
 # Configure fopd
-
-## Initial Configuration
-[TODO: Move the initial configuration creation to the Mender post processing stage]
-
-- ```cd ~/fopd```
-- ```source fopd/bin/activate``` - Open up the local Python environment to the current shell
-- ```python fopd.py -u create_private_key``` - This command will create a random private key that is unique to your fopd device and store it in a binary file named private_key located at the location specified by the value of the configuration_directory_location variable. This variable is stored in the file named data_location.py which is located in the fopd directory.
-- Create the initial configuration file at ```/data/fopd/config/config.py```
-   - Here is the text to put in that file.  Replace variables with your local values.
-```
-# fopd configuration
-
-# UUIDs:
-#   To generate random UUIDs run 'python fopd.py -u create_random_uuid' from the fopd Python environment. 
-
-version = 'albatross'
-
-from logging import DEBUG, INFO, WARNING, ERROR, CRITICAL
-
-device_name = 'fopd'
-device_id = [UUID] 
-
-system = {'name': device_name, 'device_id': device_id, 'resources':[]}
-```
 
 ## Hardware Configuration
 
