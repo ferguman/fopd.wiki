@@ -72,7 +72,7 @@ In this section you will change the admin and fopd user passwords for your couch
 ```
 "pending_initialization": [
       other commands ...,
-      {"cmd":"reset_couchdb_passwords", "args":{"reset_after":false}},
+      {"cmd":"reset_couchdb_passwords", "args":{"reset_after":true}},
       other_commands
    ]
 ```
