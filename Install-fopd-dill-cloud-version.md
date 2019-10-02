@@ -69,13 +69,13 @@ Note that the Wi-Fi switch turns on the Wi-Fi and switches the mode to manual.  
 
 In this section you will change the admin and fopd user passwords for your couchdb. Your new fopd system should have the reset_couchdb_passwords cmd in the system_state.json file:
 
-'''
+```
 "pending_initialization": [
       other commands ...,
       {"cmd":"reset_couchdb_passwords", "args":{"reset_after":false}},
       other_commands
    ]
-'''
+```
 
 Simply run fopd.py by starting the fopd service or running fopd.py from the Python environment and it will execute the above command which will reset the couchdb admin and fopd user account passwords and update the configuration file to contain the new passwords.
 
