@@ -65,23 +65,25 @@ network={
 There are 2 modes: Auto and Manual
 Note that the Wi-Fi switch turns on the Wi-Fi and switches the mode to manual.  This allows one to gain access to the Raspberry Pi via the fopd Wi-Fi when network access is lost.
 
-# Couchdb
-
-Your new fopd system should have the reset_couchdb_passwords cmd in the system_state.json file:
-
-```
-"pending_initialization": [
-      other commands ...,
-      {"cmd":"reset_couchdb_passwords", "args":{"reset_after":true}},
-      other_commands
-   ]
-```
-
-Simply run fopd.py by starting the fopd service or running fopd.py from the Python environment and it will execute the above command which will reset the couchdb admin and fopd user account passwords and update the configuration file to contain the new passwords.
-
 # Configure fopd
 
-## Hardware Configuration
+## Auto-Configuration
+
+The fopd allows configuration functions to be invoked via the pending_initialization array in the system_state.json file.  Any pending initializations are performed when your fopd system starts after which
+the initializations are no longer performed.
+
+To perform the Auto-Configurations simply run your fopd system.
+
+```
+{
+   "pending_initialization": [
+      {"cmd":"create_private_key", "args":{"mode":"auto", "reset_after":true}},
+      {"cmd":"reset_couchdb_passwords", "args":{"reset_after":false}}
+   ]
+}
+```
+
+## Manual Configurations
 
 ### MVP Compatible Food Computer
 The hardware controller for the MVP [TODO: need link to MVP] is copied below. Add it to your configuration file. Other controllers are fc1 [TODO: add link] and fc2 [TODO; add linke] or write your own for your custom hardware [add link].
@@ -101,21 +103,7 @@ hc = {'imp':'python.raspberry_pi.rp_hw_controller',  'enabled':'True', 'daemon':
                                      'default':'off'}]}}
 ```
 
-## Local Web Server
-Your fopd can server a local web page that allows you to configure and operate your device.
-
-- Add the following to your config.py file:
-```
-local_web_site =  {'imp':'web.flask_app', 'enabled': True, 'daemon':True, 
-                   'args':{'name':'flask','port':5000, 'host':'127.0.0.1', 'chart_list_source':None}}
-```
-- Add the local_web_site resource to your resource list in the config.py file.
-```
-system = {'name': device_name, 'device_id': device_id, 
-          'resources':[mqtt_res, local_web_site]}
-```
-
-## JWT
+### JWT
 Required for cloud operations such as camera image upload, otherwise optional.
 
 - Add the following 2 variables to you config.py file:
@@ -128,7 +116,7 @@ hmac_secret_key_b64_cipher = [encrypted hmac secret key]
 fop_jose_id=[UUID]
 ```
 
-## Camera(s)
+### Camera(s)
 
 You can add one or more cameras to your fopd using the code below as a template. cameras can have 0, 1 or more subscribers which are specified as a Python tuple in the args dictionary keyed as 'subscribers'.
 
@@ -167,7 +155,7 @@ The LocalWebServer transfers the incoming pictures from the camera to the local 
 In order to enable the FopCloudStorage subscriber you will need to do the following:
    - Configure a server to process incoming image upload posts.  These posts contain a unique camera_device_id and are authenticated via JWT (which means you will need to configure the upload server with a hmac_secret_key and fop_jose_id that matches the values used on this fopd. In addtion you will need to register this fopd and camera with that upload server.
 
-## MQTT Configuration
+### MQTT Configuration
 
 Enable MQTT to connect your fopd to the cloud. Note you must have a compatible MQTT broker account. Skip this step is you are not going to enable MQTT on your fopd.
 
@@ -195,18 +183,6 @@ mqtt_res = {'imp':'python.mqtt_client', 'enabled': True, 'daemon':False,
 ``` 
 system = {'name': device_name, 'device_id': device_id, 
           'resources':[mqtt_res]}
-```
-
-## Local Couchdb
-[TODO - The fopd initialization code should set these variables]
-
-Your fopd comes with a local Couchdb installed. Put the Couchdb access information and credentials into your configuration file by adding the following 3 variables to your config.py file.
-
-```
-# ########## Couchdb Settings ###########
-local_couchdb_url = [url and db name - typically: 'http://localhost:5984/fopd']
-couchdb_username_b64_cipher = [binary 64 encoded encrypted username] 
-couchdb_password_b64_cipher = [binary 64 encoded encrypted password]
 ```
 
 - make sure couchdb is the owner and group values for the /data/fopd/couchdb directory.
