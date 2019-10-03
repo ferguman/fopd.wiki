@@ -4,6 +4,8 @@
 
 - Depending on the type of Raspberry Pi you are using your network must support either Ethernet network connections or Wi-Fi access.
 
+- MQTT enabled functions (such as cloud storage of data and/or images) require outgoing connections on port 8883.
+
 # Create SD Card
 
 - Download fopd mender image
