@@ -42,7 +42,7 @@ Note: These instruction assume that you are maintaining a Raspbian image that se
 - ```sudo apt-get install -y i2c-tools``` - this is optional. Having the i2ctools installed is handy for debugging i2c related problems.  Look [here](https://learn.sparkfun.com/tutorials/raspberry-pi-spi-and-i2c-tutorial) for helpful command line i2c related utilities such as ```i2cdetect -y 1```
 
 # Couchdb
-Note: When you create the Mender image you will edit the Linux partitions to change the content of local.ini to relocate the fopd database to /data and to move the local.ini file to the /data partition.
+Note: When you create the Mender image the post processing will edit and move the Couchdb database and configuration information as necessary, so the install done here is as per the standard install documented on the Couchdb website.
 
 ## Install Couchdb
 - [[Install|https://github.com/ferguman/fopd/wiki/Installing-Couchdb-on-a-fopd-(i.e-local-installation)]] the desired version of Couchdb.
