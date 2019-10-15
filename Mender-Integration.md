@@ -49,6 +49,7 @@ Note: When you create the Mender image the post processing will edit and move th
    - Follow the standard install advice at the above link to create a user named couchdb and to put the couchdb built couchdb environment in /home/couchdb.
    - The location of couchdb may be set in the local.ini file. Leave the location of the database directory at /home/couchdb/data.
    - The admin username/password can be set in the local.ini file. I setup the username/password: admin/fopd.
+   - ```sudo usermod -a -G couchdb pi``` - Add pi to the couchdb group.
 
 ## Configure Couchdb for fopd
 
