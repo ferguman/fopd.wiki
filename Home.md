@@ -8,8 +8,7 @@ The current release is Dill.
 # Architecture
 
 - [[Configuration File| https://github.com/ferguman/fopd/wiki/Configuration-File-(Albatros)]]
-
-
+- [[System State File]]
 
 # Dill Release Roadmap:
 
