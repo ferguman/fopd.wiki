@@ -2,9 +2,9 @@
 
 - By default the Mender client will use ports 443 and 9000 to connect to the server.  Your network must support outgoing connections on these ports.
 
-- Depending on the type of Raspberry Pi you are using your network must support either Ethernet network connections or Wi-Fi access.
+- MQTT enabled functions (such as cloud storage of data and remote control) require outgoing connections on port 8883.
 
-- MQTT enabled functions (such as cloud storage of data and/or images) require outgoing connections on port 8883.
+- Web Service enabled functions (such as cloud storage of images) require outgoing connections on port 443.
 
 # Create SD Card
 
