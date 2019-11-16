@@ -20,13 +20,22 @@
 
 - ```ssh pi@fopd.local``` - The default password for pi is ```raspberry```
 
-# Lock pi Account
+# Restrict Access to ssh key based clients
 
-[TBD: Need a resource that explains what ssh key based access is and has links or instructions on how to setup (for mac or pc) and use it.]
+This is step is optional.
 
-In this step we will setup the fopd to allow you to authenticate via ssh and then we will lock the pi account.  Be careful when you do these steps. If you don't have the ssh file setup correctly then you will be locked out after you lock the pi account.  Test ssh access before you close the shell used to perform the following steps.
-   - ```sudo vim /home/pi/.ssh/authorized_keys``` - Add your public key to this file.
-   - ```sudo passwd -l pi```
+[TBD: Add a URL to a resource that explains what ssh key based access is and has links or instructions on how to setup (for mac or pc) and use it.]
+
+In this step we will setup the fopd to allow you to authenticate via ssh and then we will lock the pi account.  Be careful when you do these steps. If you don't have the configuration setup correctly then you will be locked out after you reboot the pi.  Test ssh access before you close the shell used to perform the following steps.
+   - ```scp .ssh/[your public key file] pi@[your fop url or IP #]:~/.ssh/authorized_keys``` - Make your public key the only access key.
+   - ```chmod 700 ~/.ssh/``` - Tighten the permissions.
+   - ```chmod 600 ~/.ssh/authorized_keys``` - Tighten the permissions.
+   - ```sudo vim /etc/ssh/ssh_config``` - Edit the ssh configuration file and set the PasswordAuthentication flag to ```no```. This will disable password based access.  The line of the file containing the PasswordAuthentication flag should look like the text below:
+      - ```PasswordAuthentication no```
+   - ```sudo passwd -l pi``` - disable pi from logging into the fopd device.
+   - ```sudo systemctl restart sshd``` - Restart the ssh daemon.
+   - Open another shell on your client machine and confirm that you can logon to the Pi using your ssh key.
+   - ```sudo reboot now```
 
 # Configure Raspbian
 
