@@ -9,3 +9,14 @@ TODO: Document the grammer of the system state file here.
    ]
 }
 ```
+
+# Initialization Commands
+
+## Resize Data Drive
+Resize a file system.  Only valid for ext4 file systems.
+
+```{"cmd":"expand_filesystem", "args":{"device_name":[device_name], "reset_afer":[boolean]}```
+
+- [device_name] - The name of the device that contains the filesystem.
+
+Example use: Expand the /data file system (on a Mender image) to use all of the available space of the partition on which it resides.
