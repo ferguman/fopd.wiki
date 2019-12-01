@@ -15,7 +15,7 @@ TODO: Document the grammer of the system state file here.
 ## Resize Data Drive
 Resize a file system.  Only valid for ext4 file systems.
 
-```{"cmd":"expand_filesystem", "args":{"device_name":[device_name], "reset_afer":[boolean]}```
+```{"cmd":"resize_filesystem", "args":{"device_name":[device_name], "reset_after":[boolean]}```
 
 - [device_name] - The name of the device that contains the filesystem.
 
