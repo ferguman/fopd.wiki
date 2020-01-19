@@ -40,6 +40,23 @@ Can be specified as hours only (e.g. "start_time": 3) or as hours and minutes (e
 
 ## Light Control Examples
 
+Turn the lights on at 3:00 pm and turn them off at 9:00 am.
+
+```
+"light_intensity": [
+            {"start_time": 0, "end_time": 8, "value": 1},
+            {"start_time": 9, "end_time": 14, "value": 0},
+            {"start_time": 15, "end_time": 23, "value": 1}],
+```
+
+Or
+```
+"light_intensity": [
+            {"start_time": "0:00", "end_time": "8:59", "value": 1},
+            {"start_time": "9:00", "end_time": "14:59", "value": 0},
+            {"start_time": "15:00", "end_time": "23:59", "value": 1}],
+```
+
 Turn the light on for 1 minute and off for 1 minute all day:
 ```
 "light_intensity": [
