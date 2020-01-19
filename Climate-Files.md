@@ -64,7 +64,8 @@ Turn the light on for 1 minute and off for 1 minute all day:
 ]
 ```
 
-Turn the light on for 1 second and off for 1 second all day:
+Turn the light on for 1 second and off for 1 second all day. Notice the use of the optional units attribute which can be specified as either minutes or seconds.  If the units attribute is not specified then the system
+defaults to minutes.
 ```
 "light_intensity": [
    {"start_time": "0:00", "end_time": "23:59", "interval": 2, "duration":1, "units":"seconds"}
