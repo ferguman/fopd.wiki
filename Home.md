@@ -9,7 +9,7 @@ The current release is Dill.
 
 - [[Configuration File| https://github.com/ferguman/fopd/wiki/Configuration-File-(Albatros)]]
 - [[System State File]]
-- [[Recipe Files | https://github.com/ferguman/fopd/wiki/Climate-Files]]
+- [[Climate Files | https://github.com/ferguman/fopd/wiki/Climate-Files]]
 
 # Dill Release Roadmap:
 
