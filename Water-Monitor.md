@@ -19,3 +19,4 @@ The water monitor is targeted toward monitoring and controlling aquaponic and hy
 # Construction
 
 ![Internal Assembly](https://github.com/ferguman/fopd/blob/master/docs/water_monitor/internal_assembly.JPG)
+![Front View](https://github.com/ferguman/fopd/blob/master/docs/water_monitor/front_panel.JPG)
