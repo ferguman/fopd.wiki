@@ -1,5 +1,7 @@
 References: https://pythontic.com/modules/socket/udp-client-server-example
 
+EtherNet/IP makes use of TCP port number 44818 for explicit messaging and UDP port number 2222 for implicit messaging
+
 Sample Python code:
 
 ```
