@@ -18,11 +18,10 @@ The current release is Dill.
 - Create 2 SD image files: Mendor and Stand-Alone
 - Add pages to local website to allow Wi-Fi setup, password change, fopd cloud connection, and log viewing.
 
-# Compatible Hardware
+# Compatible Grow Systems
 
 - [[Water Monitor]]
 
-# Sensors
-
+# Compatible Hardware and Sub-Modules
 - [[Sensors]]
 
