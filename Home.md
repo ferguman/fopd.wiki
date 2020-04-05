@@ -22,3 +22,7 @@ The current release is Dill.
 
 - [[Water Monitor]]
 
+# Sensors
+
+- [[Sensors]]
+
