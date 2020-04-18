@@ -12,7 +12,7 @@ The current release is Dill.
 - [[Climate Files | https://github.com/ferguman/fopd/wiki/Climate-Files]]
 
 # Urban Space Farms LLC Cloud
-Coming soon: Obtain a PIN allowing your fopd device store data and images in the cloud.  In addition control your fopd from the cloud and get access to crop management and dashboard functions.
+Coming soon: Obtain a PIN allowing your fopd device to store data and images in the cloud.  In addition control your fopd from the cloud and get access to crop management and dashboard functions.
 - [[Register your fopd]]
 
 # Dill Release Roadmap:
