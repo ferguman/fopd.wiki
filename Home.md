@@ -11,6 +11,10 @@ The current release is Dill.
 - [[System State File]]
 - [[Climate Files | https://github.com/ferguman/fopd/wiki/Climate-Files]]
 
+# Register your device with the Urban Space Farms cloud
+Coming soon: Obtain a PIN allowing your fopd device store data and images in the cloud.  In addition control your fopd from the cloud and get access to crop management and dashboard functions.
+- [[Register your fopd]]
+
 # Dill Release Roadmap:
 
 - Document MQTT incoming command processor and test all commands.  Add command security.
