@@ -15,12 +15,13 @@ The current release is Dill.
 Coming soon: Obtain a PIN allowing your fopd device to store data and images in the cloud.  In addition control your fopd from the cloud and get access to crop management and dashboard functions.
 - [[Register your fopd]]
 
-# Dill Release Roadmap:
+# Endive Release Roadmap:
 
 - Document MQTT incoming command processor and test all commands.  Add command security.
 - Integrate Mender and demonstrate OTA updates
 - Create 2 SD image files: Mendor and Stand-Alone
 - Add pages to local website to allow Wi-Fi setup, password change, fopd cloud connection, and log viewing.
+- Add remote commands for: log viewing and recipe management, and fopd systemd status and start and stop
 
 # Compatible Grow Systems
 
