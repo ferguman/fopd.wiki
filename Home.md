@@ -17,6 +17,7 @@ Coming soon: Obtain a PIN allowing your fopd device to store data and images in 
 
 # Endive Release Roadmap:
 
+- Remote deployment of arbitrary github tags with a/b pair fail back for failed updates.
 - Document MQTT incoming command processor and test all commands.  Add command security.
 - Integrate Mender and demonstrate OTA updates
 - Create 2 SD image files: Mendor and Stand-Alone
