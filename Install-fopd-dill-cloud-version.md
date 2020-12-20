@@ -45,7 +45,7 @@ In this step we will setup the fopd to allow you to authenticate via ssh and the
 
    - Change hostname
       - ```cd /etc```
-      - ```sudo vim hosts``` - change fopd to your chosen device name.
+      - ```sudo vim hosts``` - change fopd to your chosen device name. Note that some characters such as the underscore (_) do not appear to be allowed in hostnames.
       - ```sudo vim hostname``` - change fopd to your chosen device name.
 
    - Change hotspot ssid and password
