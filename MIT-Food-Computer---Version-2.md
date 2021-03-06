@@ -3,11 +3,11 @@
 | Lug | Connection(s) | Voltage | Notes |
 | :-- | :-- | :-- | :-- |
 | 1 | No Connect | Gnd ||
-| 2 | K8-1 | Gnd | Connector 12V ground (double check) doesn't match connector pattern| 
-| 3 | K5-2 | Gnd | ditto |
-| 4 | K4-2 | Gnd | ditto |
-| 5 | K3-2 | Gnd | ditto |
-| 6 | K2-2 | Gnd | ditto |
+| 2 | K8-1 | Gnd | Connector (double check) doesn't match connector pattern| 
+| 3 | K5-2 | Gnd | Connector |
+| 4 | K4-2 | Gnd | Connector |
+| 5 | K3-2 | Gnd | Connector |
+| 6 | K2-2 | Gnd | Connector |
 | 7 | 12V@2amp-2 | Gnd | 12 V supply negative lead |
 | 8 | DC-DC Converter Negative lead |Gnd | |
 | 9 | 12V@2amp-1, DC-DC Convert Positive lead | 12 VDC |12 V supply positive lead |
