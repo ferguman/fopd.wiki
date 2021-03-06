@@ -26,6 +26,7 @@ Coming soon: Obtain a PIN allowing your fopd device to store data and images in 
 
 # Compatible Grow Systems
 
+- [[ MIT Food Computer - Version 2 ]]
 - [[Water Monitor]]
 
 # Compatible Hardware and Sub-Modules
