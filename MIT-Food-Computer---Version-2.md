@@ -16,9 +16,8 @@
 | 12 | RB-11 | Relay 4 Pole |
 | 13 | RB-14 | Relay 5 Pole |
 | 14 | RB-17 | Relay 6 Pole |
-| 15 | RB-12 | Relay 7 Pole |
+| 15 | RB-20 | Relay 7 Pole |
 | 16 | RB-23 | Relay 8 Pole |
 
 
-# Relay block
-(relay_block (rb_1 relay_1 normally_open) (rb_2 (relay 1) pole) (p3 (relay 1) (normally_closed)
+# Relay block (Pins RB-1 through RB-48)
