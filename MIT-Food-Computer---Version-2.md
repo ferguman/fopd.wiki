@@ -1,4 +1,4 @@
-# DCB-1 12 Volt DC bus Wiring
+# DCB-1 - 12 Volt DC bus Wiring
 
 | Lug | Connection(s) | Voltage | Notes |
 | :-- | :-- | :-- | :-- |
@@ -19,7 +19,7 @@
 | 15 | RB-20 | 12 VDC | Relay 7 Pole |
 | 16 | RB-23 | 12 VDC | Relay 8 Pole |
 
-# DCB-2 12 Volt DC bus Wiring
+# DCB-2 - 12 Volt DC bus Wiring
 
 | Lug | Connection(s) | Voltage | Notes |
 | :-- | :-- | :-- | :-- |
