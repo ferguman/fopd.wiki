@@ -44,4 +44,4 @@
 
 
 
-# Relay block (Pins RB-1 through RB-48)
+# RB - Relay Block
