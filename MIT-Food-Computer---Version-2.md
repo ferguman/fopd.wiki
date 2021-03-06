@@ -38,7 +38,7 @@
 | 13 | RB-38 | 12 VDC | Relay 13 Pole |
 | 14 | RB-41 | 12 VDC | Relay 14 Pole |
 | 15 | RB-44, 12V@1-1 | 12 VDC | Relay 15 Pole, 12 Volt supply |
-| 16 | RB Control DC+, RB-47 | 12 VDC |
+| 16 | RB-47, RB Control DC+| 12 VDC | Relay 16 Pole
 
 
 
