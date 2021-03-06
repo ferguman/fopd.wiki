@@ -2,7 +2,9 @@
 
 | Pin | 1st Connection | 2nd Connection |
 | :-- | :-- | :-- |
-| 1 | No Connect |
+| 1 | No Connect ||
+| 2 | K8-1 ||
+
 
 
 
