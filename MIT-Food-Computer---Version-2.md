@@ -10,7 +10,9 @@
 | 6 | K2-2 | ditto |
 | 7 | 12V@2amp-2 | 12 V supply negative lead |
 | 8 | DC-DC Converter Negative lead ||
-| 9 | 12V@2amp-1 | 12 V supply negative lead |
+| 9 | 12V@2amp-1, DC-DC Convert Positive lead | 12 V supply negative lead |
+| 10 | RB-5 | Relay 2 Pole |
+
 
 
 
