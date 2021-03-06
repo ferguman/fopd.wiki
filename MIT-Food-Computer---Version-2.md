@@ -3,7 +3,7 @@
 | Lug | Connection(s) | Voltage | Notes |
 | :-- | :-- | :-- | :-- |
 | 1 | No Connect | Gnd ||
-| 2 | K8-1 | Gnd | Connector (double check) doesn't match connector pattern| 
+| 2 | K8-1 | Gnd | Connector | 
 | 3 | K5-2 | Gnd | Connector |
 | 4 | K4-2 | Gnd | Connector |
 | 5 | K3-2 | Gnd | Connector |
