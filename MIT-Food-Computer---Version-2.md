@@ -43,8 +43,8 @@
 
 # Connections
 | Label | Side | Pins | Pin 1 | Pin 2 | Pin 3 |
-| :-- | :-- | :-- | :-- | :-- |
-| 12V@4DC | ? | ? | RB-26 (Relay 9 Pole) | K9-2 |
+| :-- | :-- | :-- | :-- | :-- | :-- |
+| 12V@4DC | ? | ? | RB-26 (Relay 9 Pole) | K9-2 | |
 
 
 # RB - Relay Block
