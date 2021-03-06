@@ -1,9 +1,17 @@
 # 12 Volt DC bus Wiring
 
-| Pin | 1st Connection | 2nd Connection |
+| Pin | Connection(s) | Notes |
 | :-- | :-- | :-- |
 | 1 | No Connect ||
-| 2 | K8-1 ||
+| 2 | K8-1 | Connector 12V ground (double check) doesn't match connector pattern| 
+| 3 | K5-2 | ditto |
+| 4 | K4-2 | ditto |
+| 5 | K3-2 | ditto |
+| 6 | K2-2 | ditto |
+| 7 | 12V@2amp-2 | 12 V supply negative lead |
+| 8 | DC-DC Converter Negative lead ||
+| 9 | 12V@2amp-1 | 12 V supply negative lead |
+
 
 
 
