@@ -29,7 +29,7 @@
 | 4 | K15-2, K10-2 | GND |
 | 5 | K14-2, K11-2 | GND |
 | 6 | K13-2, K6-2 | GND |
-| 7 | K12-2, K7 (Neg) | GND |
+| 7 | K12-2, K7 (-) | GND |
 | 8 | K8@1-3, Arduino DC Neg | GND |
 | 9 | Arduino DC Postive | 12 VDC |
 | 10 | Goes to relay - need to fix | 12 VDC |
