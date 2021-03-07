@@ -53,7 +53,7 @@
 | K7 | | 2 | RB-19 (Relay 7 NC) | DCB2-7 (GND) ||
 | K8@1 | | 3 | RB-24 (Relay 8 NC) | RB-22 (Relay 8 NO) | DCB2-8 (GND)|
 | K8@2 | | 3 | DCB1-2 (GND) | RB-22 (Relay 8 NO) | ?????? |
-| K9 | | | RB-25 (Relay 9 NO) | 12V@4DC-2 (GND) ||
+| K9 | | 2 | RB-25 (Relay 9 NO) | 12V@4DC-2 (GND) ||
 | K10 | | 2 | RB-28 (Relay 10 NO) | DCB2-4 (GND) ||
 | K11 | | 2 | Danglng at Relay block | DCB2-5 (GND) ||
 | K12 | | 2 | Dangling @ Relay block | DCB2-7 | | 
