@@ -1,9 +1,9 @@
-# DCB-1 - 12 Volt DC bus Wiring
+# DCB1 - 12 Volt DC bus Wiring
 
 | Lug | Connection(s) | Voltage | Notes |
 | :-- | :-- | :-- | :-- |
 | 1 | No Connect | Gnd ||
-| 2 | K8-1 | Gnd | Connector | 
+| 2 | K8@2 | Gnd | Connector | 
 | 3 | K5-2 | Gnd | Connector |
 | 4 | K4-2 | Gnd | Connector |
 | 5 | K3-2 | Gnd | Connector |
@@ -19,7 +19,7 @@
 | 15 | RB-20 | 12 VDC | Relay 7 Pole |
 | 16 | RB-23 | 12 VDC | Relay 8 Pole |
 
-# DCB-2 - 12 Volt DC bus Wiring
+# DCB2 - 12 Volt DC bus Wiring
 
 | Lug | Connection(s) | Voltage | Notes |
 | :-- | :-- | :-- | :-- |
@@ -41,11 +41,26 @@
 | 16 | RB-47, RB Control DC+| 12 VDC | Relay 16 Pole
 
 
-# Connections
+# Mother Board Leads
 | Label | Side | Pins | Pin 1 | Pin 2 | Pin 3 |
 | :-- | :-- | :-- | :-- | :-- | :-- |
-| 12V@4DC | ? | ? | RB-26 (Relay 9 Pole) | K9-2 (GND) | |
+| K1 | | 2 | RB-1 (Relay 1 NO) | 12V@3-2 | |
+| K2 | | 2 | RB-4 (Relay 2 NO) | DCB1-6 (GND) ||
+| K3 | | 2 | RB-7 (Relay 3 NO) | DCB1-5 (GND) ||
+| K4 | | 2 | RB-10 (Relay 3 NO) | DCB1-4 (GND) ||
+| K5 | | 2 | RB-13 (Relay 5 NO) | DCB1-3 (GND) ||
+| K6 | | 2 | RB-16 (Relay 6 NO) | DCB2-6 (GND) ||
+| K7 | | 2 | RB-19 (Relay 7 NC) | DCB2-7 (GND) ||
+| K8@1 | | 3 | RB-24 (Relay 8 NC) | RB-22 (Relay 8 NO) | DCB2-8 (GND)|
+| K8@2 | | 3 | DCB1-2 (GND) | RB-22 (Relay 8 NO) | ?????? |
 | K9 | | | RB-25 (Relay 9 NO) | 12V@4DC-2 (GND) ||
+| K10 | | 2 | RB-28 (Relay 10 NO) | DCB2-7 (GND) ||
+| K11 | | 2 | Danglng at Relay block | DCB2-5 (GND) ||
+| K12 | | 2 | Dangling @ Relay block | DCB2-7 | | 
+| K13 | | 2 | RB-37 (Relay 13 NC) | DCB2-6 (GND)||
+| K14 | | 2 | RB-40 (Relay 14 NO) | DCB2-5 (GND) ||
+| K15 | | 2 | RB-43 (Relay 15 NO) | DCB2-4 (GND) ||
+| K16 | | 2 | RB-46 (Relay 16 NO) | DCB2-3 (GND) ||
+| 12V@2 | 2 | DCB2-15 (12VDC) | DCB2-2 (GND) ||
+| 12V@4DC | ? | ? | RB-26 (Relay 9 Pole) | K9-2 (GND) | |
 
-
-# RB - Relay Block
