@@ -47,7 +47,7 @@
 | K1 | | 2 | RB-1 (Relay 1 NO) | 12V@3-2 | |
 | K2 | | 2 | RB-4 (Relay 2 NO) | DCB1-6 (GND) ||
 | K3 | | 2 | RB-7 (Relay 3 NO) | DCB1-5 (GND) ||
-| K4 | | 2 | RB-10 (Relay 3 NO) | DCB1-4 (GND) ||
+| K4 | | 2 | RB-10 (Relay 4 NO) | DCB1-4 (GND) ||
 | K5 | | 2 | RB-13 (Relay 5 NO) | DCB1-3 (GND) ||
 | K6 | | 2 | RB-16 (Relay 6 NO) | DCB2-6 (GND) ||
 | K7 | | 2 | RB-19 (Relay 7 NC) | DCB2-7 (GND) ||
