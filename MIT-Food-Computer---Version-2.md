@@ -1,4 +1,4 @@
-- DCB1 - 12 Volt DC bus Wiring
+## DCB1 - 12 Volt DC bus Wiring
 
 | Lug | Connection(s) | Voltage | Notes |
 | :-- | :-- | :-- | :-- |
