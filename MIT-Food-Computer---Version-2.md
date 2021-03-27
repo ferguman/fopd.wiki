@@ -42,6 +42,7 @@
 
 
 - Mother Board Leads
+
 | Label | Side | Pins | Pin 1 | Pin 2 | Pin 3 |
 | :-- | :-- | :-- | :-- | :-- | :-- |
 | K1 | | 2 | RB-1 (Relay 1 NO) | 12V@3-2 | |
