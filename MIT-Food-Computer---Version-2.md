@@ -83,4 +83,4 @@
 | BinaryActuator water_aeration_pump_1 | 38 | true || 10000 |
 | BinaryActuator chamber_fan_1 | 39 | true || 10000 |
 | BinaryActuator heater_core_1_1 | 43 | true | 1 | 10000 |
-| BinaryActuator grow_light | 10 | false | 10000 ||
+| BinaryActuator grow_light | 10 | false | | 10000 |
