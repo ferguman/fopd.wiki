@@ -19,7 +19,7 @@
 | 15 | RB-20 | 12 VDC | Relay 7 Pole |
 | 16 | RB-23 | 12 VDC | Relay 8 Pole |
 
-- DCB2 - 12 Volt DC bus Wiring
+## DCB2 - 12 Volt DC bus Wiring
 
 | Lug | Connection(s) | Voltage | Notes |
 | :-- | :-- | :-- | :-- |
@@ -41,7 +41,7 @@
 | 16 | RB-47, RB Control DC+| 12 VDC | Relay 16 Pole |
 
 
-- Mother Board Leads
+## Mother Board Leads
 
 | Label | Side | Pins | Pin 1 | Pin 2 | Pin 3 |
 | :-- | :-- | :-- | :-- | :-- | :-- |
@@ -65,7 +65,7 @@
 | 12V@2 | 2 | DCB2-15 (12VDC) | DCB2-2 (GND) ||
 | 12V@4DC | ? | ? | RB-26 (Relay 9 Pole) | K9-2 (GND) | |
 
-- Arduino Connections
+## Arduino Connections
 
 | Function | Pin | Active Level | Notes |
 | :-- | :-- | :-- | :-- |
