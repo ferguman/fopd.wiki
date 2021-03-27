@@ -69,7 +69,7 @@
 
 | Function | Pin | Active Level | Notes |
 | :-- | :-- | :-- | :-- |
-| ToneActuator | chiller_compressor_1 | 9| false | TODO - what do these settings do->, 140, -1)|
+| ToneActuator chiller_compressor_1 | 9| false | TODO - what do these settings do->, 140, -1|
 | DoserPump pump_1_nutrient_a_1 | 28 | true ||
 | DoserPump pump_2_nutrient_b_1 | 29 | true ||
 | PulseActuator pump_3_ph_up_1 | 30 | true) ||
