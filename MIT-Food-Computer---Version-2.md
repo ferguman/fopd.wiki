@@ -53,7 +53,7 @@
 | K6 | | 2 | RB-16 (Relay 6 NO) | DCB2-6 (GND) ||
 | K7 | | 2 | RB-19 (Relay 7 NC) | DCB2-7 (GND) ||
 | K8@1 | | 3 | RB-24 (Relay 8 NC) | RB-22 (Relay 8 NO) | DCB2-8 (GND)|
-| K8@2 | | 3 | DCB1-2 (GND) | RB-22 (Relay 8 NO) | ?????? |
+| K8@2 | | 3 | RB-24 (Relay 8 NC) | RB-22 (Relay 8 NO) | DCB1-2 (GND)|
 | K9 | | 2 | RB-25 (Relay 9 NO) | 12V@4-2 (GND) ||
 | K10 | | 2 | RB-28 (Relay 10 NO) | DCB2-4 (GND) ||
 | K11 | | 2 | Danglng at Relay block | DCB2-5 (GND) ||
@@ -69,18 +69,18 @@
 
 | Function | Pin | Active Low | Relay | Notes | 
 | :-- | :-- | :-- | :-- | :- |
-| ToneActuator chiller_compressor_1 | 9| false || TODO - what do these settings do->, 140, -1|
+| ToneActuator chiller_compressor_1 | 9 | false || TODO - what do these settings do->, 140, -1|
 | DoserPump pump_1_nutrient_a_1 | 28 | true |||
 | DoserPump pump_2_nutrient_b_1 | 29 | true |||
 | PulseActuator pump_3_ph_up_1 | 30 | true) |||
 | PulseActuator pump_4_ph_down_1 | 31 | true |||
 | BinaryActuator pump_5_water_1 | 32 | true| |10000 |
-| BinaryActuator chiller_fan_1 | 33 | true | |10000 |
+| BinaryActuator chiller_fan_1 | 33 | true | 11 |10000 |
 | BinaryActuator chiller_pump_1 | 34 | true | |10000 |
-| BinaryActuator heater_core_2_1 | 35 | true | 7 | 10000 |
-| BinaryActuator air_flush_1 | 36 | true | |10000 |
+| BinaryActuator heater_core_2_1 | 35 | true | 9 | 10000 |
+| BinaryActuator air_flush_1 | 36 | true | 8 |10000 |
 | BinaryActuator water_circulation_pump_1 | 37  | true | |10000 |
 | BinaryActuator water_aeration_pump_1 | 38 | true || 10000 |
-| BinaryActuator chamber_fan_1 | 39 | true || 10000 |
+| BinaryActuator chamber_fan_1 | 39 | true | 5 | 10000 |
 | BinaryActuator heater_core_1_1 | 43 | true | 1 | 10000 |
 | BinaryActuator grow_light | 10 | false | | 10000 |
