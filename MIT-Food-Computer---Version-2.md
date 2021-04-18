@@ -84,3 +84,13 @@
 | BinaryActuator chamber_fan_1 | 39 | true | 5 | 10000 |
 | BinaryActuator heater_core_1_1 | 43 | true | 1 | 10000 |
 | BinaryActuator grow_light | 10 | false | | 10000 |
+
+## Arduino to Relay Board Ribbon Cable
+
+### Arduino Side
+| -- | -- | -- | -- | -- | 
+| :-- | :-- | :-- | :-- | :- |
+| 44 | 42 | 40 | 38 | 34 |
+| 45 | 43 | 41 | 39 | 37 |
+
+### Relay Board Side
