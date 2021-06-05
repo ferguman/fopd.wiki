@@ -5,11 +5,15 @@ The current release is Dill.
 - [[Mender version installation|https://github.com/ferguman/fopd/wiki/Install-fopd-dill-cloud-version]]
 - [[Stand-alone version installation]] - Currently there is no Stand-alone version
 
-# Architecture
+# Installation
+TBD
+
+# Configuration and Architecture
 
 - [[Configuration File| https://github.com/ferguman/fopd/wiki/Configuration-File-(Albatros)]]
 - [[System State File]]
 - [[Climate Files | https://github.com/ferguman/fopd/wiki/Climate-Files]]
+- [[SSH Access]]
 
 # Urban Space Farms LLC Cloud
 Coming soon: Obtain a PIN allowing your fopd device to store data and images in the cloud.  In addition control your fopd from the cloud and get access to crop management and dashboard functions.
