@@ -79,7 +79,7 @@
 | BinaryActuator chiller_pump_1 | 34 | true | |10000 |
 | BinaryActuator heater_core_2_1 | 35 | true | 9 | 10000 |
 | BinaryActuator air_flush_1 | 36 | true | 8 |10000 |
-| BinaryActuator water_circulation_pump_1 | 37  | true | |10000 |
+| BinaryActuator water_circulation_pump_1 | 37  | true | 7 |10000 |
 | BinaryActuator water_aeration_pump_1 | 38 | true || 10000 |
 | BinaryActuator chamber_fan_1 | 39 | true | 5 | 10000 |
 | BinaryActuator heater_core_1_1 | 43 | true | 1 | 10000 |
