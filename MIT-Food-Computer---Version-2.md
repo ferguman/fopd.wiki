@@ -97,3 +97,7 @@
 ```
 
 ### Relay Board Side
+
+# 2V Multifunction Relay Cycle Timer Module
+[Amazon Link](https://manuals.plus/uctronics/u6030-dc-12v-programmable-time-delay-relay-module-manual)
+[Manual](https://manuals.plus/uctronics/u6030-dc-12v-programmable-time-delay-relay-module-manual)
